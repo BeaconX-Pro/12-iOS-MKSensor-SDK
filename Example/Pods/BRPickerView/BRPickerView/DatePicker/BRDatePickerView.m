@@ -147,12 +147,6 @@ typedef NS_ENUM(NSInteger, BRDatePickerStyle) {
         // 如果最小日期大于了最大日期，就忽略两个值
         self.minDate = [NSDate distantPast]; // 0000-12-30 00:00:00 +0000
         self.maxDate = [NSDate distantFuture]; // 4001-01-01 00:00:00 +0000
-        
-        // 如果是12小时制，hour的最小值为1；hour的最大值为12
-        if (self.isTwelveHourMode) {
-            [self.minDate br_setTwelveHour:1];
-            [self.maxDate br_setTwelveHour:12];
-        }
     }
     
     // 3.默认选中的日期
@@ -431,12 +425,22 @@ typedef NS_ENUM(NSInteger, BRDatePickerStyle) {
 }
 
 #pragma mark - 更新日期数据源数组
-- (void)reloadDateArrayWithUpdateMonth:(BOOL)updateMonth updateDay:(BOOL)updateDay updateHour:(BOOL)updateHour updateMinute:(BOOL)updateMinute updateSecond:(BOOL)updateSecond {
-    [self reloadDateArrayWithUpdateMonth:updateMonth updateDay:updateDay updateHour:updateHour updateMinute:updateMinute updateSecond:NO updateWeekOfMonth:NO updateWeekOfYear:NO updateQuarter:NO];
+- (void)reloadDateArrayWithUpdateMonth:(BOOL)updateMonth
+                             updateDay:(BOOL)updateDay
+                            updateHour:(BOOL)updateHour
+                          updateMinute:(BOOL)updateMinute
+                          updateSecond:(BOOL)updateSecond {
+    [self reloadDateArrayWithUpdateMonth:updateMonth updateDay:updateDay updateHour:updateHour updateMinute:updateMinute updateSecond:updateSecond updateWeekOfMonth:NO updateWeekOfYear:NO updateQuarter:NO];
 }
 
-- (void)reloadDateArrayWithUpdateMonth:(BOOL)updateMonth updateDay:(BOOL)updateDay updateHour:(BOOL)updateHour updateMinute:(BOOL)updateMinute updateSecond:(BOOL)updateSecond
-                     updateWeekOfMonth:(BOOL)updateWeekOfMonth updateWeekOfYear:(BOOL)updateWeekOfYear updateQuarter:(BOOL)updateQuarter {
+- (void)reloadDateArrayWithUpdateMonth:(BOOL)updateMonth
+                             updateDay:(BOOL)updateDay
+                            updateHour:(BOOL)updateHour
+                          updateMinute:(BOOL)updateMinute
+                          updateSecond:(BOOL)updateSecond
+                     updateWeekOfMonth:(BOOL)updateWeekOfMonth
+                      updateWeekOfYear:(BOOL)updateWeekOfYear
+                         updateQuarter:(BOOL)updateQuarter {
     _isAdjustSelectRow = NO;
     // 1.更新 monthArr
     if (self.yearArr.count == 0) {
@@ -879,7 +883,6 @@ typedef NS_ENUM(NSInteger, BRDatePickerStyle) {
     [self.pickerStyle setupPickerSelectRowStyle:pickerView titleForRow:row forComponent:component];
     
     // 3.记录选择器滚动过程中选中的列和行
-    // 获取选择器组件滚动中选中的行
     NSInteger selectRow = [pickerView selectedRowInComponent:component];
     if (selectRow >= 0) {
         self.rollingComponent = component;
@@ -1565,7 +1568,8 @@ typedef NS_ENUM(NSInteger, BRDatePickerStyle) {
 // 设置列宽
 - (CGFloat)pickerView:(UIPickerView *)pickerView widthForComponent:(NSInteger)component {
     NSInteger columnCount = [self numberOfComponentsInPickerView:pickerView];
-    CGFloat columnWidth = self.pickerView.bounds.size.width / columnCount;
+    CGFloat deltaSpace = columnCount > 3 ? 5 : 10;
+    CGFloat columnWidth = self.pickerView.bounds.size.width / columnCount - deltaSpace;
     if (self.pickerStyle.columnWidth > 0 && self.pickerStyle.columnWidth <= columnWidth) {
         return self.pickerStyle.columnWidth;
     }
@@ -1695,9 +1699,10 @@ typedef NS_ENUM(NSInteger, BRDatePickerStyle) {
     self.doneBlock = ^{
         if (weakSelf.isRolling) {
             NSLog(@"选择器滚动还未结束");
-            // 问题：如果滚动选择器过快，然后在滚动过程中快速点击确定按钮，会导致 didSelectRow 代理方法还没有执行，出现没有选中的情况。
-            // 解决：这里手动处理一下，如果滚动还未结束，强制执行一次 didSelectRow 代理方法，选择当前滚动的行。
-            [weakSelf pickerView:weakSelf.pickerView didSelectRow:weakSelf.rollingRow inComponent:weakSelf.rollingComponent];
+            // 问题：当用户快速滚动选择器，在滚动未结束前快速点击确定按钮，会导致 didSelectRow 代理方法还没有执行，出现没有选中的情况。
+            // 解决：这里手动处理一下，如果滚动还未结束，强制执行一次 didSelectRow 代理方法，选择当前滚动的行。（如果需要预判，可以根据滚动速度来调整偏移量）
+            //[weakSelf pickerView:weakSelf.pickerView didSelectRow:weakSelf.rollingRow inComponent:weakSelf.rollingComponent];
+            [weakSelf handleAutoSelectRollingRow];
         }
         
         // 执行选择结果回调
@@ -1712,14 +1717,37 @@ typedef NS_ENUM(NSInteger, BRDatePickerStyle) {
     [super addPickerToView:view];
 }
 
+#pragma mark - 处理滚动未结束前自动选择行
+- (void)handleAutoSelectRollingRow {
+    NSInteger component = self.rollingComponent;
+    NSInteger row = self.rollingRow;
+    
+    // 组件边界检查
+    NSInteger maxComponent = [self.pickerView numberOfComponents] - 1;
+    component = MAX(0, MIN(component, maxComponent));
+    
+    // 行边界检查
+    NSInteger maxRow = [self.pickerView numberOfRowsInComponent:component] - 1;
+    row = MAX(0, MIN(row, maxRow));
+    
+    // 记录修正后的值
+    self.rollingComponent = component;
+    self.rollingRow = row;
+    
+    [self pickerView:self.pickerView didSelectRow:row inComponent:component];
+}
+
 #pragma mark - 添加日期单位到选择器
 - (void)addUnitLabel {
-    if (self.unitLabelArr.count > 0) {
-        for (UILabel *unitLabel in self.unitLabelArr) {
-            [unitLabel removeFromSuperview];
-        }
-        self.unitLabelArr = nil;
+    // 1. 批量移除所有单位标签
+    if (self.unitLabelArr && self.unitLabelArr.count > 0) {
+        [self.unitLabelArr makeObjectsPerformSelector:@selector(removeFromSuperview)];
     }
+    
+    // 2. 清空数组
+    self.unitLabelArr = nil;
+    
+    // 3. 重新创建并添加新单位标签
     self.unitLabelArr = [self setupPickerUnitLabel:self.pickerView unitArr:self.unitArr];
 }
 

@@ -88,7 +88,7 @@ MKBXSHallSensorHeaderViewDelegate>
     [self.headerView mas_remakeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);
         make.right.mas_equalTo(0);
-        make.top.mas_equalTo(self.view.mas_safeAreaLayoutGuideTop);
+        make.top.equalTo(self.view).offset(kTopBarHeight);
         make.height.mas_equalTo(60.f);
     }];
 }

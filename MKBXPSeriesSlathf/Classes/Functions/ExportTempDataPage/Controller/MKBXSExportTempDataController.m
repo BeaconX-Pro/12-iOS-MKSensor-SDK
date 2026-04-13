@@ -18,7 +18,7 @@
 
 #import "MKHudManager.h"
 #import "MKCustomUIAdopter.h"
-#import "MKAlertController.h"
+#import "MKAlertView.h"
 
 #import "MKBXSExcelManager.h"
 
@@ -178,22 +178,19 @@ MKBXSFilterHistoryDataViewDelegate>
 }
 
 - (void)bxs_deleteButtonPressed {
-    NSString *msg = @"Are you sure to erase all the saved temperature datas？";
-    MKAlertController *alertController = [MKAlertController alertControllerWithTitle:@"Warning!"
-                                                                             message:msg
-                                                                      preferredStyle:UIAlertControllerStyleAlert];
-    alertController.notificationName = @"mk_bxs_needDismissAlert";
     @weakify(self);
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+    MKAlertViewAction *cancelAction = [[MKAlertViewAction alloc] initWithTitle:@"Cancel" handler:^{
     }];
-    [alertController addAction:cancelAction];
-    UIAlertAction *moreAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+    
+    MKAlertViewAction *confirmAction = [[MKAlertViewAction alloc] initWithTitle:@"OK" handler:^{
         @strongify(self);
         [self deleteRecordDatas];
     }];
-    [alertController addAction:moreAction];
-    
-    [self presentViewController:alertController animated:YES completion:nil];
+    NSString *msg = @"Are you sure to erase all the saved temperature datas?";
+    MKAlertView *alertView = [[MKAlertView alloc] init];
+    [alertView addAction:cancelAction];
+    [alertView addAction:confirmAction];
+    [alertView showAlertWithTitle:@"Warning!" message:msg notificationName:@"mk_bxs_needDismissAlert"];
 }
 
 - (void)bxs_exportButtonPressed {
@@ -464,8 +461,8 @@ MKBXSFilterHistoryDataViewDelegate>
     [self.backView mas_remakeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(5.f);
         make.right.mas_equalTo(-5.f);
-        make.top.mas_equalTo(self.view.mas_safeAreaLayoutGuideTop).mas_offset(10.f);
-        make.bottom.mas_equalTo(self.view.mas_safeAreaLayoutGuideBottom).mas_offset(-10.f);
+        make.top.equalTo(self.view).offset(kTopBarHeight + 10.f);
+        make.bottom.equalTo(self.view).offset(-(kSafeAreaHeight + 10.f));
     }];
     [self.backView addSubview:self.topView];
     [self.topView mas_makeConstraints:^(MASConstraintMaker *make) {

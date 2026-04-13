@@ -310,7 +310,7 @@ MKBXSSyncTimeCellDelegate>
 
 #pragma mark - UI
 - (void)loadSubViews {
-    self.titleLabel.font = MKFont(15.f);
+    [self setNavTitleFont:MKFont(15.f)];
     self.defaultTitle = @"Temperature & Humidity";
     [self.rightButton setImage:LOADICON(@"MKBXPSeriesSlathf", @"MKBXSTHSensorController", @"bxs_slotSaveIcon.png") forState:UIControlStateNormal];
     self.view.backgroundColor = RGBCOLOR(242, 242, 242);
@@ -318,8 +318,8 @@ MKBXSSyncTimeCellDelegate>
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(5.f);
         make.right.mas_equalTo(-5.f);
-        make.top.mas_equalTo(self.view.mas_safeAreaLayoutGuideTop);
-        make.bottom.mas_equalTo(self.view.mas_safeAreaLayoutGuideBottom);
+        make.top.equalTo(self.view).offset(kTopBarHeight);
+        make.bottom.equalTo(self.view).offset(-kSafeAreaHeight);
     }];
 }
 

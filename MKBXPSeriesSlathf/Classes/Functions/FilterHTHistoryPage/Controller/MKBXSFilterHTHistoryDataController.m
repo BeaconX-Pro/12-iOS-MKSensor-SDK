@@ -201,8 +201,8 @@ MKBXSFilterHTHistoryHeaderViewDelegate>
     [self.backView mas_remakeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(5.f);
         make.right.mas_equalTo(-5.f);
-        make.top.mas_equalTo(self.view.mas_safeAreaLayoutGuideTop).mas_offset(10.f);
-        make.bottom.mas_equalTo(self.view.mas_safeAreaLayoutGuideBottom).mas_offset(-10.f);
+        make.top.equalTo(self.view).offset(kTopBarHeight + 10.f);
+        make.bottom.equalTo(self.view).offset(-(kSafeAreaHeight + 10.f));
     }];
     [self.backView addSubview:self.topView];
     [self.topView mas_makeConstraints:^(MASConstraintMaker *make) {
