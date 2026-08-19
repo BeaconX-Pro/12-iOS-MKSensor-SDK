@@ -72,7 +72,7 @@ MKBXSScanDeviceInfoCellDelegate>
 
 @property (nonatomic, strong)UIButton *refreshButton;
 
-@property (nonatomic, strong)dispatch_source_t scanTimer;
+//@property (nonatomic, strong)dispatch_source_t scanTimer;
 
 /// 定时刷新
 @property (nonatomic, assign)CFRunLoopObserverRef observerRef;
@@ -396,9 +396,9 @@ MKBXSScanDeviceInfoCellDelegate>
     //停止扫描
     [self.refreshIcon.layer removeAnimationForKey:@"mk_refreshAnimationKey"];
     [[MKBXSCentralManager shared] stopScan];
-    if (self.scanTimer) {
-        dispatch_cancel(self.scanTimer);
-    }
+//    if (self.scanTimer) {
+//        dispatch_cancel(self.scanTimer);
+//    }
     [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
     [[MKBXSCentralManager shared] readNeedPasswordWithPeripheral:peripheral sucBlock:^(NSDictionary * _Nonnull result) {
         [[MKHudManager share] hide];

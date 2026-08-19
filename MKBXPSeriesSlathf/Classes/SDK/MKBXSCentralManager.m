@@ -97,7 +97,7 @@ static dispatch_once_t onceToken;
                                 advertisementData:(NSDictionary<NSString *,id> *)advertisementData
                                              RSSI:(NSNumber *)RSSI {
     dispatch_async(dispatch_get_global_queue(0, 0), ^{
-//        NSLog(@"%@",advertisementData);
+        NSLog(@"%@",advertisementData);
         if ([advertisementData[CBAdvertisementDataLocalNameKey] isEqualToString:@"MK_OTA"]) {
             //OTA广播帧
             MKBXSOTABeacon *beaconModel = [[MKBXSOTABeacon alloc] init];
