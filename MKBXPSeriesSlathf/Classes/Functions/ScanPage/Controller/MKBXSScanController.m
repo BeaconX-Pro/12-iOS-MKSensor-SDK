@@ -181,43 +181,8 @@ MKBXSScanDeviceInfoCellDelegate>
 
 #pragma mark - mk_bxs_centralManagerScanDelegate
 - (void)mk_bxs_receiveBeacon:(NSArray <MKBXSBaseBeacon *>*)beaconList {
-    if (self.scanType == mk_bxs_scanType_common) {
-        for (MKBXSBaseBeacon *beacon in beaconList) {
-            [self updateDataWithBeacon:beacon];
-        }
-        return;
-    }
-    if (self.scanType == mk_bxs_scanType_temperatureAndHumidity) {
-        //只要温湿度
-        for (MKBXSBaseBeacon *beacon in beaconList) {
-            if ([beacon isKindOfClass:MKBXSSensorInfoBeacon.class]) {
-                MKBXSSensorInfoBeacon *tempBeacon = (MKBXSSensorInfoBeacon *)beacon;
-                if (tempBeacon.tempSensor && tempBeacon.humiditySensor) {
-                    //支持温湿度的
-                    [self updateDataWithBeacon:beacon];
-                }
-            }else if ([beacon isKindOfClass:MKBXSOTABeacon.class]) {
-                //OTA
-                [self updateDataWithBeacon:beacon];
-            }
-        }
-        return;
-    }
-    if (self.scanType == mk_bxs_scanType_temperature) {
-        //只要温度
-        for (MKBXSBaseBeacon *beacon in beaconList) {
-            if ([beacon isKindOfClass:MKBXSSensorInfoBeacon.class]) {
-                MKBXSSensorInfoBeacon *tempBeacon = (MKBXSSensorInfoBeacon *)beacon;
-                if (tempBeacon.tempSensor && !tempBeacon.humiditySensor) {
-                    //支持温湿度的
-                    [self updateDataWithBeacon:beacon];
-                }
-            }else if ([beacon isKindOfClass:MKBXSOTABeacon.class]) {
-                //OTA
-                [self updateDataWithBeacon:beacon];
-            }
-        }
-        return;
+    for (MKBXSBaseBeacon *beacon in beaconList) {
+        [self updateDataWithBeacon:beacon];
     }
 }
 

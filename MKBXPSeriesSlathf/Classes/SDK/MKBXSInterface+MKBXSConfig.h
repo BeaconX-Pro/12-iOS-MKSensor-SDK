@@ -14,10 +14,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MKBXSInterface (MKBXSConfig)
 
-#pragma mark - AA01 自定义
+#pragma mark - ==================== 0x21 三轴传感器配置 ====================
 
 /**
- Setting the sampling rate, scale and sensitivity of the 3-axis accelerometer sensor
+ Setting the sampling rate, scale and sensitivity of the 3-axis accelerometer sensor (0x21)
 
  @param dataRate sampling rate
  @param acceleration acceleration
@@ -35,15 +35,19 @@ NS_ASSUME_NONNULL_BEGIN
                              sucBlock:(void (^)(void))sucBlock
                           failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Configure ADV Channel.
-/// @param channel channel
+#pragma mark - ==================== 0x23 按键复位配置 ====================
+
+/// Reset Device by button. (0x23)
+/// @param isOn isOn
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
-+ (void)bxs_configADVChannel:(mk_bxs_advChannel)channel
-                    sucBlock:(void (^)(void))sucBlock
-                 failedBlock:(void (^)(NSError *error))failedBlock;
++ (void)bxs_configResetDeviceByButtonStatus:(BOOL)isOn
+                                   sucBlock:(void (^)(void))sucBlock
+                                failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// The broadcast parameters of the channel after triggering.
+#pragma mark - ==================== 0x24 触发后通道广播参数配置 ====================
+
+/// The broadcast parameters of the channel after triggering. (0x24)
 /// @param index Number of the channel.(0~2)
 /// @param advInterval Adv Interval.1~100(Unit:100ms)
 /// @param advDuration Adv Duration.1s~65535s.
@@ -59,55 +63,9 @@ NS_ASSUME_NONNULL_BEGIN
                                      sucBlock:(void (^)(void))sucBlock
                                   failedBlock:(void (^)(NSError *error))failedBlock;
 
-/**
- Setting device power off
+#pragma mark - ==================== 0x25 霍尔开关机配置 ====================
 
- @param sucBlock Success callback
- @param failedBlock Failure callback
- */
-+ (void)bxs_configPowerOffWithSucBlock:(void (^)(void))sucBlock
-                           failedBlock:(void (^)(NSError *error))failedBlock;
-
-/// Reset.
-/// @param sucBlock Success callback
-/// @param failedBlock Failure callback
-+ (void)bxs_factoryResetWithSucBlock:(void (^)(void))sucBlock
-                         failedBlock:(void (^)(NSError *error))failedBlock;
-
-
-
-
-
-
-
-
-
-/// Hall sensor status data store.
-/// @param isOn isOn
-/// @param sucBlock Success callback
-/// @param failedBlock Failure callback
-+ (void)bxs_configHallDataStoreStatus:(BOOL)isOn 
-                             sucBlock:(void (^)(void))sucBlock
-                          failedBlock:(void (^)(NSError *error))failedBlock;
-
-/// Clear Hall sensor history data.
-/// @param sucBlock Success callback
-/// @param failedBlock Failure callback
-+ (void)bxs_clearHallHistoryDataWithSucBlock:(void (^)(void))sucBlock
-                                 failedBlock:(void (^)(NSError *error))failedBlock;
-
-
-
-#pragma mark - 新做
-/// Reset Device by button.
-/// @param isOn isOn
-/// @param sucBlock Success callback
-/// @param failedBlock Failure callback
-+ (void)bxs_configResetDeviceByButtonStatus:(BOOL)isOn
-                                   sucBlock:(void (^)(void))sucBlock
-                                failedBlock:(void (^)(NSError *error))failedBlock;
-
-/// Hall Sensor Status.
+/// Hall Sensor Status. (0x25)
 /// @param isOn isOn
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
@@ -115,7 +73,27 @@ NS_ASSUME_NONNULL_BEGIN
                           sucBlock:(void (^)(void))sucBlock
                        failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Close Slot Trigger.
+#pragma mark - ==================== 0x26 关机 ====================
+
+/**
+ Setting device power off (0x26)
+ @param sucBlock Success callback
+ @param failedBlock Failure callback
+ */
++ (void)bxs_configPowerOffWithSucBlock:(void (^)(void))sucBlock
+                           failedBlock:(void (^)(NSError *error))failedBlock;
+
+#pragma mark - ==================== 0x28 恢复出厂设置 ====================
+
+/// Reset. (0x28)
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_factoryResetWithSucBlock:(void (^)(void))sucBlock
+                         failedBlock:(void (^)(NSError *error))failedBlock;
+
+#pragma mark - ==================== 0x31 触发参数配置 ====================
+
+/// Close Slot Trigger. (0x31)
 /// @param index Number of the channel.(0~2)
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
@@ -123,7 +101,7 @@ NS_ASSUME_NONNULL_BEGIN
                              sucBlock:(void (^)(void))sucBlock
                           failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Temperature triggered parameters.
+/// Temperature triggered parameters. (0x31)
 /// @param slotIndex 0~2.Number of the channel.
 /// @param event 0:Temperature is more than or equal to the threshold.  1:Temperature is less than the threshold.
 /// @param temperature -40℃~150℃.
@@ -137,7 +115,7 @@ NS_ASSUME_NONNULL_BEGIN
                                   sucBlock:(void (^)(void))sucBlock
                                failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Humidity triggered parameters.
+/// Humidity triggered parameters. (0x31)
 /// @param slotIndex 0~2.Number of the channel.
 /// @param event 0:Humidity is more than or equal to the threshold.  1:Humidity is less than the threshold.
 /// @param humidity 0 %RH~100 %RH.
@@ -151,7 +129,7 @@ NS_ASSUME_NONNULL_BEGIN
                                sucBlock:(void (^)(void))sucBlock
                             failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Motion Detection triggered parameters.
+/// Motion Detection triggered parameters. (0x31)
 /// @param slotIndex 0~2.Number of the channel.
 /// @param event 0:Device start moving. 1:Device remains stationary.
 /// @param period 1s~65535s.
@@ -165,7 +143,7 @@ NS_ASSUME_NONNULL_BEGIN
                                       sucBlock:(void (^)(void))sucBlock
                                    failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Hall triggered parameters.
+/// Hall triggered parameters. (0x31)
 /// @param slotIndex 0~2.Number of the channel.
 /// @param event 0:Door open. 1:Door close.
 /// @param lockedADV Lock Event Occurs ADV Duration.
@@ -177,9 +155,10 @@ NS_ASSUME_NONNULL_BEGIN
                            sucBlock:(void (^)(void))sucBlock
                         failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Configure channel data as NO DATA.
+#pragma mark - ==================== 0x32 触发前广播参数配置 ====================
+
+/// Configure channel data (Pre-trigger) as NO DATA. (0x32)
 /// @param index Number of the channel.(0~2)
-/// @param type mk_bxs_slotDataType_beforeTriggerData:Pre-trigger broadcasting and related advertising parameters   mk_bxs_slotDataType_triggerData:Advertising parameters of trigger event occurs  mk_bxs_slotDataType_slotData:channel broadcast content.
 /// @param advParams ADV Params
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
@@ -189,9 +168,8 @@ NS_ASSUME_NONNULL_BEGIN
                              sucBlock:(void (^)(void))sucBlock
                           failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Configure channel data as UID.
+/// Configure channel data (Pre-trigger) as UID. (0x32)
 /// @param index Number of the channel.(0~2)
-/// @param type mk_bxs_slotDataType_beforeTriggerData:Pre-trigger broadcasting and related advertising parameters   mk_bxs_slotDataType_triggerData:Advertising parameters of trigger event occurs  mk_bxs_slotDataType_slotData:channel broadcast content.
 /// @param advParams ADV Params
 /// @param namespaceID 10 Bytes.
 /// @param instanceID 6 Bytes.
@@ -205,9 +183,8 @@ NS_ASSUME_NONNULL_BEGIN
                           sucBlock:(void (^)(void))sucBlock
                        failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Configure channel data as URL
+/// Configure channel data (Pre-trigger) as URL. (0x32)
 /// @param index Number of the channel.(0~2)
-/// @param type mk_bxs_slotDataType_beforeTriggerData:Pre-trigger broadcasting and related advertising parameters   mk_bxs_slotDataType_triggerData:Advertising parameters of trigger event occurs  mk_bxs_slotDataType_slotData:channel broadcast content.
 /// @param advParams ADV Params
 /// @param urlType urlType
 /// @param urlContent 1~17 ascii characters.
@@ -221,9 +198,8 @@ NS_ASSUME_NONNULL_BEGIN
                           sucBlock:(void (^)(void))sucBlock
                        failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Configure channel data as TLM.
+/// Configure channel data (Pre-trigger) as TLM. (0x32)
 /// @param index Number of the channel.(0~2)
-/// @param type mk_bxs_slotDataType_beforeTriggerData:Pre-trigger broadcasting and related advertising parameters   mk_bxs_slotDataType_triggerData:Advertising parameters of trigger event occurs  mk_bxs_slotDataType_slotData:channel broadcast content.
 /// @param advParams ADV Params
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
@@ -233,9 +209,8 @@ NS_ASSUME_NONNULL_BEGIN
                           sucBlock:(void (^)(void))sucBlock
                        failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Configure channel data as iBeacon.
+/// Configure channel data (Pre-trigger) as iBeacon. (0x32)
 /// @param index Number of the channel.(0~2)
-/// @param type mk_bxs_slotDataType_beforeTriggerData:Pre-trigger broadcasting and related advertising parameters   mk_bxs_slotDataType_triggerData:Advertising parameters of trigger event occurs  mk_bxs_slotDataType_slotData:channel broadcast content.
 /// @param advParams ADV Params
 /// @param major 0~65535
 /// @param minor 0~65535
@@ -251,9 +226,8 @@ NS_ASSUME_NONNULL_BEGIN
                              sucBlock:(void (^)(void))sucBlock
                           failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Configure channel data as Sensor Info.
+/// Configure channel data (Pre-trigger) as Sensor Info. (0x32)
 /// @param index Number of the channel.(0~2)
-/// @param type mk_bxs_slotDataType_beforeTriggerData:Pre-trigger broadcasting and related advertising parameters   mk_bxs_slotDataType_triggerData:Advertising parameters of trigger event occurs  mk_bxs_slotDataType_slotData:channel broadcast content.
 /// @param advParams ADV Params
 /// @param deviceName 1~20 ascii characters.
 /// @param tagID 1~6 Bytes.
@@ -267,7 +241,9 @@ NS_ASSUME_NONNULL_BEGIN
                                  sucBlock:(void (^)(void))sucBlock
                               failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Configure channel triggered data as NO DATA.
+#pragma mark - ==================== 0x33 触发广播参数配置 ====================
+
+/// Configure channel triggered data as NO DATA. (0x33)
 /// @param index Number of the channel.(0~2)
 /// @param advParams ADV Params
 /// @param sucBlock Success callback
@@ -277,7 +253,7 @@ NS_ASSUME_NONNULL_BEGIN
                                       sucBlock:(void (^)(void))sucBlock
                                    failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Configure channel triggered data as UID.
+/// Configure channel triggered data as UID. (0x33)
 /// @param index Number of the channel.(0~2)
 /// @param advParams ADV Params
 /// @param namespaceID 10 Bytes.
@@ -291,7 +267,7 @@ NS_ASSUME_NONNULL_BEGIN
                                    sucBlock:(void (^)(void))sucBlock
                                 failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Configure channel triggered data as URL
+/// Configure channel triggered data as URL. (0x33)
 /// @param index Number of the channel.(0~2)
 /// @param advParams ADV Params
 /// @param urlType urlType
@@ -305,7 +281,7 @@ NS_ASSUME_NONNULL_BEGIN
                                    sucBlock:(void (^)(void))sucBlock
                                 failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Configure channe triggeredl data as TLM.
+/// Configure channel triggered data as TLM. (0x33)
 /// @param index Number of the channel.(0~2)
 /// @param advParams ADV Params
 /// @param sucBlock Success callback
@@ -315,7 +291,7 @@ NS_ASSUME_NONNULL_BEGIN
                                    sucBlock:(void (^)(void))sucBlock
                                 failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Configure channel triggered data as iBeacon.
+/// Configure channel triggered data as iBeacon. (0x33)
 /// @param index Number of the channel.(0~2)
 /// @param advParams ADV Params
 /// @param major 0~65535
@@ -331,7 +307,7 @@ NS_ASSUME_NONNULL_BEGIN
                                       sucBlock:(void (^)(void))sucBlock
                                    failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Configure channel triggered data as Sensor Info.
+/// Configure channel triggered data as Sensor Info. (0x33)
 /// @param index Number of the channel.(0~2)
 /// @param advParams ADV Params
 /// @param deviceName 1~20 ascii characters.
@@ -345,7 +321,19 @@ NS_ASSUME_NONNULL_BEGIN
                                           sucBlock:(void (^)(void))sucBlock
                                        failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Direction finding(CTE).
+#pragma mark - ==================== 0x35 ADV信道配置 ====================
+
+/// Configure ADV Channel. (0x35)
+/// @param channel channel
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_configADVChannel:(mk_bxs_advChannel)channel
+                    sucBlock:(void (^)(void))sucBlock
+                 failedBlock:(void (^)(NSError *error))failedBlock;
+
+#pragma mark - ==================== 0x36 AOA CTE配置 ====================
+
+/// Direction finding(CTE). (0x36)
 /// @param isOn isOn
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
@@ -353,7 +341,9 @@ NS_ASSUME_NONNULL_BEGIN
                                 sucBlock:(void (^)(void))sucBlock
                              failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Configure the connectable state of the device.
+#pragma mark - ==================== 0x37 可连接状态配置 ====================
+
+/// Configure the connectable state of the device. (0x37)
 /// @param connectable connectable
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
@@ -361,23 +351,9 @@ NS_ASSUME_NONNULL_BEGIN
                      sucBlock:(void (^)(void))sucBlock
                   failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Delete the temperature and humidity data stored in the device.
-/// @param sucBlock success callback
-/// @param failedBlock failed callback
-+ (void)bxs_deleteBXPRecordHTDatasWithSucBlock:(void (^)(void))sucBlock
-                                   failedBlock:(void (^)(NSError *error))failedBlock;
+#pragma mark - ==================== 0x3c Tag ID自动填充配置 ====================
 
-/// Remote LED reminder parameters.
-/// @param blinkingTime Blinking time.1 ~ 600(Unit:100ms)
-/// @param blinkingInterval Blinking interval.1 ~ 100(Unit:100ms)
-/// @param sucBlock Success callback
-/// @param failedBlock Failure callback
-+ (void)bxs_configRemoteReminderLEDNotiParams:(NSInteger)blinkingTime
-                             blinkingInterval:(NSInteger)blinkingInterval
-                                     sucBlock:(void (^)(void))sucBlock
-                                  failedBlock:(void (^)(NSError *error))failedBlock;
-
-/// Tag ID Autofill status.
+/// Tag ID Autofill status. (0x3c)
 /// @param isOn isOn
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
@@ -385,7 +361,9 @@ NS_ASSUME_NONNULL_BEGIN
                              sucBlock:(void (^)(void))sucBlock
                           failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Sync device time.
+#pragma mark - ==================== 0x3f 设备时间同步 ====================
+
+/// Sync device time. (0x3f)
 /// @param timestamp UTC
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
@@ -393,7 +371,9 @@ NS_ASSUME_NONNULL_BEGIN
                     sucBlock:(void (^)(void))sucBlock
                  failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// T&H Data Store Params.
+#pragma mark - ==================== 0x40 温湿度存储配置 ====================
+
+/// T&H Data Store Params. (0x40)
 /// @param isOn isOn
 /// @param interval Temperature and humidity data storage time interval.0s~65535s.
 /// @param sucBlock Success callback
@@ -403,9 +383,10 @@ NS_ASSUME_NONNULL_BEGIN
                            sucBlock:(void (^)(void))sucBlock
                         failedBlock:(void (^)(NSError *error))failedBlock;
 
-/**
- Setting the temperature and humidity sampling rate
+#pragma mark - ==================== 0x41 温湿度采样率配置 ====================
 
+/**
+ Setting the temperature and humidity sampling rate (0x41)
  @param rate Sampling rate, the unit is S, that is, how many seconds to sample the temperature and humidity data, 1s~65535s
  @param sucBlock success callback
  @param failedBlock failed callback
@@ -414,7 +395,29 @@ NS_ASSUME_NONNULL_BEGIN
                         sucBlock:(void (^)(void))sucBlock
                      failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Remote Buzzer reminder parameters.
+#pragma mark - ==================== 0x42 删除温湿度历史数据 ====================
+
+/// Delete the temperature and humidity data stored in the device. (0x42)
+/// @param sucBlock success callback
+/// @param failedBlock failed callback
++ (void)bxs_deleteBXPRecordHTDatasWithSucBlock:(void (^)(void))sucBlock
+                                   failedBlock:(void (^)(NSError *error))failedBlock;
+
+#pragma mark - ==================== 0x61 远程LED提醒配置 ====================
+
+/// Remote LED reminder parameters. (0x61)
+/// @param blinkingTime Blinking time.1 ~ 600(Unit:100ms)
+/// @param blinkingInterval Blinking interval.1 ~ 100(Unit:100ms)
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_configRemoteReminderLEDNotiParams:(NSInteger)blinkingTime
+                             blinkingInterval:(NSInteger)blinkingInterval
+                                     sucBlock:(void (^)(void))sucBlock
+                                  failedBlock:(void (^)(NSError *error))failedBlock;
+
+#pragma mark - ==================== 0x62 远程蜂鸣器提醒配置 ====================
+
+/// Remote Buzzer reminder parameters. (0x62)
 /// @param ringTime Ringing time.1 ~ 600(Unit:100ms)
 /// @param ringInterval Ringing interval.1 ~ 100(Unit:100ms)
 /// @param sucBlock Success callback
@@ -424,7 +427,9 @@ NS_ASSUME_NONNULL_BEGIN
                                         sucBlock:(void (^)(void))sucBlock
                                      failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Remote Buzzer reminder ringing frequency.
+#pragma mark - ==================== 0x63 蜂鸣器频率配置 ====================
+
+/// Remote Buzzer reminder ringing frequency. (0x63)
 /// @param frequency frequency.
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
@@ -432,13 +437,9 @@ NS_ASSUME_NONNULL_BEGIN
                                        sucBlock:(void (^)(void))sucBlock
                                     failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Battery Reset.
-/// @param sucBlock Success callback
-/// @param failedBlock Failure callback
-+ (void)bxs_batteryResetWithSucBlock:(void (^)(void))sucBlock
-                         failedBlock:(void (^)(NSError *error))failedBlock;
+#pragma mark - ==================== 0x65 触发LED提醒状态配置 ====================
 
-/// Configure the trigger LED indicator light reminder status.
+/// Configure the trigger LED indicator light reminder status. (0x65)
 /// @param isOn isOn
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
@@ -446,19 +447,33 @@ NS_ASSUME_NONNULL_BEGIN
                                    sucBlock:(void (^)(void))sucBlock
                                 failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Clear the count of the Magnetic trigger.
+#pragma mark - ==================== 0x68 清除霍尔触发次数 ====================
+
+/// Clear the count of the Magnetic trigger. (0x68)
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
 + (void)bxs_clearHallTriggerCountWithSucBlock:(void (^)(void))sucBlock
                                   failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Clear the count of the motion trigger.
+#pragma mark - ==================== 0x69 清除移动触发次数 ====================
+
+/// Clear the count of the motion trigger. (0x69)
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
 + (void)bxs_clearMotionTriggerCountWithSucBlock:(void (^)(void))sucBlock
                                     failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Configure Battery ADV Mode.
+#pragma mark - ==================== 0x6b 电池重置 ====================
+
+/// Battery Reset. (0x6b)
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_batteryResetWithSucBlock:(void (^)(void))sucBlock
+                         failedBlock:(void (^)(NSError *error))failedBlock;
+
+#pragma mark - ==================== 0x6c 电池广播模式配置 ====================
+
+/// Configure Battery ADV Mode. (0x6c)
 /// @param mode mode
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
@@ -466,9 +481,35 @@ NS_ASSUME_NONNULL_BEGIN
                         sucBlock:(void (^)(void))sucBlock
                      failedBlock:(void (^)(NSError *error))failedBlock;
 
-#pragma mark - AA07 密码相关
+#pragma mark - ==================== 0x6d 霍尔记录开关配置 ====================
 
-/// Configure the current connection password of the device.
+/// Hall sensor status data store. (0x6d)
+/// @param isOn isOn
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_configHallDataStoreStatus:(BOOL)isOn
+                             sucBlock:(void (^)(void))sucBlock
+                          failedBlock:(void (^)(NSError *error))failedBlock;
+
+#pragma mark - ==================== 0x6f 清除霍尔历史数据 ====================
+
+/// Clear Hall sensor history data. (0x6f)
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_clearHallHistoryDataWithSucBlock:(void (^)(void))sucBlock
+                                 failedBlock:(void (^)(NSError *error))failedBlock;
+
+#pragma mark - ==================== AA07 密码相关 (0x51, 0x52) ====================
+
+/// Verify the current connection password of the device. (0x51)
+/// @param password 1~16 ascii characters.
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_verifyConnectPassword:(NSString *)password
+                         sucBlock:(void (^)(void))sucBlock
+                      failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Configure the current connection password of the device. (0x52)
 /// @param password 1~16 ascii characters.
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
@@ -476,7 +517,7 @@ NS_ASSUME_NONNULL_BEGIN
                          sucBlock:(void (^)(void))sucBlock
                       failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Whether the device has enabled password verification when connecting. When the device has disabled password verification, no password is required to connect to the device, otherwise a connection password is required.
+/// Whether the device has enabled password verification when connecting. (0x53)
 /// @param isOn isOn
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback

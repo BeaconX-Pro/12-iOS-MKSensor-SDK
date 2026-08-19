@@ -8,7 +8,7 @@
 
 #import "MKAppDelegate.h"
 
-#import "MKBXSOptionsController.h"
+#import "MKBXSScanController.h"
 
 @implementation MKAppDelegate
 
@@ -16,7 +16,7 @@
 {
     _window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
     _window.backgroundColor = [UIColor whiteColor];
-    MKBXSOptionsController *vc = [[MKBXSOptionsController alloc] init];
+    MKBXSScanController *vc = [[MKBXSScanController alloc] init];
     UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:vc];
     _window.rootViewController = nav;
     [_window makeKeyAndVisible];

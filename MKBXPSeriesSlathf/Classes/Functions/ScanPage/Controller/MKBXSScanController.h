@@ -10,15 +10,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-typedef NS_ENUM(NSInteger, mk_bxs_scanType) {
-    mk_bxs_scanType_common,
-    mk_bxs_scanType_temperatureAndHumidity,
-    mk_bxs_scanType_temperature,
-};
-
 @interface MKBXSScanController : MKBaseViewController
-
-@property (nonatomic, assign)mk_bxs_scanType scanType;
 
 @end
 

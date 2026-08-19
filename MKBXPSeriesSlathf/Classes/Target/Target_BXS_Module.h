@@ -12,7 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface Target_BXS_Module : NSObject
 
-- (UIViewController *)Action_BXS_Module_OptionsController:(NSDictionary *)params;
+- (UIViewController *)Action_BXS_Module_ScanController:(NSDictionary *)params;
 
 @end
 

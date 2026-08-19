@@ -22,7 +22,33 @@
 
 @implementation MKBXSInterface
 
-#pragma mark ***********************************Custom****************************************
+#pragma mark - ==================== Private Methods ====================
+
++ (void)readDataWithTaskID:(mk_bxs_taskOperationID)taskID
+                   cmdFlag:(NSString *)flag
+                  sucBlock:(void (^)(id returnData))sucBlock
+               failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@",@"ea00",flag,@"00"];
+    [centralManager addTaskWithTaskID:taskID
+                       characteristic:peripheral.bxs_custom
+                          commandData:commandString
+                         successBlock:sucBlock
+                         failureBlock:failedBlock];
+}
+
++ (void)readPasswordDataWithTaskID:(mk_bxs_taskOperationID)taskID
+                           cmdFlag:(NSString *)flag
+                          sucBlock:(void (^)(id returnData))sucBlock
+                       failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@",@"ea00",flag,@"00"];
+    [centralManager addTaskWithTaskID:taskID
+                       characteristic:peripheral.bxs_password
+                          commandData:commandString
+                         successBlock:sucBlock
+                         failureBlock:failedBlock];
+}
+
+#pragma mark - ==================== Custom (0x20 - 0x2F) ====================
 
 + (void)bxs_readMacAddressWithSucBlock:(void (^)(id returnData))sucBlock
                            failedBlock:(void (^)(NSError *error))failedBlock {
@@ -36,6 +62,38 @@
                                     failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_bxs_taskReadThreeAxisDataParamsOperation
                      cmdFlag:@"21"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)bxs_readResetDeviceByButtonStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                          failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxs_taskReadResetDeviceByButtonStatusOperation
+                     cmdFlag:@"23"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)bxs_readTriggeredSlotParamsWithIndex:(NSInteger)index
+                                    sucBlock:(void (^)(id returnData))sucBlock
+                                 failedBlock:(void (^)(NSError *error))failedBlock {
+    if (index < 0 || index > 2) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *indexString = [MKBLEBaseSDKAdopter fetchHexValue:(index + 3) byteLen:1];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@",@"ea002401",indexString];
+    [centralManager addTaskWithTaskID:mk_bxs_taskReadTriggeredSlotParamsOperation
+                       characteristic:peripheral.bxs_custom
+                          commandData:commandString
+                         successBlock:sucBlock
+                         failureBlock:failedBlock];
+}
+
++ (void)bxs_readHallSensorStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                 failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxs_taskReadHallSensorStatusOperation
+                     cmdFlag:@"25"
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
 }
@@ -88,52 +146,6 @@
                  failedBlock:failedBlock];
 }
 
-+ (void)bxs_readConnectableWithSucBlock:(void (^)(id returnData))sucBlock
-                            failedBlock:(void (^)(NSError *error))failedBlock {
-    [self readDataWithTaskID:mk_bxs_taskReadConnectableOperation
-                     cmdFlag:@"37"
-                    sucBlock:sucBlock
-                 failedBlock:failedBlock];
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-+ (void)bxs_readTriggeredSlotParamsWithIndex:(NSInteger)index
-                                    sucBlock:(void (^)(id returnData))sucBlock
-                                 failedBlock:(void (^)(NSError *error))failedBlock {
-    if (index < 0 || index > 2) {
-        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
-        return;
-    }
-    NSString *indexString = [MKBLEBaseSDKAdopter fetchHexValue:(index + 3) byteLen:1];
-    NSString *commandString = [NSString stringWithFormat:@"%@%@",@"ea002401",indexString];
-    [centralManager addTaskWithTaskID:mk_bxs_taskReadTriggeredSlotParamsOperation
-                       characteristic:peripheral.bxs_custom
-                          commandData:commandString
-                         successBlock:sucBlock
-                         failureBlock:failedBlock];
-}
-
-
-
-
-
 + (void)bxs_readDeviceTypeWithSucBlock:(void (^)(id returnData))sucBlock
                            failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_bxs_taskReadDeviceTypeOperation
@@ -142,69 +154,7 @@
                  failedBlock:failedBlock];
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-+ (void)bxs_readSlotAdvTypeWithSucBlock:(void (^)(id returnData))sucBlock
-                            failedBlock:(void (^)(NSError *error))failedBlock {
-    [self readDataWithTaskID:mk_bxs_taskReadSlotAdvTypeOperation
-                     cmdFlag:@"6c"
-                    sucBlock:sucBlock
-                 failedBlock:failedBlock];
-}
-
-+ (void)bxs_readHallDataStoreStatusWithSucBlock:(void (^)(id returnData))sucBlock
-                                    failedBlock:(void (^)(NSError *error))failedBlock {
-    [self readDataWithTaskID:mk_bxs_taskReadHallDataStoreStatusOperation
-                     cmdFlag:@"6d"
-                    sucBlock:sucBlock
-                 failedBlock:failedBlock];
-}
-
-+ (void)bxs_readHallHistoryDataWithSucBlock:(void (^)(id returnData))sucBlock
-                                failedBlock:(void (^)(NSError *error))failedBlock {
-    [self readDataWithTaskID:mk_bxs_taskReadHallHistoryDataOperation
-                     cmdFlag:@"6e"
-                    sucBlock:^(id returnData) {
-        NSArray *list = [MKBXSSDKDataAdopter parseHallData:returnData[@"result"]];
-        NSDictionary *resultDic = @{@"msg":@"success",
-                                    @"code":@"1",
-                                    @"result":@{
-                                        @"list":list
-                                    },
-                                };
-        sucBlock(resultDic);
-    } failedBlock:failedBlock];
-}
-
-
-#pragma mark - 新做的
-+ (void)bxs_readResetDeviceByButtonStatusWithSucBlock:(void (^)(id returnData))sucBlock
-                                          failedBlock:(void (^)(NSError *error))failedBlock {
-    [self readDataWithTaskID:mk_bxs_taskReadResetDeviceByButtonStatusOperation
-                     cmdFlag:@"23"
-                    sucBlock:sucBlock
-                 failedBlock:failedBlock];
-}
-
-+ (void)bxs_readHallSensorStatusWithSucBlock:(void (^)(id returnData))sucBlock
-                                 failedBlock:(void (^)(NSError *error))failedBlock {
-    [self readDataWithTaskID:mk_bxs_taskReadHallSensorStatusOperation
-                     cmdFlag:@"25"
-                    sucBlock:sucBlock
-                 failedBlock:failedBlock];
-}
+#pragma mark - ==================== Custom (0x30 - 0x3F) ====================
 
 + (void)bxs_readSlotTypeWithSucBlock:(void (^)(id returnData))sucBlock
                          failedBlock:(void (^)(NSError *error))failedBlock {
@@ -289,6 +239,14 @@
                  failedBlock:failedBlock];
 }
 
++ (void)bxs_readConnectableWithSucBlock:(void (^)(id returnData))sucBlock
+                            failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxs_taskReadConnectableOperation
+                     cmdFlag:@"37"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
 + (void)bxs_readTagIDAutofillStatusWithSucBlock:(void (^)(id returnData))sucBlock
                                     failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_bxs_taskTagIDAutofillStatusOperation
@@ -312,6 +270,8 @@
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
 }
+
+#pragma mark - ==================== Custom (0x40 - 0x4F) ====================
 
 + (void)bxs_readTHDataStoreParamsWithSucBlock:(void (^)(id returnData))sucBlock
                                   failedBlock:(void (^)(NSError *error))failedBlock {
@@ -344,6 +304,8 @@
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
 }
+
+#pragma mark - ==================== Custom (0x60 - 0x6F) ====================
 
 + (void)bxs_readRemoteReminderBuzzerFrequencyWithSucBlock:(void (^)(id returnData))sucBlock
                                               failedBlock:(void (^)(NSError *error))failedBlock {
@@ -393,16 +355,47 @@
                  failedBlock:failedBlock];
 }
 
-+ (void)bxs_readBatteryADVModeWithSucBlock:(void (^)(id returnData))sucBlock
-                               failedBlock:(void (^)(NSError *error))failedBlock {
-    [self readDataWithTaskID:mk_bxs_taskReadBatteryADVModeOperation
++ (void)bxs_readSlotAdvTypeWithSucBlock:(void (^)(id returnData))sucBlock
+                            failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxs_taskReadSlotAdvTypeOperation
                      cmdFlag:@"6c"
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
 }
 
++ (void)bxs_readHallDataStoreStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                    failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxs_taskReadHallDataStoreStatusOperation
+                     cmdFlag:@"6d"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
 
-#pragma mark - AA06 温湿度相关
++ (void)bxs_readHallHistoryDataWithSucBlock:(void (^)(id returnData))sucBlock
+                                failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxs_taskReadHallHistoryDataOperation
+                     cmdFlag:@"6e"
+                    sucBlock:^(id returnData) {
+        NSArray *list = [MKBXSSDKDataAdopter parseHallData:returnData[@"result"]];
+        NSDictionary *resultDic = @{@"msg":@"success",
+                                    @"code":@"1",
+                                    @"result":@{
+                                        @"list":list
+                                    },
+                                };
+        sucBlock(resultDic);
+    } failedBlock:failedBlock];
+}
+
++ (void)bxs_readDeviceBoardTypeWithSucBlock:(void (^)(id returnData))sucBlock
+                                failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxs_taskReadDeviceBoardTypeOperation
+                     cmdFlag:@"75"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
+#pragma mark - ==================== AA06 温湿度相关 (0x70) ====================
 
 + (void)bxs_readTemperatureHumidityDataWithSucBlock:(void (^)(id returnData))sucBlock
                                         failedBlock:(void (^)(NSError *error))failedBlock {
@@ -413,8 +406,7 @@
                              failureBlock:failedBlock];
 }
 
-
-#pragma mark - AA07 密码相关
+#pragma mark - ==================== AA07 密码相关 (0x53) ====================
 
 + (void)bxs_readPasswordVerificationWithSucBlock:(void (^)(id returnData))sucBlock
                                      failedBlock:(void (^)(NSError *error))failedBlock {
@@ -435,7 +427,7 @@
     } failedBlock:failedBlock];
 }
 
-#pragma mark - AA08 霍尔传感器数据
+#pragma mark - ==================== AA08 霍尔传感器数据 (0x90) ====================
 
 + (void)bxs_readMagnetStatusWithSucBlock:(void (^)(id returnData))sucBlock
                              failedBlock:(void (^)(NSError *error))failedBlock {
@@ -443,31 +435,6 @@
                            characteristic:peripheral.bxs_hallSensor
                              successBlock:sucBlock
                              failureBlock:failedBlock];
-}
-
-#pragma mark - private method
-+ (void)readDataWithTaskID:(mk_bxs_taskOperationID)taskID
-                   cmdFlag:(NSString *)flag
-                  sucBlock:(void (^)(id returnData))sucBlock
-               failedBlock:(void (^)(NSError *error))failedBlock {
-    NSString *commandString = [NSString stringWithFormat:@"%@%@%@",@"ea00",flag,@"00"];
-    [centralManager addTaskWithTaskID:taskID
-                       characteristic:peripheral.bxs_custom
-                          commandData:commandString
-                         successBlock:sucBlock
-                         failureBlock:failedBlock];
-}
-
-+ (void)readPasswordDataWithTaskID:(mk_bxs_taskOperationID)taskID
-                           cmdFlag:(NSString *)flag
-                          sucBlock:(void (^)(id returnData))sucBlock
-                       failedBlock:(void (^)(NSError *error))failedBlock {
-    NSString *commandString = [NSString stringWithFormat:@"%@%@%@",@"ea00",flag,@"00"];
-    [centralManager addTaskWithTaskID:taskID
-                       characteristic:peripheral.bxs_password
-                          commandData:commandString
-                         successBlock:sucBlock
-                         failureBlock:failedBlock];
 }
 
 @end

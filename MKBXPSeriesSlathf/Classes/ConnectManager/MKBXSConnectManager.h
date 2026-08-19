@@ -10,6 +10,14 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+typedef NS_ENUM(NSInteger, MKBXSDeviceType) {
+    MKBXSDeviceType_SLATHF          = 0,  // 主线/0x02(L03)/0x03(M1P)/0x05(M5) — 基线功能
+    MKBXSDeviceType_SLATHF_S05T     = 1,  // 板类型0x04 (S05T泡沫棉)
+    MKBXSDeviceType_SLATHF_DL002    = 2,  // 板类型0x06 / BXP-S06-SLATHF (EM4)(DL002)
+    MKBXSDeviceType_Atmosic         = 3,  // BXP-S-A
+    MKBXSDeviceType_Nordic          = 4,  // BXP-S-E(DL001)
+};
+
 @class CBPeripheral;
 @interface MKBXSConnectManager : NSObject
 
@@ -28,8 +36,11 @@ NS_ASSUME_NONNULL_BEGIN
 /// 0:No three-axis sensor 1:Lis2DH/Lis3DH 2:STK8328
 @property (nonatomic, assign)NSInteger accStatus;
 
-/// @"0":No temperature and humidity sensor   @"1":SHT30/SHT31(温湿度)    @"2":SHT40(温湿度)   @"3":STS40(温度)  @"4":SHT43(温湿度) 
+/// @"0":No temperature and humidity sensor   @"1":SHT30/SHT31(温湿度)    @"2":SHT40(温湿度)   @"3":STS40(温度)  @"4":SHT43(温湿度)
 @property (nonatomic, assign)NSInteger thStatus;
+
+/// 设备类型
+@property (nonatomic, assign)MKBXSDeviceType deviceType;
 
 + (MKBXSConnectManager *)shared;
 

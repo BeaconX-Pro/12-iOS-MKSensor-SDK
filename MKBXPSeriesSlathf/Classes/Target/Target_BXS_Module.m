@@ -8,12 +8,12 @@
 
 #import "Target_BXS_Module.h"
 
-#import "MKBXSOptionsController.h"
+#import "MKBXSScanController.h"
 
 @implementation Target_BXS_Module
 
-- (UIViewController *)Action_BXS_Module_OptionsController:(NSDictionary *)params {
-    MKBXSOptionsController *vc = [[MKBXSOptionsController alloc] init];
+- (UIViewController *)Action_BXS_Module_ScanController:(NSDictionary *)params {
+    MKBXSScanController *vc = [[MKBXSScanController alloc] init];
     return vc;
 }
 

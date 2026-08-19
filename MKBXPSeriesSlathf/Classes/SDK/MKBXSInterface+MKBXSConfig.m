@@ -22,7 +22,57 @@
 
 @implementation MKBXSInterface (MKBXSConfig)
 
-#pragma mark - AA01 自定义
+#pragma mark - ==================== Private Methods ====================
+
++ (void)configDataWithTaskID:(mk_bxs_taskOperationID)taskID
+                        data:(NSString *)data
+                    sucBlock:(void (^)(void))sucBlock
+                 failedBlock:(void (^)(NSError *error))failedBlock {
+    [centralManager addTaskWithTaskID:taskID characteristic:peripheral.bxs_custom commandData:data successBlock:^(id  _Nonnull returnData) {
+        BOOL success = [returnData[@"result"][@"success"] boolValue];
+        if (!success) {
+            [MKBLEBaseSDKAdopter operationSetParamsErrorBlock:failedBlock];
+            return ;
+        }
+        if (sucBlock) {
+            sucBlock();
+        }
+    } failureBlock:failedBlock];
+}
+
++ (void)configPasswordDataWithTaskID:(mk_bxs_taskOperationID)taskID
+                                data:(NSString *)data
+                            sucBlock:(void (^)(void))sucBlock
+                         failedBlock:(void (^)(NSError *error))failedBlock {
+    [centralManager addTaskWithTaskID:taskID characteristic:peripheral.bxs_password commandData:data successBlock:^(id  _Nonnull returnData) {
+        BOOL success = [returnData[@"result"][@"success"] boolValue];
+        if (!success) {
+            [MKBLEBaseSDKAdopter operationSetParamsErrorBlock:failedBlock];
+            return ;
+        }
+        if (sucBlock) {
+            sucBlock();
+        }
+    } failureBlock:failedBlock];
+}
+
++ (void)configHTDataWithTaskID:(mk_bxs_taskOperationID)taskID
+                          data:(NSString *)data
+                      sucBlock:(void (^)(void))sucBlock
+                   failedBlock:(void (^)(NSError *error))failedBlock {
+    [centralManager addTaskWithTaskID:taskID characteristic:peripheral.bxs_temperatureHumidity commandData:data successBlock:^(id  _Nonnull returnData) {
+        BOOL success = [returnData[@"result"][@"success"] boolValue];
+        if (!success) {
+            [MKBLEBaseSDKAdopter operationSetParamsErrorBlock:failedBlock];
+            return ;
+        }
+        if (sucBlock) {
+            sucBlock();
+        }
+    } failureBlock:failedBlock];
+}
+
+#pragma mark - ==================== 0x21 三轴传感器配置 ====================
 
 + (void)bxs_configThreeAxisDataParams:(mk_bxs_threeAxisDataRate)dataRate
                          acceleration:(mk_bxs_threeAxisDataAG)acceleration
@@ -43,26 +93,19 @@
                    failedBlock:failedBlock];
 }
 
-+ (void)bxs_configADVChannel:(mk_bxs_advChannel)channel
-                    sucBlock:(void (^)(void))sucBlock
-                 failedBlock:(void (^)(NSError *error))failedBlock {
-    NSString *rateString = [MKBXSSDKDataAdopter fetchAdvChannelCmd:channel];
-    NSString *commandString = [NSString stringWithFormat:@"%@%@",@"ea013501",rateString];
-    [self configDataWithTaskID:mk_bxs_taskConfigADVChannelOperation
+#pragma mark - ==================== 0x23 按键复位配置 ====================
+
++ (void)bxs_configResetDeviceByButtonStatus:(BOOL)isOn
+                                   sucBlock:(void (^)(void))sucBlock
+                                failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ea01230101" : @"ea01230100");
+    [self configDataWithTaskID:mk_bxs_taskConfigResetDeviceByButtonStatusOperation
                           data:commandString
                       sucBlock:sucBlock
                    failedBlock:failedBlock];
 }
 
-
-
-
-
-
-
-
-
-
+#pragma mark - ==================== 0x24 触发后通道广播参数配置 ====================
 
 + (void)bxs_configTriggeredSlotParamWithIndex:(NSInteger)index
                                   advInterval:(NSInteger)advInterval
@@ -88,75 +131,7 @@
                    failedBlock:failedBlock];
 }
 
-+ (void)bxs_configPowerOffWithSucBlock:(void (^)(void))sucBlock
-                           failedBlock:(void (^)(NSError *error))failedBlock {
-    NSString *commandString = @"ea012600";
-    [self configDataWithTaskID:mk_bxs_taskPowerOffOperation
-                          data:commandString
-                      sucBlock:sucBlock
-                   failedBlock:failedBlock];
-}
-
-
-
-+ (void)bxs_factoryResetWithSucBlock:(void (^)(void))sucBlock
-                         failedBlock:(void (^)(NSError *error))failedBlock {
-    NSString *commandString = @"ea012800";
-    [self configDataWithTaskID:mk_bxs_taskFactoryResetOperation
-                          data:commandString
-                      sucBlock:sucBlock
-                   failedBlock:failedBlock];
-}
-
-
-
-
-
-
-
-+ (void)bxs_configHallDataStoreStatus:(BOOL)isOn
-                             sucBlock:(void (^)(void))sucBlock
-                          failedBlock:(void (^)(NSError *error))failedBlock {
-    NSString *commandString = (isOn ? @"ea016d0101" : @"ea016d0100");
-    [self configDataWithTaskID:mk_bxs_taskConfigHallDataStoreStatusOperation
-                          data:commandString
-                      sucBlock:sucBlock
-                   failedBlock:failedBlock];
-}
-
-+ (void)bxs_clearHallHistoryDataWithSucBlock:(void (^)(void))sucBlock
-                                 failedBlock:(void (^)(NSError *error))failedBlock {
-    NSString *commandString = @"ea016f0100";
-    [self configDataWithTaskID:mk_bxs_taskClearHallHistoryDataOperation
-                          data:commandString
-                      sucBlock:sucBlock
-                   failedBlock:failedBlock];
-}
-
-+ (void)bxs_batteryResetWithSucBlock:(void (^)(void))sucBlock
-                         failedBlock:(void (^)(NSError *error))failedBlock {
-    NSString *commandString = @"ea016b0101";
-    [self configDataWithTaskID:mk_bxs_taskConfigBatteryResetOperation
-                          data:commandString
-                      sucBlock:sucBlock
-                   failedBlock:failedBlock];
-}
-
-
-
-
-
-
-#pragma mark - 新做
-+ (void)bxs_configResetDeviceByButtonStatus:(BOOL)isOn
-                                   sucBlock:(void (^)(void))sucBlock
-                                failedBlock:(void (^)(NSError *error))failedBlock {
-    NSString *commandString = (isOn ? @"ea01230101" : @"ea01230100");
-    [self configDataWithTaskID:mk_bxs_taskConfigResetDeviceByButtonStatusOperation
-                          data:commandString
-                      sucBlock:sucBlock
-                   failedBlock:failedBlock];
-}
+#pragma mark - ==================== 0x25 霍尔开关机配置 ====================
 
 + (void)bxs_configHallSensorStatus:(BOOL)isOn
                           sucBlock:(void (^)(void))sucBlock
@@ -167,6 +142,30 @@
                       sucBlock:sucBlock
                    failedBlock:failedBlock];
 }
+
+#pragma mark - ==================== 0x26 关机 ====================
+
++ (void)bxs_configPowerOffWithSucBlock:(void (^)(void))sucBlock
+                           failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = @"ea012600";
+    [self configDataWithTaskID:mk_bxs_taskPowerOffOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
+#pragma mark - ==================== 0x28 恢复出厂设置 ====================
+
++ (void)bxs_factoryResetWithSucBlock:(void (^)(void))sucBlock
+                         failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = @"ea012800";
+    [self configDataWithTaskID:mk_bxs_taskFactoryResetOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
+#pragma mark - ==================== 0x31 触发参数配置 ====================
 
 + (void)bxs_closeSlotTriggerWithIndex:(NSInteger)index
                              sucBlock:(void (^)(void))sucBlock
@@ -267,6 +266,8 @@
                       sucBlock:sucBlock
                    failedBlock:failedBlock];
 }
+
+#pragma mark - ==================== 0x32 触发前广播参数配置 ====================
 
 + (void)bxs_configSlotNoDataWithIndex:(NSInteger)index
                                  type:(mk_bxs_slotDataType)type
@@ -490,6 +491,8 @@
                    failedBlock:failedBlock];
 }
 
+#pragma mark - ==================== 0x33 触发广播参数配置 ====================
+
 + (void)bxs_configSlotTriggeredNoDataWithIndex:(NSInteger)index
                                      advParams:(id <mk_bxs_slotTriggeredAdvContentParam>)param
                                       sucBlock:(void (^)(void))sucBlock
@@ -504,7 +507,7 @@
         return;
     }
     NSString *indexValue = [MKBLEBaseSDKAdopter fetchHexValue:index byteLen:1];
-    mk_bxs_taskOperationID taskID = mk_bxs_taskConfigSlotDataOperation;
+    mk_bxs_taskOperationID taskID = mk_bxs_taskConfigTriggerSlotDataOperation;
     //1Byte SlotIndex + 2Byte AdvInterval + 2Byte AdvDuration + 1Byte Rssi + 1Byte TxPower + 1Byte SlotType + 通道内容
     NSInteger len = 1 + (paramsCmd.length) / 2 + 1;
     NSString *lenString = [MKBLEBaseSDKAdopter fetchHexValue:len byteLen:1];
@@ -669,6 +672,21 @@
                    failedBlock:failedBlock];
 }
 
+#pragma mark - ==================== 0x35 ADV信道配置 ====================
+
++ (void)bxs_configADVChannel:(mk_bxs_advChannel)channel
+                    sucBlock:(void (^)(void))sucBlock
+                 failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *rateString = [MKBXSSDKDataAdopter fetchAdvChannelCmd:channel];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@",@"ea013501",rateString];
+    [self configDataWithTaskID:mk_bxs_taskConfigADVChannelOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
+#pragma mark - ==================== 0x36 AOA CTE配置 ====================
+
 + (void)bxs_configDirectionFindingStatus:(BOOL)isOn
                                 sucBlock:(void (^)(void))sucBlock
                              failedBlock:(void (^)(NSError *error))failedBlock {
@@ -678,6 +696,8 @@
                       sucBlock:sucBlock
                    failedBlock:failedBlock];
 }
+
+#pragma mark - ==================== 0x37 可连接状态配置 ====================
 
 + (void)bxs_configConnectable:(BOOL)connectable
                      sucBlock:(void (^)(void))sucBlock
@@ -689,6 +709,8 @@
                    failedBlock:failedBlock];
 }
 
+#pragma mark - ==================== 0x3c Tag ID自动填充配置 ====================
+
 + (void)bxs_configTagIDAutofillStatus:(BOOL)isOn
                              sucBlock:(void (^)(void))sucBlock
                           failedBlock:(void (^)(NSError *error))failedBlock {
@@ -698,6 +720,8 @@
                       sucBlock:sucBlock
                    failedBlock:failedBlock];
 }
+
+#pragma mark - ==================== 0x3f 设备时间同步 ====================
 
 + (void)bxs_configDeviceTime:(unsigned long)timestamp
                     sucBlock:(void (^)(void))sucBlock
@@ -709,6 +733,8 @@
                       sucBlock:sucBlock
                    failedBlock:failedBlock];
 }
+
+#pragma mark - ==================== 0x40 温湿度存储配置 ====================
 
 + (void)bxs_configTHDataStoreStatus:(BOOL)isOn
                            interval:(NSInteger)interval
@@ -727,6 +753,8 @@
                    failedBlock:failedBlock];
 }
 
+#pragma mark - ==================== 0x41 温湿度采样率配置 ====================
+
 + (void)bxs_configTHSamplingRate:(NSInteger)rate
                         sucBlock:(void (^)(void))sucBlock
                      failedBlock:(void (^)(NSError *error))failedBlock {
@@ -742,6 +770,8 @@
                    failedBlock:failedBlock];
 }
 
+#pragma mark - ==================== 0x42 删除温湿度历史数据 ====================
+
 + (void)bxs_deleteBXPRecordHTDatasWithSucBlock:(void (^)(void))sucBlock
                                    failedBlock:(void (^)(NSError *error))failedBlock {
     NSString *commandString = @"ea014200";
@@ -750,6 +780,8 @@
                       sucBlock:sucBlock
                    failedBlock:failedBlock];
 }
+
+#pragma mark - ==================== 0x61 远程LED提醒配置 ====================
 
 + (void)bxs_configRemoteReminderLEDNotiParams:(NSInteger)blinkingTime
                              blinkingInterval:(NSInteger)blinkingInterval
@@ -768,6 +800,8 @@
                    failedBlock:failedBlock];
 }
 
+#pragma mark - ==================== 0x62 远程蜂鸣器提醒配置 ====================
+
 + (void)bxs_configRemoteReminderBuzzerNotiParams:(NSInteger)ringTime
                                 blinkingInterval:(NSInteger)ringInterval
                                         sucBlock:(void (^)(void))sucBlock
@@ -785,6 +819,8 @@
                    failedBlock:failedBlock];
 }
 
+#pragma mark - ==================== 0x63 蜂鸣器频率配置 ====================
+
 + (void)bxs_configRemoteReminderBuzzerFrequency:(mk_bxs_buzzerRingingFrequencyType)frequency
                                        sucBlock:(void (^)(void))sucBlock
                                     failedBlock:(void (^)(NSError *error))failedBlock {
@@ -794,6 +830,8 @@
                       sucBlock:sucBlock
                    failedBlock:failedBlock];
 }
+
+#pragma mark - ==================== 0x65 触发LED提醒状态配置 ====================
 
 + (void)bxs_configTriggerLEDIndicatorStatus:(BOOL)isOn
                                    sucBlock:(void (^)(void))sucBlock
@@ -805,6 +843,8 @@
                    failedBlock:failedBlock];
 }
 
+#pragma mark - ==================== 0x68 清除霍尔触发次数 ====================
+
 + (void)bxs_clearHallTriggerCountWithSucBlock:(void (^)(void))sucBlock
                                   failedBlock:(void (^)(NSError *error))failedBlock {
     NSString *commandString = @"ea016800";
@@ -814,6 +854,8 @@
                    failedBlock:failedBlock];
 }
 
+#pragma mark - ==================== 0x69 清除移动触发次数 ====================
+
 + (void)bxs_clearMotionTriggerCountWithSucBlock:(void (^)(void))sucBlock
                                     failedBlock:(void (^)(NSError *error))failedBlock {
     NSString *commandString = @"ea016900";
@@ -822,6 +864,19 @@
                       sucBlock:sucBlock
                    failedBlock:failedBlock];
 }
+
+#pragma mark - ==================== 0x6b 电池重置 ====================
+
++ (void)bxs_batteryResetWithSucBlock:(void (^)(void))sucBlock
+                         failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = @"ea016b0101";
+    [self configDataWithTaskID:mk_bxs_taskConfigBatteryResetOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
+#pragma mark - ==================== 0x6c 电池广播模式配置 ====================
 
 + (void)bxs_configBatteryADVMode:(mk_bxs_batteryADVMode)mode
                         sucBlock:(void (^)(void))sucBlock
@@ -834,9 +889,53 @@
                    failedBlock:failedBlock];
 }
 
+#pragma mark - ==================== 0x6d 霍尔记录开关配置 ====================
 
++ (void)bxs_configHallDataStoreStatus:(BOOL)isOn
+                             sucBlock:(void (^)(void))sucBlock
+                          failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ea016d0101" : @"ea016d0100");
+    [self configDataWithTaskID:mk_bxs_taskConfigHallDataStoreStatusOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
 
-#pragma mark - AA07 密码相关
+#pragma mark - ==================== 0x6f 清除霍尔历史数据 ====================
+
++ (void)bxs_clearHallHistoryDataWithSucBlock:(void (^)(void))sucBlock
+                                 failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = @"ea016f0100";
+    [self configDataWithTaskID:mk_bxs_taskClearHallHistoryDataOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
+#pragma mark - ==================== AA07 密码相关 (0x51, 0x52, 0x53) ====================
+
++ (void)bxs_verifyConnectPassword:(NSString *)password
+                         sucBlock:(void (^)(void))sucBlock
+                      failedBlock:(void (^)(NSError *error))failedBlock {
+    if (!MKValidStr(password) || password.length > 16) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *commandData = @"";
+    for (NSInteger i = 0; i < password.length; i ++) {
+        int asciiCode = [password characterAtIndex:i];
+        commandData = [commandData stringByAppendingString:[NSString stringWithFormat:@"%1lx",(unsigned long)asciiCode]];
+    }
+    NSString *lenString = [NSString stringWithFormat:@"%1lx",(long)password.length];
+    if (lenString.length == 1) {
+        lenString = [@"0" stringByAppendingString:lenString];
+    }
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@",@"ea0151",lenString,commandData];
+    [self configPasswordDataWithTaskID:mk_bxs_connectPasswordOperation
+                                  data:commandString
+                              sucBlock:sucBlock
+                           failedBlock:failedBlock];
+}
 
 + (void)bxs_configConnectPassword:(NSString *)password
                          sucBlock:(void (^)(void))sucBlock
@@ -869,55 +968,6 @@
                                   data:commandString
                               sucBlock:sucBlock
                            failedBlock:failedBlock];
-}
-
-#pragma mark - private method
-+ (void)configDataWithTaskID:(mk_bxs_taskOperationID)taskID
-                        data:(NSString *)data
-                    sucBlock:(void (^)(void))sucBlock
-                 failedBlock:(void (^)(NSError *error))failedBlock {
-    [centralManager addTaskWithTaskID:taskID characteristic:peripheral.bxs_custom commandData:data successBlock:^(id  _Nonnull returnData) {
-        BOOL success = [returnData[@"result"][@"success"] boolValue];
-        if (!success) {
-            [MKBLEBaseSDKAdopter operationSetParamsErrorBlock:failedBlock];
-            return ;
-        }
-        if (sucBlock) {
-            sucBlock();
-        }
-    } failureBlock:failedBlock];
-}
-
-+ (void)configPasswordDataWithTaskID:(mk_bxs_taskOperationID)taskID
-                                data:(NSString *)data
-                            sucBlock:(void (^)(void))sucBlock
-                         failedBlock:(void (^)(NSError *error))failedBlock {
-    [centralManager addTaskWithTaskID:taskID characteristic:peripheral.bxs_password commandData:data successBlock:^(id  _Nonnull returnData) {
-        BOOL success = [returnData[@"result"][@"success"] boolValue];
-        if (!success) {
-            [MKBLEBaseSDKAdopter operationSetParamsErrorBlock:failedBlock];
-            return ;
-        }
-        if (sucBlock) {
-            sucBlock();
-        }
-    } failureBlock:failedBlock];
-}
-
-+ (void)configHTDataWithTaskID:(mk_bxs_taskOperationID)taskID
-                          data:(NSString *)data
-                      sucBlock:(void (^)(void))sucBlock
-                   failedBlock:(void (^)(NSError *error))failedBlock {
-    [centralManager addTaskWithTaskID:taskID characteristic:peripheral.bxs_temperatureHumidity commandData:data successBlock:^(id  _Nonnull returnData) {
-        BOOL success = [returnData[@"result"][@"success"] boolValue];
-        if (!success) {
-            [MKBLEBaseSDKAdopter operationSetParamsErrorBlock:failedBlock];
-            return ;
-        }
-        if (sucBlock) {
-            sucBlock();
-        }
-    } failureBlock:failedBlock];
 }
 
 @end

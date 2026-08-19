@@ -14,11 +14,15 @@
 
 #import "MKBXSSDK.h"
 
+#import "MKBXSDeviceCapability.h"
+
 @interface MKBXSConnectManager ()
 
 @property (nonatomic, strong)dispatch_queue_t connectQueue;
 
 @property (nonatomic, strong)dispatch_semaphore_t semaphore;
+
+@property (nonatomic, copy)NSString *firmwareVersion;
 
 @end
 
@@ -72,7 +76,26 @@
             [self operationFailedMsg:@"Read sensor type Error" completeBlock:failedBlock];
             return;
         }
-        
+
+        if (![self readFirmwareVersion]) {
+            [self operationFailedMsg:@"Read Firmware Version Error" completeBlock:failedBlock];
+            return;
+        }
+
+        // BG22C224 芯片才尝试读取板类型，主线固件无此协议会读取失败
+        NSInteger boardType = 0;
+        if ([self.firmwareVersion hasSuffix:@"-SLATHF"]) {
+            boardType = [self tryReadBoardType];
+        }
+
+        self.capability = [MKBXSDeviceCapability
+            capabilityWithFirmwareVersion:self.firmwareVersion
+                                boardType:boardType];
+        self.capability.accStatus = self.accStatus;
+        self.capability.thStatus = self.thStatus;
+        self.capability.hallStatus = self.hallStatus;
+        self.capability.resetByButton = self.resetByButton;
+
         moko_dispatch_main_safe(^{
             if (sucBlock) {
                 sucBlock();
@@ -172,6 +195,32 @@
     }];
     dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
     return success;
+}
+
+- (BOOL)readFirmwareVersion {
+    __block BOOL success = NO;
+    [MKBXSInterface bxs_readFirmwareWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.firmwareVersion = SafeStr(returnData[@"result"][@"firmware"]);
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (NSInteger)tryReadBoardType {
+    __block NSInteger boardType = 0;
+    [MKBXSInterface bxs_readDeviceBoardTypeWithSucBlock:^(id  _Nonnull returnData) {
+        NSString *board = SafeStr(returnData[@"result"][@"board"]);
+        boardType = [board integerValue];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return boardType;
 }
 
 #pragma mark - private method
