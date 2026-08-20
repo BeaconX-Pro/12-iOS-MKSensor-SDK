@@ -52,7 +52,7 @@ typedef NS_ENUM(NSInteger, mk_bxs_taskOperationID) {
     mk_bxs_taskReadMotionTriggerCountOperation,             // 0x69 读取移动触发次数
     mk_bxs_taskReadBatteryVoltageOperation,                 // 0x6a 读取电池电压
     mk_bxs_taskReadBatteryPercentageOperation,              // 0x6b 读取电池剩余电量百分比
-    mk_bxs_taskReadSlotAdvTypeOperation,                    // 0x6c 读取所有通道的广播类型
+    mk_bxs_taskReadBatteryADVModeOperation,                    // 0x6c 读取电量百分比/电压值 (Battery ADV Mode)
     mk_bxs_taskReadHallDataStoreStatusOperation,            // 0x6d 读取霍尔记录开关
     mk_bxs_taskReadHallHistoryDataOperation,                // 0x6e 读取霍尔传感器历史数据
     mk_bxs_taskReadDeviceBoardTypeOperation,                // 0x75 读取设备的板类型

@@ -27,6 +27,11 @@ typedef NS_ENUM(NSInteger, MKBXSDeviceType) {
 /// 是否需要密码连接
 @property (nonatomic, assign)BOOL needPassword;
 
+@property (nonatomic, copy, readonly)NSString *macAddress;
+
+/// 是否打开了tag ID自动填充，如果打开了，则tag ID应该为设备的mac地址且不可修改
+@property (nonatomic, assign)BOOL tagIdAutoFill;
+
 /// YES:打开了霍尔开关机   NO:关闭了霍尔开关机
 @property (nonatomic, assign)BOOL hallStatus;
 

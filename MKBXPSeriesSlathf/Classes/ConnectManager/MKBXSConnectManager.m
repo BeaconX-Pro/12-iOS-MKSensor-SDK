@@ -22,7 +22,9 @@
 
 @property (nonatomic, assign)MKBXSDeviceType deviceType;
 
-@property (nonatomic, copy)NSString *firmware;
+@property (nonatomic, copy)NSString *software;
+
+@property (nonatomic, copy)NSString *macAddress;
 
 @end
 
@@ -62,8 +64,24 @@
             return ;
         }
         
-        if (![self readFirmware]) {
-            [self operationFailedMsg:@"Read Firmware Error" completeBlock:failedBlock];
+        if (![self readSoftware]) {
+            [self operationFailedMsg:@"Read Software Error" completeBlock:failedBlock];
+            return;
+        }
+        
+        // 根据 software 确定设备类型
+        if (![self determineDeviceType]) {
+            [self operationFailedMsg:@"Unknown Device Type" completeBlock:failedBlock];
+            return;
+        }
+        
+        if (![self readMacAddress]) {
+            [self operationFailedMsg:@"Read Mac Address Error" completeBlock:failedBlock];
+            return;
+        }
+        
+        if (![self readTagIDFill]) {
+            [self operationFailedMsg:@"Read Tag ID Auto Fill Error" completeBlock:failedBlock];
             return;
         }
         
@@ -142,11 +160,37 @@
 //    return success;
 }
 
-- (BOOL)readFirmware {
+- (BOOL)readSoftware {
     __block BOOL success = NO;
-    [MKBXSInterface bxs_readFirmwareWithSucBlock:^(id  _Nonnull returnData) {
+    [MKBXSInterface bxs_readSoftwareWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
-        self.firmware = returnData[@"result"][@"firmware"];
+        self.software = returnData[@"result"][@"software"];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readMacAddress {
+    __block BOOL success = NO;
+    [MKBXSInterface bxs_readMacAddressWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.macAddress = returnData[@"result"][@"macAddress"];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readTagIDFill {
+    __block BOOL success = NO;
+    [MKBXSInterface bxs_readTagIDAutofillStatusWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.tagIdAutoFill = [returnData[@"result"][@"isOn"] boolValue];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
@@ -206,6 +250,43 @@
     }];
     dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
     return type;
+}
+
+- (BOOL)determineDeviceType {
+    NSString *software = self.software;
+    if (!ValidStr(software)) {
+        return NO;
+    }
+    
+    // 以 -A 结尾 → Atmosic
+    if ([software hasSuffix:@"-A"]) {
+        self.deviceType = MKBXSDeviceType_Atmosic;
+        return YES;
+    }
+    
+    // 以 -E 结尾 → Nordic
+    if ([software hasSuffix:@"-E"]) {
+        self.deviceType = MKBXSDeviceType_Nordic;
+        return YES;
+    }
+    
+    // 包含 SLATHF → 需要根据 boardType 区分
+    if ([software rangeOfString:@"SLATHF"].location != NSNotFound) {
+        NSInteger boardType = [self readBoardType];
+        // boardType: 0/1/2/3/5 → SLATHF基线, 4 → S05T, 6 → DL002
+        if (boardType == 4) {
+            self.deviceType = MKBXSDeviceType_SLATHF_S05T;
+        } else if (boardType == 6) {
+            self.deviceType = MKBXSDeviceType_SLATHF_DL002;
+        } else {
+            // boardType: 0, 1, 2, 3, 5 以及其他未知值
+            self.deviceType = MKBXSDeviceType_SLATHF;
+        }
+        return YES;
+    }
+    
+    // 未知 software 格式
+    return NO;
 }
 
 #pragma mark - private method

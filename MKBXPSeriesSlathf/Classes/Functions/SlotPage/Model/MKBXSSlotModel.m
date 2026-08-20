@@ -35,11 +35,6 @@
             return;
         }
         
-//        if (![self readSlotTriggerTypeList]) {
-//            [self operationFailedBlockWithMsg:@"Read Slot Trigger Type List Error" block:failedBlock];
-//            return;
-//        }
-        
         moko_dispatch_main_safe(^{
             if (sucBlock) {
                 sucBlock();
@@ -58,41 +53,6 @@
             self.slot1 = [self fetchSlotType:slotList[0]];
             self.slot2 = [self fetchSlotType:slotList[1]];
             self.slot3 = [self fetchSlotType:slotList[2]];
-        }
-        dispatch_semaphore_signal(self.semaphore);
-    } failedBlock:^(NSError * _Nonnull error) {
-        dispatch_semaphore_signal(self.semaphore);
-    }];
-
-    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
-    return success;
-}
-
-
-- (BOOL)readSlotTriggerTypeList {
-    __block BOOL success = NO;
-    [MKBXSInterface bxs_readSlotAdvTypeWithSucBlock:^(id  _Nonnull returnData) {
-        success = YES;
-        NSArray *typeList = returnData[@"result"][@"typeList"];
-        if (ValidArray(typeList) && typeList.count == 6) {
-            if (self.slot0Trigger) {
-                //Slot0有触发
-                self.slot1 = [NSString stringWithFormat:@"%@/%@",[self fetchSlotType:typeList[0]],[self fetchSlotType:typeList[3]]];
-            }else {
-                self.slot1 = [self fetchSlotType:typeList[0]];
-            }
-            if (self.slot1Trigger) {
-                //Slot1有触发
-                self.slot2 = [NSString stringWithFormat:@"%@/%@",[self fetchSlotType:typeList[1]],[self fetchSlotType:typeList[4]]];
-            }else {
-                self.slot2 = [self fetchSlotType:typeList[1]];
-            }
-            if (self.slot2Trigger) {
-                //Slot2有触发
-                self.slot3 = [NSString stringWithFormat:@"%@/%@",[self fetchSlotType:typeList[2]],[self fetchSlotType:typeList[5]]];
-            }else {
-                self.slot3 = [self fetchSlotType:typeList[2]];
-            }
         }
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

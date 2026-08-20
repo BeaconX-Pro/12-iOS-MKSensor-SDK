@@ -463,15 +463,11 @@ NSString *const mk_bxs_contentKey = @"mk_bxs_contentKey";
             @"percentage":percentage,
         };
     }else if ([cmd isEqualToString:@"6c"]){
-        //读取所有通道的广播类型
-        operationID = mk_bxs_taskReadSlotAdvTypeOperation;
-        NSMutableArray *typeList = [NSMutableArray array];
-        for (NSInteger i = 0; i < 6; i ++) {
-            NSString *type = [content substringWithRange:NSMakeRange(i * 2, 2)];
-            [typeList addObject:type];
-        }
+        //读取电量百分比/电压值 (Battery ADV Mode)
+        operationID = mk_bxs_taskReadBatteryADVModeOperation;
+        NSInteger mode = [MKBLEBaseSDKAdopter getDecimalWithHex:content range:NSMakeRange(0, content.length)];
         resultDic = @{
-            @"typeList":typeList,
+            @"mode":[NSString stringWithFormat:@"%ld",(long)(mode - 1)],
         };
     }else if ([cmd isEqualToString:@"6d"]) {
         //读取霍尔记录开关

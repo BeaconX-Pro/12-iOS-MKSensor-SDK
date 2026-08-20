@@ -16,6 +16,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, copy)NSString *tagID;
 
+/// 是否允许修改tag ID
+@property (nonatomic, assign)BOOL tagEnable;
+
 @end
 
 @protocol MKBXSSlotSensorInfoCellDelegate <NSObject>

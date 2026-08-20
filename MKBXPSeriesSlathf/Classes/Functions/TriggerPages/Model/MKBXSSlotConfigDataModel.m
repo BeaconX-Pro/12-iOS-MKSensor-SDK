@@ -19,6 +19,9 @@
 
 @property (nonatomic, strong)dispatch_semaphore_t semaphore;
 
+/// 三个通道的广播类型列表
+@property (nonatomic, strong)NSArray<NSString *> *slotTypeList;
+
 @end
 
 @implementation MKBXSSlotConfigDataModel
@@ -26,6 +29,11 @@
 #pragma mark - public method
 - (void)readWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
+        if (![self readSlotTypeList]) {
+            [self operationFailedBlockWithMsg:@"Read Slot Type List Error" block:failedBlock];
+            return;
+        }
+        
         if (![self readSlotDatas]) {
             [self operationFailedBlockWithMsg:@"Read Slot Datas Error" block:failedBlock];
             return;
@@ -44,6 +52,14 @@
         if (![self validParams]) {
             [self operationFailedBlockWithMsg:@"Params Error" block:failedBlock];
             return;
+        }
+        
+        // 如果要配置为 No Data，需要检查是否会导致三个通道全部为 No Data
+        if (self.slotType == bxs_slotType_null) {
+            if (![self canConfigNoData]) {
+                [self operationFailedBlockWithMsg:@"At least one channel must have valid data" block:failedBlock];
+                return;
+            }
         }
         
         if (self.slotType == bxs_slotType_tlm) {
@@ -88,6 +104,18 @@
 }
 
 #pragma mark - interface
+- (BOOL)readSlotTypeList {
+    __block BOOL success = NO;
+    [MKBXSInterface bxs_readSlotTypeWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.slotTypeList = returnData[@"result"][@"slotList"];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
 
 - (BOOL)readSlotDatas {
     __block BOOL success = NO;
@@ -172,6 +200,32 @@
     }];
     dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
     return success;
+}
+
+#pragma mark - private method
+- (BOOL)canConfigNoData {
+    if (!ValidArray(self.slotTypeList) || self.slotTypeList.count < 3) {
+        return NO;
+    }
+    
+    // 统计另外两个通道中 No Data (ff) 的数量
+    NSInteger otherNoDataCount = 0;
+    for (NSInteger i = 0; i < self.slotTypeList.count; i++) {
+        if (i == self.index) {
+            continue;  // 跳过当前通道
+        }
+        NSString *type = self.slotTypeList[i];
+        if ([type isEqualToString:@"ff"]) {
+            otherNoDataCount++;
+        }
+    }
+    
+    // 如果另外两个通道都是 No Data，则当前通道不能再配置为 No Data
+    if (otherNoDataCount >= 2) {
+        return NO;
+    }
+    
+    return YES;
 }
 
 #pragma mark - getter

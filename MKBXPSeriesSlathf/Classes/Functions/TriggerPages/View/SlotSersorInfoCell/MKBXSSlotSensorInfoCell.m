@@ -127,6 +127,7 @@ static CGFloat const iconHeight = 22.f;
     }
     self.nameTextField.text = SafeStr(_dataModel.deviceName);
     self.tagIDTextField.text = SafeStr(_dataModel.tagID);
+    self.tagIDTextField.enabled = _dataModel.tagEnable;
 }
 
 #pragma mark - getter

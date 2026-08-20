@@ -10,6 +10,8 @@
 
 #import "MKMacroDefines.h"
 
+#import "MKBXSConnectManager.h"
+
 #import "MKBXSSDKDataAdopter.h"
 
 @implementation MKBXSSlotParamsDataModel
@@ -88,7 +90,13 @@
         //Tag Info
         self.slotType = bxs_slotType_sensorInfo;
         self.deviceName = dic[@"advContent"][@"deviceName"];
-        self.tagID = dic[@"advContent"][@"tagID"];
+        if ([MKBXSConnectManager shared].tagIdAutoFill) {
+            //新需求，如果Tag ID Autofill打开，则tagID填充mac地址并且不可配置
+            NSString *macAddress = [MKBXSConnectManager shared].macAddress;
+            self.tagID = [macAddress stringByReplacingOccurrencesOfString:@":" withString:@""];
+        } else {
+            self.tagID = dic[@"advContent"][@"tagID"];
+        }
         return;
     }
 }

@@ -24,6 +24,8 @@
 #import "MKNormalTextCell.h"
 #import "MKCustomUIAdopter.h"
 
+#import "MKBXSConnectManager.h"
+
 #import "MKBXSTriggerParamManager.h"
 
 #import "MKBXSSlotBeaconCell.h"
@@ -427,7 +429,13 @@ MKBXSSlotParamCellDelegate>
     if ([MKBXSTriggerParamManager shared].stepThreeModel.slotType == bxs_slotType_sensorInfo) {
         MKBXSSlotSensorInfoCellModel *cell = [[MKBXSSlotSensorInfoCellModel alloc] init];
         cell.deviceName = [MKBXSTriggerParamManager shared].stepThreeModel.deviceName;
-        cell.tagID = [MKBXSTriggerParamManager shared].stepThreeModel.tagID;
+        cell.tagEnable = ![MKBXSConnectManager shared].tagIdAutoFill;
+        if ([MKBXSConnectManager shared].tagIdAutoFill) {
+            NSString *macAddress = [MKBXSConnectManager shared].macAddress;
+            cell.tagID = [macAddress stringByReplacingOccurrencesOfString:@":" withString:@""];
+        } else {
+            cell.tagID = [MKBXSTriggerParamManager shared].stepThreeModel.tagID;
+        }
         [self.section2List addObject:cell];
         return;
     }

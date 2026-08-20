@@ -384,7 +384,14 @@ MKBXSSlotParamCellDelegate>
     if (self.dataModel.slotType == bxs_slotType_sensorInfo) {
         MKBXSSlotSensorInfoCellModel *cell = [[MKBXSSlotSensorInfoCellModel alloc] init];
         cell.deviceName = self.dataModel.deviceName;
-        cell.tagID = self.dataModel.tagID;
+        cell.tagEnable = ![MKBXSConnectManager shared].tagIdAutoFill;
+        if ([MKBXSConnectManager shared].tagIdAutoFill) {
+            NSString *macAddress = [MKBXSConnectManager shared].macAddress;
+            cell.tagID = [macAddress stringByReplacingOccurrencesOfString:@":" withString:@""];
+        } else {
+            cell.tagID = self.dataModel.tagID;
+        }
+        
         [self.section0List addObject:cell];
         return;
     }

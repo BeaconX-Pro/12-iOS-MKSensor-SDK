@@ -403,16 +403,6 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)bxs_readBatteryPercentageWithSucBlock:(void (^)(id returnData))sucBlock
                                   failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Read the broadcast type of all channels. (0x6c)
-/*
- @[@"00",@"10",@"20",@"50",@"70",@"80"],
- @"00":UID   @"10":URL   @"20":TLM   @"50":iBeacon   @"70":T&HInfo   @"80":tag   @"FF":No data
- */
-/// @param sucBlock success callback
-/// @param failedBlock failed callback
-+ (void)bxs_readSlotAdvTypeWithSucBlock:(void (^)(id returnData))sucBlock
-                            failedBlock:(void (^)(NSError *error))failedBlock;
-
 /// Read Battery ADV Mode. (0x6c)
 /*
  @{

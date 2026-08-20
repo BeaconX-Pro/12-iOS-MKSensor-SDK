@@ -217,6 +217,7 @@ MKBXQuickSwitchCellDelegate>
                               isPenetration:NO];
     [MKBXSInterface bxs_configTagIDAutofillStatus:isOn sucBlock:^{
         [[MKHudManager share] hide];
+        [MKBXSConnectManager shared].tagIdAutoFill = isOn;
         self.dataModel.autoFill = isOn;
         MKBXQuickSwitchCellModel *cellModel = self.dataList[3];
         cellModel.isOn = isOn;

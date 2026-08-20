@@ -355,9 +355,9 @@
                  failedBlock:failedBlock];
 }
 
-+ (void)bxs_readSlotAdvTypeWithSucBlock:(void (^)(id returnData))sucBlock
-                            failedBlock:(void (^)(NSError *error))failedBlock {
-    [self readDataWithTaskID:mk_bxs_taskReadSlotAdvTypeOperation
++ (void)bxs_readBatteryADVModeWithSucBlock:(void (^)(id returnData))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxs_taskReadBatteryADVModeOperation
                      cmdFlag:@"6c"
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
