@@ -40,7 +40,7 @@ typedef NS_ENUM(NSInteger, MKBXSDeviceType) {
 @property (nonatomic, assign)NSInteger thStatus;
 
 /// 设备类型
-@property (nonatomic, assign)MKBXSDeviceType deviceType;
+@property (nonatomic, assign, readonly)MKBXSDeviceType deviceType;
 
 + (MKBXSConnectManager *)shared;
 

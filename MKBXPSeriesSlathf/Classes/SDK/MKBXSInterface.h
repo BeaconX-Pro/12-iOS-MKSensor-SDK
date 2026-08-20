@@ -413,6 +413,17 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)bxs_readSlotAdvTypeWithSucBlock:(void (^)(id returnData))sucBlock
                             failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Read Battery ADV Mode. (0x6c)
+/*
+ @{
+    @"mode":@"0"    //@"0":Voltage  @"1":Percentage
+ }
+ */
+/// @param sucBlock success callback
+/// @param failedBlock failed callback
++ (void)bxs_readBatteryADVModeWithSucBlock:(void (^)(id returnData))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock;
+
 /// Hall sensor status data store. (0x6d)
 /*
  @{
@@ -430,15 +441,17 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)bxs_readHallHistoryDataWithSucBlock:(void (^)(id returnData))sucBlock
                                 failedBlock:(void (^)(NSError *error))failedBlock;
 
-/// Read the device's board type. (0x75)
+/// Read the device's board type. (0x75)(Currently, only used to check the BG22C224)
 /*
  @{
     @"board":@"1"
  }
  @"1":M4/M4 Pro /L01 / L02 / M2 Sensor/H4
  @"2":L03
- @"3":(Unknow)
+ @"3":M1P
  @"4":S05T
+ @"5":M5
+ @"6":EM4(DL002)
  */
 /// @param sucBlock success callback
 /// @param failedBlock failed callback

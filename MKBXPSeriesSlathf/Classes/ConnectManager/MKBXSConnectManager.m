@@ -14,15 +14,15 @@
 
 #import "MKBXSSDK.h"
 
-#import "MKBXSDeviceCapability.h"
-
 @interface MKBXSConnectManager ()
 
 @property (nonatomic, strong)dispatch_queue_t connectQueue;
 
 @property (nonatomic, strong)dispatch_semaphore_t semaphore;
 
-@property (nonatomic, copy)NSString *firmwareVersion;
+@property (nonatomic, assign)MKBXSDeviceType deviceType;
+
+@property (nonatomic, copy)NSString *firmware;
 
 @end
 
@@ -62,6 +62,11 @@
             return ;
         }
         
+        if (![self readFirmware]) {
+            [self operationFailedMsg:@"Read Firmware Error" completeBlock:failedBlock];
+            return;
+        }
+        
         if (![self readHallSensorStatus]) {
             [self operationFailedMsg:@"Read Hall Sensor Error" completeBlock:failedBlock];
             return;
@@ -76,26 +81,7 @@
             [self operationFailedMsg:@"Read sensor type Error" completeBlock:failedBlock];
             return;
         }
-
-        if (![self readFirmwareVersion]) {
-            [self operationFailedMsg:@"Read Firmware Version Error" completeBlock:failedBlock];
-            return;
-        }
-
-        // BG22C224 芯片才尝试读取板类型，主线固件无此协议会读取失败
-        NSInteger boardType = 0;
-        if ([self.firmwareVersion hasSuffix:@"-SLATHF"]) {
-            boardType = [self tryReadBoardType];
-        }
-
-        self.capability = [MKBXSDeviceCapability
-            capabilityWithFirmwareVersion:self.firmwareVersion
-                                boardType:boardType];
-        self.capability.accStatus = self.accStatus;
-        self.capability.thStatus = self.thStatus;
-        self.capability.hallStatus = self.hallStatus;
-        self.capability.resetByButton = self.resetByButton;
-
+        
         moko_dispatch_main_safe(^{
             if (sucBlock) {
                 sucBlock();
@@ -156,6 +142,19 @@
 //    return success;
 }
 
+- (BOOL)readFirmware {
+    __block BOOL success = NO;
+    [MKBXSInterface bxs_readFirmwareWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.firmware = returnData[@"result"][@"firmware"];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
 - (BOOL)readHallSensorStatus {
     __block BOOL success = NO;
     [MKBXSInterface bxs_readHallSensorStatusWithSucBlock:^(id  _Nonnull returnData) {
@@ -197,30 +196,16 @@
     return success;
 }
 
-- (BOOL)readFirmwareVersion {
-    __block BOOL success = NO;
-    [MKBXSInterface bxs_readFirmwareWithSucBlock:^(id  _Nonnull returnData) {
-        success = YES;
-        self.firmwareVersion = SafeStr(returnData[@"result"][@"firmware"]);
-        dispatch_semaphore_signal(self.semaphore);
-    } failedBlock:^(NSError * _Nonnull error) {
-        dispatch_semaphore_signal(self.semaphore);
-    }];
-    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
-    return success;
-}
-
-- (NSInteger)tryReadBoardType {
-    __block NSInteger boardType = 0;
+- (NSInteger)readBoardType {
+    __block NSInteger type = 0;
     [MKBXSInterface bxs_readDeviceBoardTypeWithSucBlock:^(id  _Nonnull returnData) {
-        NSString *board = SafeStr(returnData[@"result"][@"board"]);
-        boardType = [board integerValue];
+        type = [returnData[@"result"][@"board"] integerValue];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
     }];
     dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
-    return boardType;
+    return type;
 }
 
 #pragma mark - private method
