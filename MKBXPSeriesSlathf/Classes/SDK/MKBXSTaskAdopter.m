@@ -476,6 +476,33 @@ NSString *const mk_bxs_contentKey = @"mk_bxs_contentKey";
         resultDic = @{
             @"isOn":@(isOn)
         };
+    }else if ([cmd isEqualToString:@"71"]) {
+        //读取温度异常检测触发参数
+        operationID = mk_bxs_taskReadTemperatureTriggerParamsOperation;
+        BOOL isOn = [[content substringWithRange:NSMakeRange(0, 2)] isEqualToString:@"01"];
+        NSNumber *max = [MKBLEBaseSDKAdopter signedHexTurnString:[content substringWithRange:NSMakeRange(2, 4)]];
+        NSString *maxTemperature = [NSString stringWithFormat:@"%.1f",([max integerValue] * 0.1)];
+        NSNumber *min = [MKBLEBaseSDKAdopter signedHexTurnString:[content substringWithRange:NSMakeRange(6, 4)]];
+        NSString *minTemperature = [NSString stringWithFormat:@"%.1f",([min integerValue] * 0.1)];
+        resultDic = @{
+            @"isOn":@(isOn),
+            @"maxTemperature":maxTemperature,
+            @"minTemperature":minTemperature,
+        };
+    }else if ([cmd isEqualToString:@"72"]){
+        //读取温度异常检测触发次数
+        operationID = mk_bxs_taskReadTempTriggerCountOperation;
+        NSString *count = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)];
+        resultDic = @{
+            @"count":count,
+        };
+    }else if ([cmd isEqualToString:@"74"]){
+        //读取温度存储&温度异常检测延时功能
+        operationID = mk_bxs_taskReadStorageStartDelayOperation;
+        NSString *delay = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)];
+        resultDic = @{
+            @"delay":delay,
+        };
     }else if ([cmd isEqualToString:@"75"]){
         //读取设备的板类型
         operationID = mk_bxs_taskReadDeviceBoardTypeOperation;
@@ -483,6 +510,9 @@ NSString *const mk_bxs_contentKey = @"mk_bxs_contentKey";
         resultDic = @{
             @"board":board,
         };
+    }else if ([cmd isEqualToString:@"76"]) {
+        //读取 MARK 记录
+        
     }
     
     return [self dataParserGetDataSuccess:resultDic operationID:operationID];
@@ -583,6 +613,15 @@ NSString *const mk_bxs_contentKey = @"mk_bxs_contentKey";
     }else if ([cmd isEqualToString:@"6f"]) {
         //清除霍尔传感器历史数据
         operationID = mk_bxs_taskClearHallHistoryDataOperation;
+    }else if ([cmd isEqualToString:@"71"]) {
+        //配置温度异常检测触发参数
+        operationID = mk_bxs_taskConfigTempTriggerParamsOperation;
+    }else if ([cmd isEqualToString:@"72"]) {
+        //清除温度异常检测触发次数
+        operationID = mk_bxs_taskClearTemperatureTriggerCountOperation;
+    }else if ([cmd isEqualToString:@"74"]) {
+        //配置温度存储&温度异常检测延时功能
+        operationID = mk_bxs_taskConfigStorageStartDelayOperation;
     }
     
     return [self dataParserGetDataSuccess:@{@"success":@(success)} operationID:operationID];

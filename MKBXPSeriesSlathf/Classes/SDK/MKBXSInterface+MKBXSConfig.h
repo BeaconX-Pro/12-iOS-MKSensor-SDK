@@ -499,6 +499,35 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)bxs_clearHallHistoryDataWithSucBlock:(void (^)(void))sucBlock
                                  failedBlock:(void (^)(NSError *error))failedBlock;
 
+#pragma mark - ==================== 0x71 温度异常检测触发参数 ====================
+/// Configure temperature abnormal detection trigger parameters.
+/// @param isOn Temperature trigger status
+/// @param maxTemperature Threshold temperature. minTemperature ~ 127.0℃
+/// @param minTemperature Threshold temperature. -128.0℃ ~ maxTemperature
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_configTemperatureTrigger:(BOOL)isOn
+                      maxTemperature:(float)maxTemperature
+                      minTemperature:(float)minTemperature
+                            sucBlock:(void (^)(void))sucBlock
+                         failedBlock:(void (^)(NSError *error))failedBlock;
+
+#pragma mark - ==================== 0x72 清除温度异常检测触发次数 ====================
+/// Clear temperature abnormal detection trigger count.
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_clearTemperatureTriggerCountWithSucBlock:(void (^)(void))sucBlock
+                                         failedBlock:(void (^)(NSError *error))failedBlock;
+
+#pragma mark - ==================== 0x74 温度存储&温度异常检测延时功能 ====================
+/// Temperature Storage Start Delay.
+/// @param delay 0~1440Mins.
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_configStorageStartDelay:(NSInteger)delay
+                           sucBlock:(void (^)(void))sucBlock
+                        failedBlock:(void (^)(NSError *error))failedBlock;
+
 #pragma mark - ==================== AA07 密码相关 (0x51, 0x52) ====================
 
 /// Verify the current connection password of the device. (0x51)

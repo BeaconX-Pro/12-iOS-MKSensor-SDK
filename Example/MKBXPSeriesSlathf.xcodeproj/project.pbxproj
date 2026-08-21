@@ -96,13 +96,6 @@
 			path = Pods;
 			sourceTree = "<group>";
 		};
-		00A1AE2B2C9EC04700587017 /* Functions */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Functions;
-			sourceTree = "<group>";
-		};
 		6003F581195388D10070C39A = {
 			isa = PBXGroup;
 			children = (
@@ -139,7 +132,6 @@
 		6003F593195388D20070C39A /* Example for MKBXPSeriesSlathf */ = {
 			isa = PBXGroup;
 			children = (
-				00A1AE2B2C9EC04700587017 /* Functions */,
 				6003F59C195388D20070C39A /* MKAppDelegate.h */,
 				6003F59D195388D20070C39A /* MKAppDelegate.m */,
 				71719F9D1E33DC2100824A3D /* LaunchScreen.storyboard */,

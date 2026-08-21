@@ -397,6 +397,7 @@ MKBXSTriggerSlotParamCellDelegate>
     if ([MKBXSTriggerParamManager shared].stepTwoModel.slotType == bxs_slotType_sensorInfo) {
         MKBXSSlotSensorInfoCellModel *cell = [[MKBXSSlotSensorInfoCellModel alloc] init];
         cell.deviceName = [MKBXSTriggerParamManager shared].stepTwoModel.deviceName;
+        cell.tagEnable = ![MKBXSConnectManager shared].tagIdAutoFill;
         if ([MKBXSConnectManager shared].tagIdAutoFill) {
             NSString *macAddress = [MKBXSConnectManager shared].macAddress;
             cell.tagID = [macAddress stringByReplacingOccurrencesOfString:@":" withString:@""];

@@ -456,6 +456,7 @@ MKBXSFilterHistoryDataViewDelegate>
 
 - (void)loadSubViews {
     self.defaultTitle = @"Export Temperature Data";
+    [self setNavTitleFont:MKFont(15.f)];
     [self.view setBackgroundColor:RGBCOLOR(242, 242, 242)];
     [self.view addSubview:self.backView];
     [self.backView mas_remakeConstraints:^(MASConstraintMaker *make) {

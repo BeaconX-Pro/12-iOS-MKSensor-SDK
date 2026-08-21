@@ -431,6 +431,41 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)bxs_readHallHistoryDataWithSucBlock:(void (^)(id returnData))sucBlock
                                 failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Read temperature abnormal detection trigger parameters.(0x71)
+/*
+ @{
+    @"isOn":@(YES),              // Temperature trigger status
+    @"maxTemperature":@"45",       // Threshold temperature. Unit:℃
+    @"minTemperature":@"-30",        // Threshold temperature. Unit:℃
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_readTemperatureTriggerWithSucBlock:(void (^)(id returnData))sucBlock
+                                   failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Read temperature abnormal detection trigger count.(0x72)
+/*
+ @{
+    @"count":@"100"
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_readTemperatureTriggerCountWithSucBlock:(void (^)(id returnData))sucBlock
+                                        failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Temperature Storage Start Delay.(0x74)
+/*
+ @{
+    @"delay":@"100",    //Unit: Minutes
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_readStorageStartDelayWithSucBlock:(void (^)(id returnData))sucBlock
+                                  failedBlock:(void (^)(NSError *error))failedBlock;
+
 /// Read the device's board type. (0x75)(Currently, only used to check the BG22C224)
 /*
  @{
@@ -447,6 +482,15 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param failedBlock failed callback
 + (void)bxs_readDeviceBoardTypeWithSucBlock:(void (^)(id returnData))sucBlock
                                 failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Read the device's mark data. (0x76)(Only BXP-S-E(DL001))
+/*
+ 
+ */
+/// @param sucBlock success callback
+/// @param failedBlock failed callback
++ (void)bxs_readDeviceMarkDataWithSucBlock:(void (^)(id returnData))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock;
 
 #pragma mark - ==================== AA06 温湿度相关 (0x70) ====================
 

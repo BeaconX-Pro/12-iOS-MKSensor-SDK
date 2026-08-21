@@ -23,7 +23,9 @@
 #import "MKBXSAccelerationController.h"
 #import "MKBXSHallSensorConfigController.h"
 #import "MKBXSTHSensorController.h"
+#import "MKBXSTHSensorAdvancedController.h"
 #import "MKBXSTempSensorController.h"
+#import "MKBXSTempSensorAdvancedController.h"
 
 @interface MKBXSSensorConfigController ()<UITableViewDelegate,UITableViewDataSource>
 
@@ -83,11 +85,21 @@
 }
 
 - (void)pushTHSensor {
+    if ([MKBXSConnectManager shared].deviceType != MKBXSDeviceType_SLATHF) {
+        MKBXSTHSensorAdvancedController *vc = [[MKBXSTHSensorAdvancedController alloc] init];
+        [self.navigationController pushViewController:vc animated:YES];
+        return;
+    }
     MKBXSTHSensorController *vc = [[MKBXSTHSensorController alloc] init];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
 - (void)pushTemperatureSensor {
+    if ([MKBXSConnectManager shared].deviceType != MKBXSDeviceType_SLATHF) {
+        MKBXSTempSensorAdvancedController *vc = [[MKBXSTempSensorAdvancedController alloc] init];
+        [self.navigationController pushViewController:vc animated:YES];
+        return;
+    }
     MKBXSTempSensorController *vc = [[MKBXSTempSensorController alloc] init];
     [self.navigationController pushViewController:vc animated:YES];
 }

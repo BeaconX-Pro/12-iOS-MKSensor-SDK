@@ -387,10 +387,42 @@
     } failedBlock:failedBlock];
 }
 
++ (void)bxs_readTemperatureTriggerWithSucBlock:(void (^)(id returnData))sucBlock
+                                   failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxs_taskReadTemperatureTriggerParamsOperation
+                     cmdFlag:@"71"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)bxs_readTemperatureTriggerCountWithSucBlock:(void (^)(id returnData))sucBlock
+                                        failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxs_taskReadTempTriggerCountOperation
+                     cmdFlag:@"72"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)bxs_readStorageStartDelayWithSucBlock:(void (^)(id returnData))sucBlock
+                                  failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxs_taskReadStorageStartDelayOperation
+                     cmdFlag:@"74"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
 + (void)bxs_readDeviceBoardTypeWithSucBlock:(void (^)(id returnData))sucBlock
                                 failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_bxs_taskReadDeviceBoardTypeOperation
                      cmdFlag:@"75"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)bxs_readDeviceMarkDataWithSucBlock:(void (^)(id returnData))sucBlock
+                               failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxs_taskReadDeviceMarkDataOperation
+                     cmdFlag:@"76"
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
 }

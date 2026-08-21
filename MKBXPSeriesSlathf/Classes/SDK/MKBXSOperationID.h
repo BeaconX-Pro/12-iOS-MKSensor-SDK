@@ -55,7 +55,11 @@ typedef NS_ENUM(NSInteger, mk_bxs_taskOperationID) {
     mk_bxs_taskReadBatteryADVModeOperation,                    // 0x6c 读取电量百分比/电压值 (Battery ADV Mode)
     mk_bxs_taskReadHallDataStoreStatusOperation,            // 0x6d 读取霍尔记录开关
     mk_bxs_taskReadHallHistoryDataOperation,                // 0x6e 读取霍尔传感器历史数据
+    mk_bxs_taskReadTemperatureTriggerParamsOperation,       // 0x71 读取温度异常检测触发参数
+    mk_bxs_taskReadTempTriggerCountOperation,               // 0x72  读取温度异常检测触发次数
+    mk_bxs_taskReadStorageStartDelayOperation,              // 0x74  读取温度存储&温度异常检测延时功能
     mk_bxs_taskReadDeviceBoardTypeOperation,                // 0x75 读取设备的板类型
+    mk_bxs_taskReadDeviceMarkDataOperation,                 // 0x76  读取设备的MARK记录
     
     // ==================== AA06 温湿度 ====================
     mk_bxs_taskReadTemperatureHumidityDataOperation,        // 0x70 读取温湿度实时数据
@@ -101,6 +105,9 @@ typedef NS_ENUM(NSInteger, mk_bxs_taskOperationID) {
     mk_bxs_taskConfigBatteryADVModeOperation,               // 0x6c 配置电量百分比/电压值
     mk_bxs_taskConfigHallDataStoreStatusOperation,          // 0x6d 配置霍尔记录开关状态
     mk_bxs_taskClearHallHistoryDataOperation,               // 0x6f 清除霍尔传感器历史数据
+    mk_bxs_taskConfigTempTriggerParamsOperation,            // 0x71  配置温度异常检测触发参数
+    mk_bxs_taskClearTemperatureTriggerCountOperation,       // 0x72  清除温度异常检测触发次数
+    mk_bxs_taskConfigStorageStartDelayOperation,            // 0x74  配置温度存储&温度异常检测延时功能
     
     // ==================== AA07 密码相关 (0x51, 0x52, 0x53) ====================
     mk_bxs_connectPasswordOperation,                        // 0x51 验证连接密码

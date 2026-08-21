@@ -912,6 +912,70 @@
                    failedBlock:failedBlock];
 }
 
+#pragma mark - ==================== 0x71 温度异常检测触发参数 ====================
+
++ (void)bxs_configTemperatureTrigger:(BOOL)isOn
+                      maxTemperature:(float)maxTemperature
+                      minTemperature:(float)minTemperature
+                            sucBlock:(void (^)(void))sucBlock
+                         failedBlock:(void (^)(NSError *error))failedBlock {
+    if (maxTemperature > 127 || maxTemperature <= minTemperature || minTemperature < -128) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *maxValue = [MKBLEBaseSDKAdopter hexStringFromSignedNumber:(maxTemperature * 10)];
+    while (maxValue.length < 4) {
+        if (maxTemperature < 0) {
+            maxValue = [@"F" stringByAppendingString:maxValue];
+        } else {
+            maxValue = [@"0" stringByAppendingString:maxValue];
+        }
+    }
+    
+    NSString *minValue = [MKBLEBaseSDKAdopter hexStringFromSignedNumber:(minTemperature * 10)];
+    while (minValue.length < 4) {
+        if (minTemperature < 0) {
+            minValue = [@"F" stringByAppendingString:minValue];
+        } else {
+            minValue = [@"0" stringByAppendingString:minValue];
+        }
+    }
+    
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@%@",@"ea017105",(isOn ? @"01" : @"00"),maxValue,minValue];
+    [self configDataWithTaskID:mk_bxs_taskConfigTempTriggerParamsOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
+#pragma mark - ==================== 0x72 清除温度异常检测触发次数 ====================
+
++ (void)bxs_clearTemperatureTriggerCountWithSucBlock:(void (^)(void))sucBlock
+                                         failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = @"ea017200";
+    [self configDataWithTaskID:mk_bxs_taskClearTemperatureTriggerCountOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
+#pragma mark - ==================== 0x74 温度存储&温度异常检测延时功能 ====================
+
++ (void)bxs_configStorageStartDelay:(NSInteger)delay
+                           sucBlock:(void (^)(void))sucBlock
+                        failedBlock:(void (^)(NSError *error))failedBlock {
+    if (delay < 0 || delay > 1440) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:delay byteLen:2];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@",@"ea017402",value];
+    [self configDataWithTaskID:mk_bxs_taskConfigStorageStartDelayOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
 #pragma mark - ==================== AA07 密码相关 (0x51, 0x52, 0x53) ====================
 
 + (void)bxs_verifyConnectPassword:(NSString *)password
