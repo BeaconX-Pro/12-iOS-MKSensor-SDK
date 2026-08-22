@@ -120,7 +120,7 @@ MKBXSSlotParamCellDelegate>
         return 0.f;
     }
     if (indexPath.section == 2 && indexPath.row == 0) {
-        if ([MKBXSConnectManager shared].thStatus == 0 && [MKBXSConnectManager shared].accStatus == 0 && ([MKBXSConnectManager shared].hallStatus || [MKBXSConnectManager shared].resetByButton)) {
+        if ([MKBXSConnectManager shared].thSensorType == MKBXSTHSensorType_None && [MKBXSConnectManager shared].accStatus == 0 && ([MKBXSConnectManager shared].hallStatus || [MKBXSConnectManager shared].resetByButton)) {
             return 0.f;
         }
         return 44.f;
@@ -161,7 +161,7 @@ MKBXSSlotParamCellDelegate>
         return (self.dataModel.slotType == bxs_slotType_null ? 0 : self.section1List.count);
     }
     if (section == 2) {
-        if ([MKBXSConnectManager shared].thStatus == 0 && [MKBXSConnectManager shared].accStatus == 0 && ([MKBXSConnectManager shared].hallStatus || [MKBXSConnectManager shared].resetByButton)) {
+        if ([MKBXSConnectManager shared].thSensorType == MKBXSTHSensorType_None && [MKBXSConnectManager shared].accStatus == 0 && ([MKBXSConnectManager shared].hallStatus || [MKBXSConnectManager shared].resetByButton)) {
             return 0;
         }
         return self.section2List.count;

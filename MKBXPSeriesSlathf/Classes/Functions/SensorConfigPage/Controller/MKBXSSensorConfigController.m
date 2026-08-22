@@ -22,12 +22,10 @@
 
 #import "MKBXSAccelerationController.h"
 #import "MKBXSHallSensorConfigController.h"
-#import "MKBXSTHSensorController.h"
-#import "MKBXSTHSensorAdvancedController.h"
-#import "MKBXSTempSensorController.h"
-#import "MKBXSTempSensorAdvancedController.h"
+#import "MKBXSSensorController.h"
+#import "MKBXSSensorAdvancedController.h"
 
-@interface MKBXSSensorConfigController ()<UITableViewDelegate,UITableViewDataSource>
+@interface MKBXSSensorConfigController ()<UITableViewDelegate, UITableViewDataSource>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;
 
@@ -73,93 +71,83 @@
     return cell;
 }
 
-#pragma mark - event method
-- (void)pushHallSensor {
-    MKBXSHallSensorConfigController *vc = [[MKBXSHallSensorConfigController alloc] init];
-    [self.navigationController pushViewController:vc animated:YES];
-}
+#pragma mark - Push Methods
 
+/// 跳转到三轴加速度计配置页面
 - (void)pushAxisSensor {
     MKBXSAccelerationController *vc = [[MKBXSAccelerationController alloc] init];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
-- (void)pushTHSensor {
-    if ([MKBXSConnectManager shared].deviceType != MKBXSDeviceType_SLATHF) {
-        MKBXSTHSensorAdvancedController *vc = [[MKBXSTHSensorAdvancedController alloc] init];
-        [self.navigationController pushViewController:vc animated:YES];
-        return;
-    }
-    MKBXSTHSensorController *vc = [[MKBXSTHSensorController alloc] init];
+/// 跳转到霍尔传感器配置页面
+- (void)pushHallSensor {
+    MKBXSHallSensorConfigController *vc = [[MKBXSHallSensorConfigController alloc] init];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
-- (void)pushTemperatureSensor {
-    if ([MKBXSConnectManager shared].deviceType != MKBXSDeviceType_SLATHF) {
-        MKBXSTempSensorAdvancedController *vc = [[MKBXSTempSensorAdvancedController alloc] init];
+/// 跳转到温湿度/温度传感器页面
+- (void)pushSensor {
+    MKBXSConnectManager *manager = [MKBXSConnectManager shared];
+    
+    // deviceType == SLATHF 时使用普通页面，否则使用高级页面
+    BOOL isSLATHF = (manager.deviceType == MKBXSDeviceType_SLATHF);
+    
+    if (isSLATHF) {
+        MKBXSSensorController *vc = [[MKBXSSensorController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
-        return;
+    } else {
+        MKBXSSensorAdvancedController *vc = [[MKBXSSensorAdvancedController alloc] init];
+        [self.navigationController pushViewController:vc animated:YES];
     }
-    MKBXSTempSensorController *vc = [[MKBXSTempSensorController alloc] init];
-    [self.navigationController pushViewController:vc animated:YES];
 }
 
-#pragma mark - interface
-//- (void)readDatasFromDevice {
-//    [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
-//    @weakify(self);
-//    [self.dataModel readDataWithSucBlock:^{
-//        @strongify(self);
-//        [[MKHudManager share] hide];
-//        [self loadSectionDatas];
-//    } failedBlock:^(NSError * _Nonnull error) {
-//        @strongify(self);
-//        [[MKHudManager share] hide];
-//        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
-//    }];
-//}
-
-#pragma mark - loadSectionDatas
+#pragma mark - Load Section Datas
 - (void)loadSectionDatas {
-    if ([MKBXSConnectManager shared].accStatus > 0) {
-        MKNormalTextCellModel *cellModel1 = [[MKNormalTextCellModel alloc] init];
-        cellModel1.leftMsg = @"3-axis accelerometer";
-        cellModel1.showRightIcon = YES;
-        cellModel1.methodName = @"pushAxisSensor";
-        [self.dataList addObject:cellModel1];
+    MKBXSConnectManager *manager = [MKBXSConnectManager shared];
+    
+    // 1. 三轴加速度计 - accStatus > 0 时显示
+    if (manager.accStatus > 0) {
+        MKNormalTextCellModel *cellModel = [[MKNormalTextCellModel alloc] init];
+        cellModel.leftMsg = @"3-axis accelerometer";
+        cellModel.showRightIcon = YES;
+        cellModel.methodName = @"pushAxisSensor";
+        [self.dataList addObject:cellModel];
     }
     
-    if (![MKBXSConnectManager shared].hallStatus && ![MKBXSConnectManager shared].resetByButton) {
-        MKNormalTextCellModel *cellModel2 = [[MKNormalTextCellModel alloc] init];
-        cellModel2.leftMsg = @"Hall sensor";
-        cellModel2.showRightIcon = YES;
-        cellModel2.methodName = @"pushHallSensor";
-        [self.dataList addObject:cellModel2];
+    // 2. 霍尔传感器 -
+    // 对于BXP-S-E(DL001)不显示该功能
+    // hallStatus 和 resetByButton 都不为 YES 时显示
+    if (manager.deviceType != MKBXSDeviceType_Nordic && !manager.hallStatus && !manager.resetByButton) {
+        MKNormalTextCellModel *cellModel = [[MKNormalTextCellModel alloc] init];
+        cellModel.leftMsg = @"Hall sensor";
+        cellModel.showRightIcon = YES;
+        cellModel.methodName = @"pushHallSensor";
+        [self.dataList addObject:cellModel];
     }
     
-    
-    if ([MKBXSConnectManager shared].thStatus == 1 || [MKBXSConnectManager shared].thStatus == 2 || [MKBXSConnectManager shared].thStatus == 4) {
-        //温湿度
-        MKNormalTextCellModel *cellModel3 = [[MKNormalTextCellModel alloc] init];
-        cellModel3.leftMsg = @"Temperature & Humidity";
-        cellModel3.showRightIcon = YES;
-        cellModel3.methodName = @"pushTHSensor";
-        [self.dataList addObject:cellModel3];
+    // 3. 温湿度/温度传感器
+    // thStatus: 1=SHT30/SHT31, 2=SHT40, 3=STS40(温度), 4=SHT43
+    if (manager.thSensorType == MKBXSTHSensorType_temperature) {
+        // 纯温度
+        MKNormalTextCellModel *cellModel = [[MKNormalTextCellModel alloc] init];
+        cellModel.leftMsg = @"Temperature";
+        cellModel.showRightIcon = YES;
+        cellModel.methodName = @"pushSensor";
+        [self.dataList addObject:cellModel];
+    } else if (manager.thSensorType == MKBXSTHSensorType_TH) {
+        // 温湿度
+        MKNormalTextCellModel *cellModel = [[MKNormalTextCellModel alloc] init];
+        cellModel.leftMsg = @"Temperature & Humidity";
+        cellModel.showRightIcon = YES;
+        cellModel.methodName = @"pushSensor";
+        [self.dataList addObject:cellModel];
     }
-    
-    if ([MKBXSConnectManager shared].thStatus == 3) {
-        //温度
-        MKNormalTextCellModel *cellModel3 = [[MKNormalTextCellModel alloc] init];
-        cellModel3.leftMsg = @"Temperature";
-        cellModel3.showRightIcon = YES;
-        cellModel3.methodName = @"pushTemperatureSensor";
-        [self.dataList addObject:cellModel3];
-    }
-    
+    // thStatus == 0 时不显示任何传感器入口
     
     [self.tableView reloadData];
 }
 
+#pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"Sensor configurations";
     [self.view addSubview:self.tableView];
@@ -171,7 +159,7 @@
     }];
 }
 
-#pragma mark - getter
+#pragma mark - Getter
 - (MKBaseTableView *)tableView {
     if (!_tableView) {
         _tableView = [[MKBaseTableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];

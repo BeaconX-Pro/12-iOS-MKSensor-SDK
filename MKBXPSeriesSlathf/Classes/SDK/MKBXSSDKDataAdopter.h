@@ -41,6 +41,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (NSString *)temperatureToHexString:(NSInteger)temperature;
 
+/// 将温度值(℃ * 10)转为4位十六进制字符串
+/// @param temperature 温度值(已乘以10)，范围 -1280 ~ 1270
+/// @return 4位十六进制字符串，如 59 → @"003B"，-101 → @"FF9B"
++ (NSString *)temperatureValueToHexString:(NSInteger)temperature;
+
 @end
 
 NS_ASSUME_NONNULL_END

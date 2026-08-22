@@ -485,7 +485,23 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// Read the device's mark data. (0x76)(Only BXP-S-E(DL001))
 /*
- 
+    @{
+        @"content":content  //Include many datas. Each data contains 8 bytes. Byte 0 to 3 is the timestamp. Byte 4 to 5 is the temperature data. Byte 6 to 7 is the humidity data.
+    }
+    @{
+    @"list":@[
+        @{
+            @"date":21/08/2026 15:35:32,
+            @"temperature":@"-5.1",
+            @"humidity":@"10.5",
+        },
+         @{
+             @"date":21/08/2026 15:38:32,
+             @"temperature":@"-7.1",
+             @"humidity":@"15.5",
+         }
+    ]
+ }
  */
 /// @param sucBlock success callback
 /// @param failedBlock failed callback

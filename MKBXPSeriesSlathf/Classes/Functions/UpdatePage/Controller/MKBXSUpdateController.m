@@ -16,9 +16,12 @@
 #import "MKNormalTextCell.h"
 #import "MKHudManager.h"
 
+#import "MKBXSConnectManager.h"
+
 #import "MKBXSCentralManager.h"
 
 #import "MKBXSDFUModule.h"
+#import "MKBXSNordicDFUModule.h"
 
 @interface MKBXSUpdateController ()<UITableViewDelegate,UITableViewDataSource>
 
@@ -27,6 +30,8 @@
 @property (nonatomic, strong)NSMutableArray *dataList;
 
 @property (nonatomic, strong)MKBXSDFUModule *dfuModule;
+
+@property (nonatomic, strong)MKBXSNordicDFUModule *nordicDFUModule;
 
 @property (nonatomic, strong)dispatch_queue_t monitorQueue;
 
@@ -81,6 +86,21 @@
     //BLE升级
     [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
     @weakify(self);
+    if ([MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Nordic) {
+        //BXP-S-E(DL001)
+        [self.nordicDFUModule updateWithFileUrl:filePath progressBlock:^(CGFloat progress) {
+            
+        } sucBlock:^{
+            @strongify(self);
+            [[MKHudManager share] showHUDWithTitle:@"Update firmware successfully!" inView:self.view isPenetration:NO];
+            [self performSelector:@selector(updateComplete) withObject:nil afterDelay:3.f];
+        } failedBlock:^(NSError * _Nonnull error) {
+            @strongify(self);
+            [[MKHudManager share] showHUDWithTitle:@"Opps!DFU Failed. Please try again!" inView:self.view isPenetration:NO];
+            [self performSelector:@selector(updateComplete) withObject:nil afterDelay:1.f];
+        }];
+        return;
+    }
     [self.dfuModule updateWithFileUrl:filePath sucBlock:^{
         @strongify(self);
         [[MKHudManager share] showHUDWithTitle:@"Update firmware successfully!" inView:self.view isPenetration:NO];
@@ -203,6 +223,13 @@
         _dfuModule = [[MKBXSDFUModule alloc] init];
     }
     return _dfuModule;
+}
+
+- (MKBXSNordicDFUModule *)nordicDFUModule {
+    if (!_nordicDFUModule) {
+        _nordicDFUModule = [[MKBXSNordicDFUModule alloc] init];
+    }
+    return _nordicDFUModule;
 }
 
 @end

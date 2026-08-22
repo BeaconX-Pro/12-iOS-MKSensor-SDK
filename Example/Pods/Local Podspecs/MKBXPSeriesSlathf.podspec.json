@@ -108,6 +108,9 @@
         ],
         "MLInputDodger": [
 
+        ],
+        "NordicDFU": [
+          "4.16.0"
         ]
       }
     }

@@ -96,7 +96,7 @@ static const char *bxs_customNotifySuccessKey = "bxs_customNotifySuccessKey";
     if (![objc_getAssociatedObject(self, &bxs_customNotifySuccessKey) boolValue] || ![objc_getAssociatedObject(self, &bxs_passwordNotifySuccessKey) boolValue] || ![objc_getAssociatedObject(self, &bxs_disconnectTypeNotifySuccessKey) boolValue]) {
         return NO;
     }
-    if (!self.bxs_password || !self.bxs_disconnectType || !self.bxs_custom || !self.bxs_hallSensor || !self.bxs_threeSensor || !self.bxs_temperatureHumidity || !self.bxs_recordTH || !self.bxs_recordVoltage) {
+    if (!self.bxs_password || !self.bxs_disconnectType || !self.bxs_custom || !self.bxs_threeSensor || !self.bxs_temperatureHumidity || !self.bxs_recordTH || !self.bxs_recordVoltage) {
         return NO;
     }
     

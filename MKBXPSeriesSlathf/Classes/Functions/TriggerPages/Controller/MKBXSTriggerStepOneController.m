@@ -30,8 +30,6 @@
 
 #import "MKBXSTriggerParamManager.h"
 
-#import "MKBXSSlotParamCell.h"
-
 #import "MKBXSTriggerStepTwoController.h"
 
 @interface MKBXSTriggerStepOneController ()<UITableViewDelegate,

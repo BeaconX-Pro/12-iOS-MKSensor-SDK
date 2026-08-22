@@ -18,6 +18,12 @@ typedef NS_ENUM(NSInteger, MKBXSDeviceType) {
     MKBXSDeviceType_Nordic          = 4,  // BXP-S-E(DL001)
 };
 
+typedef NS_ENUM(NSInteger, MKBXSTHSensorType) {
+    MKBXSTHSensorType_None          = 0,  // 没有温湿度传感器
+    MKBXSTHSensorType_temperature     = 1,  // 只有温度
+    MKBXSTHSensorType_TH    = 2,  // 温湿度
+};
+
 @class CBPeripheral;
 @interface MKBXSConnectManager : NSObject
 
@@ -41,8 +47,7 @@ typedef NS_ENUM(NSInteger, MKBXSDeviceType) {
 /// 0:No three-axis sensor 1:Lis2DH/Lis3DH 2:STK8328
 @property (nonatomic, assign)NSInteger accStatus;
 
-/// @"0":No temperature and humidity sensor   @"1":SHT30/SHT31(温湿度)    @"2":SHT40(温湿度)   @"3":STS40(温度)  @"4":SHT43(温湿度)
-@property (nonatomic, assign)NSInteger thStatus;
+@property (nonatomic, assign, readonly)MKBXSTHSensorType thSensorType;
 
 /// 设备类型
 @property (nonatomic, assign, readonly)MKBXSDeviceType deviceType;

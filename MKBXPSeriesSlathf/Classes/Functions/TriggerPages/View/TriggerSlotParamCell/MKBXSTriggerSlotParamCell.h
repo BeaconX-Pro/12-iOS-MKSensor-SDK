@@ -36,6 +36,7 @@ NS_ASSUME_NONNULL_BEGIN
  6:3dBm
  7:4dBm
  8:6dBm
+ 9:8dBm (Only for DL001)
  */
 @property (nonatomic, assign)NSInteger txPower;
 

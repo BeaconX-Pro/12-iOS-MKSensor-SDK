@@ -512,7 +512,10 @@ NSString *const mk_bxs_contentKey = @"mk_bxs_contentKey";
         };
     }else if ([cmd isEqualToString:@"76"]) {
         //读取 MARK 记录
-        
+        operationID = mk_bxs_taskReadDeviceMarkDataOperation;
+        resultDic = @{
+            @"content":content,
+        };
     }
     
     return [self dataParserGetDataSuccess:resultDic operationID:operationID];
@@ -622,6 +625,9 @@ NSString *const mk_bxs_contentKey = @"mk_bxs_contentKey";
     }else if ([cmd isEqualToString:@"74"]) {
         //配置温度存储&温度异常检测延时功能
         operationID = mk_bxs_taskConfigStorageStartDelayOperation;
+    }else if ([cmd isEqualToString:@"76"]) {
+        //清除MARK数据
+        operationID = mk_bxs_taskClearMarkDataOperation;
     }
     
     return [self dataParserGetDataSuccess:@{@"success":@(success)} operationID:operationID];

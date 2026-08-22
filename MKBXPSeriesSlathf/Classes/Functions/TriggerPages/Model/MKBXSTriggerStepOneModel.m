@@ -165,7 +165,7 @@
             return;
         }
         //不存在三轴传感器
-        if ([MKBXSConnectManager shared].thStatus > 0) {
+        if ([MKBXSConnectManager shared].thSensorType != MKBXSTHSensorType_None) {
             //存在温湿度传感器
             //显示温度触发
             self.currentTriggerType = 0;
@@ -303,14 +303,13 @@
 }
 
 - (void)loadTriggerTypeList {
-    if ([MKBXSConnectManager shared].thStatus > 0) {
+    if ([MKBXSConnectManager shared].thSensorType != MKBXSTHSensorType_None) {
         MKBXSTriggerTypeModel *temperatureModel = [[MKBXSTriggerTypeModel alloc] init];
         temperatureModel.triggerMsg = @"Temperature detect";
         temperatureModel.triggerType = 0;
         [self.triggerTypeList addObject:temperatureModel];
         
-        if ([MKBXSConnectManager shared].thStatus != 3) {
-            //thStatus == 3:温度传感器，1/2/4为温湿度
+        if ([MKBXSConnectManager shared].thSensorType == MKBXSTHSensorType_TH) {
             MKBXSTriggerTypeModel *humidityModel = [[MKBXSTriggerTypeModel alloc] init];
             humidityModel.triggerMsg = @"Humidity detect";
             humidityModel.triggerType = 1;

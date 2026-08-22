@@ -281,6 +281,7 @@ PODS:
     - MKBXPSeriesSlathf/SDK
     - MKCustomUIModule
     - MLInputDodger
+    - NordicDFU (= 4.16.0)
   - MKBXPSeriesSlathf/SDK (0.0.2):
     - MKBaseBleModule
   - MKBXPSeriesSlathf/Target (0.0.2):
@@ -642,8 +643,11 @@ PODS:
     - MKBaseModuleLibrary
     - MKCustomUIModule/View/MKTextField
   - MLInputDodger (1.5.2)
+  - NordicDFU (4.16.0):
+    - ZIPFoundation (= 0.9.19)
   - SSZipArchive (2.4.3)
   - Toast (4.1.1)
+  - ZIPFoundation (0.9.19)
 
 DEPENDENCIES:
   - MKBXPSeriesSlathf (from `../`)
@@ -662,8 +666,10 @@ SPEC REPOS:
     - MKBeaconXCustomUI
     - MKCustomUIModule
     - MLInputDodger
+    - NordicDFU
     - SSZipArchive
     - Toast
+    - ZIPFoundation
 
 EXTERNAL SOURCES:
   MKBXPSeriesSlathf:
@@ -680,11 +686,13 @@ SPEC CHECKSUMS:
   MKBaseBleModule: 15aa067c4e408a473e025b1a768ebce00a7e5949
   MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKBeaconXCustomUI: 23e048b00d8caa8b3599bbb70bbe933804c4d361
-  MKBXPSeriesSlathf: 24964a95b7ef9db5b1dec814e7407151f5b871dc
+  MKBXPSeriesSlathf: 0e513b5c0fdef033fd288e3ff70e81856b2d5827
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
+  NordicDFU: 116a4ec458945889f8e0e71759e03b23c39c3482
   SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
+  ZIPFoundation: b8c29ea7ae353b309bc810586181fd073cb3312c
 
 PODFILE CHECKSUM: 9a122a682c9398cf597c39baa1a13567e21ce45d
 

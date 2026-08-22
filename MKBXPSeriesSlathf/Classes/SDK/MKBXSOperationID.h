@@ -108,6 +108,7 @@ typedef NS_ENUM(NSInteger, mk_bxs_taskOperationID) {
     mk_bxs_taskConfigTempTriggerParamsOperation,            // 0x71  配置温度异常检测触发参数
     mk_bxs_taskClearTemperatureTriggerCountOperation,       // 0x72  清除温度异常检测触发次数
     mk_bxs_taskConfigStorageStartDelayOperation,            // 0x74  配置温度存储&温度异常检测延时功能
+    mk_bxs_taskClearMarkDataOperation,                      // 0x76  清除MARK数据
     
     // ==================== AA07 密码相关 (0x51, 0x52, 0x53) ====================
     mk_bxs_connectPasswordOperation,                        // 0x51 验证连接密码

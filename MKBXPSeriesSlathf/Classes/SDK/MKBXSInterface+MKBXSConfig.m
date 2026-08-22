@@ -923,23 +923,13 @@
         [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
         return;
     }
-    NSString *maxValue = [MKBLEBaseSDKAdopter hexStringFromSignedNumber:(maxTemperature * 10)];
-    while (maxValue.length < 4) {
-        if (maxTemperature < 0) {
-            maxValue = [@"F" stringByAppendingString:maxValue];
-        } else {
-            maxValue = [@"0" stringByAppendingString:maxValue];
-        }
-    }
+    // 温度值 * 10 取整
+    NSInteger maxInt = (NSInteger)(maxTemperature * 10);
+    NSInteger minInt = (NSInteger)(minTemperature * 10);
     
-    NSString *minValue = [MKBLEBaseSDKAdopter hexStringFromSignedNumber:(minTemperature * 10)];
-    while (minValue.length < 4) {
-        if (minTemperature < 0) {
-            minValue = [@"F" stringByAppendingString:minValue];
-        } else {
-            minValue = [@"0" stringByAppendingString:minValue];
-        }
-    }
+    // 使用新方法转换
+    NSString *maxValue = [MKBXSSDKDataAdopter temperatureValueToHexString:maxInt];
+    NSString *minValue = [MKBXSSDKDataAdopter temperatureValueToHexString:minInt];
     
     NSString *commandString = [NSString stringWithFormat:@"%@%@%@%@",@"ea017105",(isOn ? @"01" : @"00"),maxValue,minValue];
     [self configDataWithTaskID:mk_bxs_taskConfigTempTriggerParamsOperation
@@ -971,6 +961,17 @@
     NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:delay byteLen:2];
     NSString *commandString = [NSString stringWithFormat:@"%@%@",@"ea017402",value];
     [self configDataWithTaskID:mk_bxs_taskConfigStorageStartDelayOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
+#pragma mark - ==================== 0x76 清除mark数据 ====================
+
++ (void)bxs_clearMarkDataWithSucBlock:(void (^)(void))sucBlock
+                          failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = @"ea017600";
+    [self configDataWithTaskID:mk_bxs_taskClearMarkDataOperation
                           data:commandString
                       sucBlock:sucBlock
                    failedBlock:failedBlock];

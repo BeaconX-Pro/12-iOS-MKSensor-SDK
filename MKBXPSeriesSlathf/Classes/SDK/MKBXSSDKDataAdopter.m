@@ -93,6 +93,9 @@
 
 + (NSString *)fetchTxPower:(mk_bxs_txPower)txPower {
     switch (txPower) {
+        case mk_bxs_txPower8dBm:
+            return @"08";
+            
         case mk_bxs_txPower6dBm:
             return @"06";
             
@@ -123,6 +126,9 @@
 }
 
 + (NSString *)fetchTxPowerValueString:(NSString *)content {
+    if ([content isEqualToString:@"08"]) {
+        return @"8dBm";
+    }
     if ([content isEqualToString:@"06"]) {
         return @"6dBm";
     }
@@ -439,7 +445,7 @@
         || param.advDuration < 1 || param.advDuration > 65535
         || param.standbyDuration < 0 || param.standbyDuration > 65535
         || param.rssi < -100 || param.rssi > 0
-        || param.txPower < 0 || param.txPower > 8) {
+        || param.txPower < 0 || param.txPower > 9) {
         return @"";
     }
     NSString *advInterval = [MKBLEBaseSDKAdopter fetchHexValue:param.advInterval byteLen:2];
@@ -454,7 +460,7 @@
     if (param.advInterval < 20 || param.advInterval > 65535
         || param.advDuration < 0 || param.advDuration > 65535
         || param.rssi < -100 || param.rssi > 0
-        || param.txPower < 0 || param.txPower > 8) {
+        || param.txPower < 0 || param.txPower > 9) {
         return @"";
     }
     NSString *advInterval = [MKBLEBaseSDKAdopter fetchHexValue:param.advInterval byteLen:2];
@@ -485,6 +491,36 @@
     
     // 2. 组合成十六进制字符串（大写，补零）
     NSString *hexString = [NSString stringWithFormat:@"%02X%02X", highByte, lowByte];
+    return hexString;
+}
+
++ (NSString *)temperatureValueToHexString:(NSInteger)temperature {
+    // 温度值范围: -1280 ~ 1270 (对应 -128.0℃ ~ 127.0℃)
+    if (temperature < -1280 || temperature > 1270) {
+        return @"0000";
+    }
+    
+    // 将温度值转为十六进制
+    // 对于负数，先取绝对值，然后按位取反加1
+    NSInteger value = temperature;
+    NSString *hexString = @"";
+    
+    if (value >= 0) {
+        // 正数：直接转十六进制
+        hexString = [NSString stringWithFormat:@"%lX", (long)value];
+    } else {
+        // 负数：取绝对值，按位取反加1，得到补码
+        NSInteger absValue = -value;
+        // 16位补码：0xFFFF - absValue + 1
+        NSInteger complement = 0x10000 - absValue;
+        hexString = [NSString stringWithFormat:@"%lX", (long)complement];
+    }
+    
+    // 补齐到4位
+    while (hexString.length < 4) {
+        hexString = [@"0" stringByAppendingString:hexString];
+    }
+    
     return hexString;
 }
 

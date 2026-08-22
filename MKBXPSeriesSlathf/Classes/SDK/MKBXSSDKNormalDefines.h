@@ -45,6 +45,7 @@ typedef NS_ENUM(NSInteger, mk_bxs_txPower) {
     mk_bxs_txPower3dBm,       //3dBm
     mk_bxs_txPower4dBm,       //4dBm
     mk_bxs_txPower6dBm,       //6dBm
+    mk_bxs_txPower8dBm,       //8dBm (Only for DL001).
 };
 
 typedef NS_ENUM(NSInteger, mk_bxs_urlHeaderType) {
@@ -120,6 +121,7 @@ typedef NS_ENUM(NSInteger, mk_bxs_buzzerRingingFrequencyType) {
  6:3dBm
  7:4dBm
  8:6dBm
+ 9:8dBm (Only for DL001)
  */
 @property (nonatomic, assign)NSInteger txPower;
 
@@ -146,6 +148,7 @@ typedef NS_ENUM(NSInteger, mk_bxs_buzzerRingingFrequencyType) {
  6:3dBm
  7:4dBm
  8:6dBm
+ 9:8dBm (Only for DL001)
  */
 @property (nonatomic, assign)NSInteger txPower;
 

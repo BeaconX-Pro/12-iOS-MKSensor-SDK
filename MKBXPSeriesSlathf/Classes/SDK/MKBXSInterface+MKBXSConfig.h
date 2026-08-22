@@ -528,6 +528,13 @@ NS_ASSUME_NONNULL_BEGIN
                            sucBlock:(void (^)(void))sucBlock
                         failedBlock:(void (^)(NSError *error))failedBlock;
 
+#pragma mark - ==================== 0x76 清除mark数据 ====================
+/// Clear the device's mark data.
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_clearMarkDataWithSucBlock:(void (^)(void))sucBlock
+                          failedBlock:(void (^)(NSError *error))failedBlock;
+
 #pragma mark - ==================== AA07 密码相关 (0x51, 0x52) ====================
 
 /// Verify the current connection password of the device. (0x51)

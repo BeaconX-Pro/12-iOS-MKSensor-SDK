@@ -129,6 +129,9 @@
     if ([power isEqualToString:@"6dBm"]) {
         return 8;
     }
+    if ([power isEqualToString:@"8dBm"]) {
+        return 9;
+    }
     return 0;
 }
 

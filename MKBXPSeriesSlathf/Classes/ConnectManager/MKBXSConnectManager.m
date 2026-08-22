@@ -22,6 +22,18 @@
 
 @property (nonatomic, assign)MKBXSDeviceType deviceType;
 
+/// 0:No three-axis sensor
+/// 1:SHT30/SHT31(温湿度)
+/// 2:SHT40(温湿度)
+/// 3:STS40(温度)
+/// 4:SHT43(温湿度)
+/// 5:GXHT40(温湿度)
+/// 6:PT100(温度)
+/// 7:NTC(温度)
+@property (nonatomic, assign)NSInteger thStatus;
+
+@property (nonatomic, assign)MKBXSTHSensorType thSensorType;
+
 @property (nonatomic, copy)NSString *software;
 
 @property (nonatomic, copy)NSString *macAddress;
@@ -99,6 +111,9 @@
             [self operationFailedMsg:@"Read sensor type Error" completeBlock:failedBlock];
             return;
         }
+        
+        // 根据 thStatus 转换 thSensorType
+        [self convertTHSensorType];
         
         moko_dispatch_main_safe(^{
             if (sucBlock) {
@@ -287,6 +302,18 @@
     
     // 未知 software 格式
     return NO;
+}
+
+- (void)convertTHSensorType {
+    if (self.thStatus == 1 || self.thStatus == 2 || self.thStatus == 4 || self.thStatus == 5) {
+        self.thSensorType = MKBXSTHSensorType_TH;
+        return;
+    }
+    if (self.thStatus == 3 || self.thStatus == 6 || self.thStatus == 7) {
+        self.thSensorType = MKBXSTHSensorType_temperature;
+        return;
+    }
+    self.thSensorType = MKBXSTHSensorType_None;
 }
 
 #pragma mark - private method

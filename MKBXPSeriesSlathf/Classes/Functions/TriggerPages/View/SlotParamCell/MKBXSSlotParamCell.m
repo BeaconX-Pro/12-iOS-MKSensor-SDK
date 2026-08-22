@@ -18,6 +18,8 @@
 #import "MKSlider.h"
 #import "MKCustomUIAdopter.h"
 
+#import "MKBXSConnectManager.h"
+
 @implementation MKBXSSlotParamCellModel
 
 - (instancetype)init {
@@ -175,8 +177,11 @@
 
 #pragma mark - private method
 - (void)setupTxPowerParams {
-    self.txPowerLabel.attributedText = [MKCustomUIAdopter attributedString:@[@"Tx power",@"   (-20,-16,-12,-8,-4,0,+3,+4,+6)"] fonts:@[MKFont(13.f),MKFont(12.f)] colors:@[DEFAULT_TEXT_COLOR,RGBCOLOR(223, 223, 223)]];
-    self.txPowerSlider.maximumValue = 8.f;
+    BOOL isNordic = [MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Nordic;
+    NSInteger max = isNordic ? 9 : 8;
+    NSString *rangeText = isNordic ? @"   (-20,-16,-12,-8,-4,0,+3,+4,+6,+8)" : @"   (-20,-16,-12,-8,-4,0,+3,+4,+6)";
+    self.txPowerLabel.attributedText = [MKCustomUIAdopter attributedString:@[@"Tx power",rangeText] fonts:@[MKFont(13.f),MKFont(12.f)] colors:@[DEFAULT_TEXT_COLOR,RGBCOLOR(223, 223, 223)]];
+    self.txPowerSlider.maximumValue = max;
     self.txPowerSlider.minimumValue = 0.f;
 }
 
@@ -204,6 +209,9 @@
     }
     if (value == 7) {
         return @"4dBm";
+    }
+    if (value == 9) {
+        return @"8dBm";
     }
     return @"6dBm";
 }
@@ -625,7 +633,9 @@
     if (!_txPowerLabel) {
         _txPowerLabel = [[UILabel alloc] init];
         _txPowerLabel.textAlignment = NSTextAlignmentLeft;
-        _txPowerLabel.attributedText = [MKCustomUIAdopter attributedString:@[@"Tx power",@"   (-20,-16,-12,-8,-4,0,+3,+4，+6)"] fonts:@[MKFont(13.f),MKFont(12.f)] colors:@[DEFAULT_TEXT_COLOR,RGBCOLOR(223, 223, 223)]];
+        BOOL isNordic = [MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Nordic;
+        NSString *rangeText = isNordic ? @"   (-20,-16,-12,-8,-4,0,+3,+4,+6,+8)" : @"   (-20,-16,-12,-8,-4,0,+3,+4,+6)";
+        _txPowerLabel.attributedText = [MKCustomUIAdopter attributedString:@[@"Tx power",rangeText] fonts:@[MKFont(13.f),MKFont(12.f)] colors:@[DEFAULT_TEXT_COLOR,RGBCOLOR(223, 223, 223)]];
     }
     return _txPowerLabel;
 }
@@ -633,7 +643,8 @@
 - (MKSlider *)txPowerSlider {
     if (!_txPowerSlider) {
         _txPowerSlider = [[MKSlider alloc] init];
-        _txPowerSlider.maximumValue = 8.f;
+        BOOL isNordic = [MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Nordic;
+        _txPowerSlider.maximumValue = isNordic ? 9.f : 8.f;
         _txPowerSlider.minimumValue = 0.f;
         _txPowerSlider.value = 0.f;
         [_txPowerSlider addTarget:self
