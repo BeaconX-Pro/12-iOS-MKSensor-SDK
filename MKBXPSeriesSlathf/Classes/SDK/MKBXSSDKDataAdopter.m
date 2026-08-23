@@ -11,6 +11,8 @@
 #import "MKBLEBaseSDKAdopter.h"
 #import "MKBLEBaseSDKDefines.h"
 
+#import "MKBXSConnectManager.h"
+
 @implementation MKBXSSDKDataAdopter
 
 + (NSString *)getUrlscheme:(char)hexChar{
@@ -92,6 +94,19 @@
 }
 
 + (NSString *)fetchTxPower:(mk_bxs_txPower)txPower {
+    if ([MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Atmosic) {
+        switch (txPower) {
+            case 0: return @"ec"; // -20dBm
+            case 1: return @"f6"; // -10dBm
+            case 2: return @"fa"; // -6dBm
+            case 3: return @"fc"; // -4dBm
+            case 4: return @"fe"; // -2dBm
+            case 5: return @"00"; // 0dBm
+            case 6: return @"02"; // +2dBm
+            case 7: return @"04"; // +4dBm
+            default: return @"ec";
+        }
+    }
     switch (txPower) {
         case mk_bxs_txPower8dBm:
             return @"08";
@@ -138,14 +153,26 @@
     if ([content isEqualToString:@"03"]) {
         return @"3dBm";
     }
+    if ([content isEqualToString:@"02"]) {
+        return @"2dBm";
+    }
     if ([content isEqualToString:@"00"]) {
         return @"0dBm";
+    }
+    if ([content isEqualToString:@"fe"]) {
+        return @"-2dBm";
     }
     if ([content isEqualToString:@"fc"]) {
         return @"-4dBm";
     }
+    if ([content isEqualToString:@"fa"]) {
+        return @"-6dBm";
+    }
     if ([content isEqualToString:@"f8"]) {
         return @"-8dBm";
+    }
+    if ([content isEqualToString:@"f6"]) {
+        return @"-10dBm";
     }
     if ([content isEqualToString:@"f4"]) {
         return @"-12dBm";

@@ -27,6 +27,7 @@
 
 #import "MKBXSSlotConfigController.h"
 #import "MKBXSTriggerStepOneController.h"
+#import "MKBXSAtmosicSlotConfigController.h"
 
 @interface MKBXSSlotController ()<UITableViewDelegate, UITableViewDataSource>
 
@@ -64,6 +65,13 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if ([MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Atmosic) {
+        //BXP-S-A
+        MKBXSAtmosicSlotConfigController *vc = [[MKBXSAtmosicSlotConfigController alloc] init];
+        vc.slotIndex = indexPath.row;
+        [self.navigationController pushViewController:vc animated:YES];
+        return;
+    }
     [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
     [MKBXSInterface bxs_readSlotTriggerDataWithIndex:indexPath.row sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];

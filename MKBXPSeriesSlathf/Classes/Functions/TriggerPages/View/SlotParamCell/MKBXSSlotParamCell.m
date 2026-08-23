@@ -177,15 +177,36 @@
 
 #pragma mark - private method
 - (void)setupTxPowerParams {
-    BOOL isNordic = [MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Nordic;
-    NSInteger max = isNordic ? 9 : 8;
-    NSString *rangeText = isNordic ? @"   (-20,-16,-12,-8,-4,0,+3,+4,+6,+8)" : @"   (-20,-16,-12,-8,-4,0,+3,+4,+6)";
+    MKBXSDeviceType deviceType = [MKBXSConnectManager shared].deviceType;
+    NSInteger max;
+    NSString *rangeText;
+    if (deviceType == MKBXSDeviceType_Nordic) {
+        max = 9;
+        rangeText = @"   (-20,-16,-12,-8,-4,0,+3,+4,+6,+8)";
+    } else if (deviceType == MKBXSDeviceType_Atmosic) {
+        max = 7;
+        rangeText = @"   (-20,-10,-6,-4,-2,0,+2,+4)";
+    } else {
+        max = 8;
+        rangeText = @"   (-20,-16,-12,-8,-4,0,+3,+4,+6)";
+    }
     self.txPowerLabel.attributedText = [MKCustomUIAdopter attributedString:@[@"Tx power",rangeText] fonts:@[MKFont(13.f),MKFont(12.f)] colors:@[DEFAULT_TEXT_COLOR,RGBCOLOR(223, 223, 223)]];
     self.txPowerSlider.maximumValue = max;
     self.txPowerSlider.minimumValue = 0.f;
 }
 
 - (NSString *)txPowerValueText:(NSInteger)value{
+    if ([MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Atmosic) {
+        if (value == 0) return @"-20dBm";
+        if (value == 1) return @"-10dBm";
+        if (value == 2) return @"-6dBm";
+        if (value == 3) return @"-4dBm";
+        if (value == 4) return @"-2dBm";
+        if (value == 5) return @"0dBm";
+        if (value == 6) return @"2dBm";
+        if (value == 7) return @"4dBm";
+        return @"0dBm";
+    }
     if (value == 0){
         return @"-20dBm";
     }
@@ -633,8 +654,15 @@
     if (!_txPowerLabel) {
         _txPowerLabel = [[UILabel alloc] init];
         _txPowerLabel.textAlignment = NSTextAlignmentLeft;
-        BOOL isNordic = [MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Nordic;
-        NSString *rangeText = isNordic ? @"   (-20,-16,-12,-8,-4,0,+3,+4,+6,+8)" : @"   (-20,-16,-12,-8,-4,0,+3,+4,+6)";
+        MKBXSDeviceType deviceType = [MKBXSConnectManager shared].deviceType;
+        NSString *rangeText;
+        if (deviceType == MKBXSDeviceType_Nordic) {
+            rangeText = @"   (-20,-16,-12,-8,-4,0,+3,+4,+6,+8)";
+        } else if (deviceType == MKBXSDeviceType_Atmosic) {
+            rangeText = @"   (-20,-10,-6,-4,-2,0,+2,+4)";
+        } else {
+            rangeText = @"   (-20,-16,-12,-8,-4,0,+3,+4,+6)";
+        }
         _txPowerLabel.attributedText = [MKCustomUIAdopter attributedString:@[@"Tx power",rangeText] fonts:@[MKFont(13.f),MKFont(12.f)] colors:@[DEFAULT_TEXT_COLOR,RGBCOLOR(223, 223, 223)]];
     }
     return _txPowerLabel;
@@ -643,8 +671,14 @@
 - (MKSlider *)txPowerSlider {
     if (!_txPowerSlider) {
         _txPowerSlider = [[MKSlider alloc] init];
-        BOOL isNordic = [MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Nordic;
-        _txPowerSlider.maximumValue = isNordic ? 9.f : 8.f;
+        MKBXSDeviceType deviceType = [MKBXSConnectManager shared].deviceType;
+        if (deviceType == MKBXSDeviceType_Nordic) {
+            _txPowerSlider.maximumValue = 9.f;
+        } else if (deviceType == MKBXSDeviceType_Atmosic) {
+            _txPowerSlider.maximumValue = 7.f;
+        } else {
+            _txPowerSlider.maximumValue = 8.f;
+        }
         _txPowerSlider.minimumValue = 0.f;
         _txPowerSlider.value = 0.f;
         [_txPowerSlider addTarget:self

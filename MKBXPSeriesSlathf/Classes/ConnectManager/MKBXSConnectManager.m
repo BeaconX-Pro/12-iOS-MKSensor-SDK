@@ -112,6 +112,11 @@
             return;
         }
         
+        if (![self configDate]) {
+            [self operationFailedMsg:@"Config Date Error" completeBlock:failedBlock];
+            return;
+        }
+        
         // 根据 thStatus 转换 thSensorType
         [self convertTHSensorType];
         
@@ -161,18 +166,16 @@
 }
 
 - (BOOL)configDate {
-    return YES;
-//    __block BOOL success = NO;
-//    NSDate *zoneDate = [NSDate dateWithTimeIntervalSinceNow:-8*60*60];
-//    NSTimeInterval interval = [zoneDate timeIntervalSince1970];
-//    [MKBXSInterface bxs_configDeviceTime:(interval * 1000) sucBlock:^{
-//        success = YES;
-//        dispatch_semaphore_signal(self.semaphore);
-//    } failedBlock:^(NSError * _Nonnull error) {
-//        dispatch_semaphore_signal(self.semaphore);
-//    }];
-//    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
-//    return success;
+    __block BOOL success = NO;
+    NSDate *date = [NSDate date];
+    [MKBXSInterface bxs_configDeviceTime:[date timeIntervalSince1970] sucBlock:^{
+        success = YES;
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
 }
 
 - (BOOL)readSoftware {
