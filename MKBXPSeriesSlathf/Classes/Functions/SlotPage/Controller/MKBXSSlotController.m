@@ -39,6 +39,8 @@
 
 @property (nonatomic, strong)UIButton *startButton;
 
+@property (nonatomic, assign)NSInteger slotCount;
+
 @end
 
 @implementation MKBXSSlotController
@@ -50,6 +52,15 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    
+    // 判断 Slot 数量
+    MKBXSDeviceType deviceType = [MKBXSConnectManager shared].deviceType;
+    if (deviceType == MKBXSDeviceType_Atmosic) {
+        self.slotCount = 1;  // Atmosic 只有 Slot1
+    } else {
+        self.slotCount = 3;  // 其他设备有 Slot1~Slot3
+    }
+    
     [self loadSubViews];
     [self loadSectionDatas];
 }
@@ -135,34 +146,50 @@
 }
 
 - (void)updateCellModels {
-    MKNormalTextCellModel *cellModel1 = self.dataList[0];
-    cellModel1.rightMsg = self.dataModel.slot1;
-    
-    MKNormalTextCellModel *cellModel2 = self.dataList[1];
-    cellModel2.rightMsg = self.dataModel.slot2;
-    
-    MKNormalTextCellModel *cellModel3 = self.dataList[2];
-    cellModel3.rightMsg = self.dataModel.slot3;
+    if (self.slotCount == 1) {
+        // Atmosic: 只有 Slot1
+        MKNormalTextCellModel *cellModel1 = self.dataList[0];
+        cellModel1.rightMsg = self.dataModel.slot1;
+    } else {
+        // 其他设备: Slot1~Slot3
+        MKNormalTextCellModel *cellModel1 = self.dataList[0];
+        cellModel1.rightMsg = self.dataModel.slot1;
+        
+        MKNormalTextCellModel *cellModel2 = self.dataList[1];
+        cellModel2.rightMsg = self.dataModel.slot2;
+        
+        MKNormalTextCellModel *cellModel3 = self.dataList[2];
+        cellModel3.rightMsg = self.dataModel.slot3;
+    }
     
     [self.tableView reloadData];
 }
 
 #pragma mark - loadSectionDatas
 - (void)loadSectionDatas {
-    MKNormalTextCellModel *cellModel1 = [[MKNormalTextCellModel alloc] init];
-    cellModel1.leftMsg = @"SLOT1";
-    cellModel1.showRightIcon = YES;
-    [self.dataList addObject:cellModel1];
-    
-    MKNormalTextCellModel *cellModel2 = [[MKNormalTextCellModel alloc] init];
-    cellModel2.leftMsg = @"SLOT2";
-    cellModel2.showRightIcon = YES;
-    [self.dataList addObject:cellModel2];
-    
-    MKNormalTextCellModel *cellModel3 = [[MKNormalTextCellModel alloc] init];
-    cellModel3.leftMsg = @"SLOT3";
-    cellModel3.showRightIcon = YES;
-    [self.dataList addObject:cellModel3];
+    if (self.slotCount == 1) {
+        // Atmosic: 只有 Slot1
+        MKNormalTextCellModel *cellModel1 = [[MKNormalTextCellModel alloc] init];
+        cellModel1.leftMsg = @"SLOT1";
+        cellModel1.showRightIcon = YES;
+        [self.dataList addObject:cellModel1];
+    } else {
+        // 其他设备: Slot1~Slot3
+        MKNormalTextCellModel *cellModel1 = [[MKNormalTextCellModel alloc] init];
+        cellModel1.leftMsg = @"SLOT1";
+        cellModel1.showRightIcon = YES;
+        [self.dataList addObject:cellModel1];
+        
+        MKNormalTextCellModel *cellModel2 = [[MKNormalTextCellModel alloc] init];
+        cellModel2.leftMsg = @"SLOT2";
+        cellModel2.showRightIcon = YES;
+        [self.dataList addObject:cellModel2];
+        
+        MKNormalTextCellModel *cellModel3 = [[MKNormalTextCellModel alloc] init];
+        cellModel3.leftMsg = @"SLOT3";
+        cellModel3.showRightIcon = YES;
+        [self.dataList addObject:cellModel3];
+    }
     
     [self.tableView reloadData];
 }
@@ -185,8 +212,6 @@
         _tableView = [[MKBaseTableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
         _tableView.delegate = self;
         _tableView.dataSource = self;
-        
-//        _tableView.tableFooterView = [self tableFooterView];
     }
     return _tableView;
 }

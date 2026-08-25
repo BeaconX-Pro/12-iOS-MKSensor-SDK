@@ -80,6 +80,7 @@
 #import "MKBXSSlotURLCell.h"
 #import "MKBXSTriggerSlotParamCell.h"
 #import "MKBXSUpdateController.h"
+#import "MKBXSAtmosicDFUModule.h"
 #import "MKBXSDFUModule.h"
 #import "MKBXSNordicDFUModule.h"
 #import "CBPeripheral+MKBXSAdd.h"

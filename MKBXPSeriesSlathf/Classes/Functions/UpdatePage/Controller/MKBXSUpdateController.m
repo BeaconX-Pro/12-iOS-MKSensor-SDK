@@ -22,6 +22,7 @@
 
 #import "MKBXSDFUModule.h"
 #import "MKBXSNordicDFUModule.h"
+#import "MKBXSAtmosicDFUModule.h"
 
 @interface MKBXSUpdateController ()<UITableViewDelegate,UITableViewDataSource>
 
@@ -32,6 +33,8 @@
 @property (nonatomic, strong)MKBXSDFUModule *dfuModule;
 
 @property (nonatomic, strong)MKBXSNordicDFUModule *nordicDFUModule;
+
+@property (nonatomic, strong)MKBXSAtmosicDFUModule *atmosicDFUModule;
 
 @property (nonatomic, strong)dispatch_queue_t monitorQueue;
 
@@ -89,7 +92,22 @@
     if ([MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Nordic) {
         //BXP-S-E(DL001)
         [self.nordicDFUModule updateWithFileUrl:filePath progressBlock:^(CGFloat progress) {
-            
+
+        } sucBlock:^{
+            @strongify(self);
+            [[MKHudManager share] showHUDWithTitle:@"Update firmware successfully!" inView:self.view isPenetration:NO];
+            [self performSelector:@selector(updateComplete) withObject:nil afterDelay:3.f];
+        } failedBlock:^(NSError * _Nonnull error) {
+            @strongify(self);
+            [[MKHudManager share] showHUDWithTitle:@"Opps!DFU Failed. Please try again!" inView:self.view isPenetration:NO];
+            [self performSelector:@selector(updateComplete) withObject:nil afterDelay:1.f];
+        }];
+        return;
+    }
+    if ([MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Atmosic) {
+        //BXP-S-A(Atmosic)
+        [self.atmosicDFUModule updateWithFileUrl:filePath progressBlock:^(CGFloat progress) {
+
         } sucBlock:^{
             @strongify(self);
             [[MKHudManager share] showHUDWithTitle:@"Update firmware successfully!" inView:self.view isPenetration:NO];
@@ -230,6 +248,13 @@
         _nordicDFUModule = [[MKBXSNordicDFUModule alloc] init];
     }
     return _nordicDFUModule;
+}
+
+- (MKBXSAtmosicDFUModule *)atmosicDFUModule {
+    if (!_atmosicDFUModule) {
+        _atmosicDFUModule = [[MKBXSAtmosicDFUModule alloc] init];
+    }
+    return _atmosicDFUModule;
 }
 
 @end

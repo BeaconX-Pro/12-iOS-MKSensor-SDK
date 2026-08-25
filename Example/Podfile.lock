@@ -15,6 +15,9 @@ PODS:
   - libxlsxwriter (1.1.9)
   - Masonry (1.1.0)
   - MJRefresh (3.7.9)
+  - MKAtmosicDFUWapper (0.1.13):
+    - SwiftCBOR (~> 0.6.0)
+    - SwiftProtobuf (~> 1.25.0)
   - MKBaseBleModule (1.1.4)
   - MKBaseModuleLibrary (2.2.8):
     - Masonry (~> 1.1)
@@ -273,6 +276,7 @@ PODS:
     - MKCustomUIModule
   - MKBXPSeriesSlathf/Functions (0.0.2):
     - HHTransition
+    - MKAtmosicDFUWapper (= 0.1.13)
     - MKBaseModuleLibrary
     - MKBeaconXCustomUI
     - MKBXPSeriesSlathf/ConnectManager
@@ -646,6 +650,8 @@ PODS:
   - NordicDFU (4.16.0):
     - ZIPFoundation (= 0.9.19)
   - SSZipArchive (2.4.3)
+  - SwiftCBOR (0.6.0)
+  - SwiftProtobuf (1.25.2)
   - Toast (4.1.1)
   - ZIPFoundation (0.9.19)
 
@@ -653,6 +659,8 @@ DEPENDENCIES:
   - MKBXPSeriesSlathf (from `../`)
 
 SPEC REPOS:
+  "git@github.com:lovexiaoxia/MOKO-Specs.git":
+    - MKAtmosicDFUWapper
   trunk:
     - BRPickerView
     - CircleProgressBar
@@ -668,6 +676,8 @@ SPEC REPOS:
     - MLInputDodger
     - NordicDFU
     - SSZipArchive
+    - SwiftCBOR
+    - SwiftProtobuf
     - Toast
     - ZIPFoundation
 
@@ -683,17 +693,20 @@ SPEC CHECKSUMS:
   libxlsxwriter: b013eaa467bbf24336b71b6cac15a6fbaf4e613b
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   MJRefresh: ff9e531227924c84ce459338414550a05d2aea78
+  MKAtmosicDFUWapper: 284de7f9ac52862bfb0ec46837cb3b21af40c819
   MKBaseBleModule: 15aa067c4e408a473e025b1a768ebce00a7e5949
   MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKBeaconXCustomUI: 23e048b00d8caa8b3599bbb70bbe933804c4d361
-  MKBXPSeriesSlathf: 0e513b5c0fdef033fd288e3ff70e81856b2d5827
+  MKBXPSeriesSlathf: 9f21fb0307848ef373ba12c40b624b309c1c2674
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
   NordicDFU: 116a4ec458945889f8e0e71759e03b23c39c3482
   SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
+  SwiftCBOR: b873af28a9cc66003852fdc79a41852a7e54009a
+  SwiftProtobuf: 407a385e97fd206c4fbe880cc84123989167e0d1
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
   ZIPFoundation: b8c29ea7ae353b309bc810586181fd073cb3312c
 
-PODFILE CHECKSUM: 9a122a682c9398cf597c39baa1a13567e21ce45d
+PODFILE CHECKSUM: 11e45ef780125451fdd6f95e4dc850a66cc26cf5
 
 COCOAPODS: 1.16.2

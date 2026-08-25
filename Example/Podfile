@@ -11,8 +11,9 @@ end
 inhibit_all_warnings!
 use_frameworks!
 source 'https://cdn.cocoapods.org/'
+source 'git@github.com:lovexiaoxia/MOKO-Specs.git'
 
-platform :ios, '14.0'
+platform :ios, '18.0'
 
 target 'MKBXPSeriesSlathf_Example' do
   pod 'MKBXPSeriesSlathf', :path => '../'

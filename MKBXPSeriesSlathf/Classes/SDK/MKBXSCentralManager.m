@@ -197,12 +197,11 @@ static dispatch_once_t onceToken;
                                                                    }];
         return;
     }
-    if ([characteristic.UUID isEqual:[CBUUID UUIDWithString:@"AA08"]]) {
-        NSString *content = [MKBLEBaseSDKAdopter hexStringFromData:characteristic.value];
-        BOOL moved = ([[content substringWithRange:NSMakeRange(8, 2)] isEqualToString:@"01"]);
+    if ([characteristic.UUID isEqual:[CBUUID UUIDWithString:@"AA05"]]) {
+        //Hall 实时数据
         [[NSNotificationCenter defaultCenter] postNotificationName:mk_bxs_receiveHallSensorStatusChangedNotification
                                                             object:nil
-                                                          userInfo:@{@"moved":@(moved)}];
+                                                          userInfo:@{@"content":characteristic.value}];
         return;
     }
     if ([characteristic.UUID isEqual:[CBUUID UUIDWithString:@"AA06"]]) {

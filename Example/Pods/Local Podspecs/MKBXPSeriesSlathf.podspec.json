@@ -111,6 +111,9 @@
         ],
         "NordicDFU": [
           "4.16.0"
+        ],
+        "MKAtmosicDFUWapper": [
+          "0.1.13"
         ]
       }
     }

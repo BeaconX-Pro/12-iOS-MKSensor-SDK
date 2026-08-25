@@ -52,19 +52,20 @@ TODO: Add long description of the pod here.
   # ========== Functions 层（包含所有页面，客户不需要）==========
   s.subspec 'Functions' do |ss|
     ss.source_files = 'MKBXPSeriesSlathf/Classes/Functions/**/*.{h,m}'
-    
+
     ss.dependency 'MKBXPSeriesSlathf/ConnectManager'
     ss.dependency 'MKBXPSeriesSlathf/SDK'
     ss.dependency 'MKBXPSeriesSlathf/CTMediator'
     ss.dependency 'MKBXPSeriesSlathf/Expand'
-    
+
     ss.dependency 'MKBaseModuleLibrary'
     ss.dependency 'MKCustomUIModule'
     ss.dependency 'MKBeaconXCustomUI'
     ss.dependency 'HHTransition'
     ss.dependency 'MLInputDodger'
     ss.dependency 'NordicDFU', '4.16.0'
-    
+    ss.dependency 'MKAtmosicDFUWapper', '0.1.13'
+
   end
   
 end
