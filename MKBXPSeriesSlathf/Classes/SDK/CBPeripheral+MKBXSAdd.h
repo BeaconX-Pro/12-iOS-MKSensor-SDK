@@ -38,6 +38,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// N
 @property (nonatomic, strong, readonly)CBCharacteristic *bxs_recordVoltage;
 
+/// N
+@property (nonatomic, strong, readonly)CBCharacteristic *bxs_abnormalPointInterval;
+
 #pragma mark - OTA
 
 @property (nonatomic, strong, readonly)CBCharacteristic *bxs_otaData;

@@ -27,6 +27,7 @@
 #import "MKBXSDeviceInfoController.h"
 #import "MKBXSDeviceInfoModel.h"
 #import "MKBXSExportDataController.h"
+#import "MKBXSNewExportDataController.h"
 #import "MKBXSExportHTDataCurveView.h"
 #import "MKBXSExportTempDataCurveView.h"
 #import "MKBXSExportMarkDataController.h"

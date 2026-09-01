@@ -28,6 +28,7 @@ NSString *const mk_bxs_receiveThreeAxisDataNotification = @"mk_bxs_receiveThreeA
 NSString *const mk_bxs_receiveHallSensorStatusChangedNotification = @"mk_bxs_receiveHallSensorStatusChangedNotification";
 NSString *const mk_bxs_receiveHTDataNotification = @"mk_bxs_receiveHTDataNotification";
 NSString *const mk_bxs_receiveRecordHTDataNotification = @"mk_bxs_receiveRecordHTDataNotification";
+NSString *const mk_bxs_receiveAbnormalCheckpointIntervalNotification = @"mk_bxs_receiveAbnormalCheckpointIntervalNotification";
 
 static MKBXSCentralManager *manager = nil;
 static dispatch_once_t onceToken;
@@ -228,6 +229,17 @@ static dispatch_once_t onceToken;
         NSLog(@"%@",content);
         MKBLEBase_main_safe(^{
             [[NSNotificationCenter defaultCenter] postNotificationName:mk_bxs_receiveRecordHTDataNotification
+                                                                object:nil
+                                                              userInfo:@{@"content":content}];
+        });
+        return;
+    }
+    if ([characteristic.UUID isEqual:[CBUUID UUIDWithString:@"AA0B"]]) {
+        //监听的上报异常断点的存储间隔
+        NSString *content = [MKBLEBaseSDKAdopter hexStringFromData:characteristic.value];
+        NSLog(@"%@",content);
+        MKBLEBase_main_safe(^{
+            [[NSNotificationCenter defaultCenter] postNotificationName:mk_bxs_receiveAbnormalCheckpointIntervalNotification
                                                                 object:nil
                                                               userInfo:@{@"content":content}];
         });
@@ -474,6 +486,14 @@ static dispatch_once_t onceToken;
         return NO;
     }
     [self.peripheral setNotifyValue:notify forCharacteristic:self.peripheral.bxs_recordTH];
+    return YES;
+}
+
+- (BOOL)notifyAbnormalPointInterval:(BOOL)notify {
+    if (self.connectStatus != mk_bxs_centralConnectStatusConnected || self.peripheral == nil || self.peripheral.bxs_abnormalPointInterval == nil) {
+        return NO;
+    }
+    [self.peripheral setNotifyValue:notify forCharacteristic:self.peripheral.bxs_abnormalPointInterval];
     return YES;
 }
 

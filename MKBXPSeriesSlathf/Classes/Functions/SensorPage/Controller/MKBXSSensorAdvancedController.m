@@ -34,7 +34,7 @@
 #import "MKBXSSensorHeaderView.h"
 #import "MKBXSSyncTimeCell.h"
 
-#import "MKBXSExportDataController.h"
+#import "MKBXSNewExportDataController.h"
 #import "MKBXSExportMarkDataController.h"
 
 @interface MKBXSSensorAdvancedController ()<
@@ -140,7 +140,7 @@ MKBXSTempAlertThresholdCellDelegate
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 4 && indexPath.row == 0) {
         //Export data
-        MKBXSExportDataController *vc = [[MKBXSExportDataController alloc] init];
+        MKBXSNewExportDataController *vc = [[MKBXSNewExportDataController alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

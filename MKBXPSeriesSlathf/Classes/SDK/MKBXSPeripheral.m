@@ -40,17 +40,7 @@
 
 - (void)discoverCharacteristics {
     for (CBService *service in self.peripheral.services) {
-        if ([service.UUID isEqual:[CBUUID UUIDWithString:@"AA00"]]) {
-            NSArray *characteristics = @[[CBUUID UUIDWithString:@"AA01"],[CBUUID UUIDWithString:@"AA02"],
-                                         [CBUUID UUIDWithString:@"AA03"],[CBUUID UUIDWithString:@"AA04"],
-                                         [CBUUID UUIDWithString:@"AA05"],[CBUUID UUIDWithString:@"AA06"],
-                                         [CBUUID UUIDWithString:@"AA09"],[CBUUID UUIDWithString:@"AA08"]];
-            [self.peripheral discoverCharacteristics:characteristics forService:service];
-        }else if ([service.UUID isEqual:[CBUUID UUIDWithString:kBXTOtaServerUUIDString]]) {
-            NSArray *characteristics = @[[CBUUID UUIDWithString:kBXTOtaControlUUIDString],
-                                         [CBUUID UUIDWithString:kBXTOtaDataUUIDString]];
-            [self.peripheral discoverCharacteristics:characteristics forService:service];
-        }
+        [self.peripheral discoverCharacteristics:nil forService:service];
     }
 }
 

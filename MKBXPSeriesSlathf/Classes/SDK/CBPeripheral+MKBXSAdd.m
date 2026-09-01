@@ -20,6 +20,7 @@ static const char *bxs_hallSensorKey = "bxs_hallSensorKey";
 static const char *bxs_temperatureHumidityKey = "bxs_temperatureHumidityKey";
 static const char *bxs_recordTHKey = "bxs_recordTHKey";
 static const char *bxs_recordVoltageKey = "bxs_recordVoltageKey";
+static const char *bxs_abnormalPointIntervalKey = "bxs_abnormalPointIntervalKey";
 
 static const char *bxs_otaControlKey = "bxs_otaControlKey";
 static const char *bxs_otaDataKey = "bxs_otaDataKey";
@@ -50,10 +51,12 @@ static const char *bxs_customNotifySuccessKey = "bxs_customNotifySuccessKey";
                 objc_setAssociatedObject(self, &bxs_hallSensorKey, characteristic, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
             }else if ([characteristic.UUID isEqual:[CBUUID UUIDWithString:@"AA06"]]) {
                 objc_setAssociatedObject(self, &bxs_temperatureHumidityKey, characteristic, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-            }else if ([characteristic.UUID isEqual:[CBUUID UUIDWithString:@"AA09"]]) {
-                objc_setAssociatedObject(self, &bxs_recordTHKey, characteristic, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
             }else if ([characteristic.UUID isEqual:[CBUUID UUIDWithString:@"AA08"]]) {
                 objc_setAssociatedObject(self, &bxs_recordVoltageKey, characteristic, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+            }else if ([characteristic.UUID isEqual:[CBUUID UUIDWithString:@"AA09"]]) {
+                objc_setAssociatedObject(self, &bxs_recordTHKey, characteristic, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+            }else if ([characteristic.UUID isEqual:[CBUUID UUIDWithString:@"AA0B"]]) {
+                objc_setAssociatedObject(self, &bxs_abnormalPointIntervalKey, characteristic, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
             }
         }
         return;
@@ -112,6 +115,7 @@ static const char *bxs_customNotifySuccessKey = "bxs_customNotifySuccessKey";
     objc_setAssociatedObject(self, &bxs_temperatureHumidityKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     objc_setAssociatedObject(self, &bxs_recordTHKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     objc_setAssociatedObject(self, &bxs_recordVoltageKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    objc_setAssociatedObject(self, &bxs_abnormalPointIntervalKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     
     objc_setAssociatedObject(self, &bxs_otaControlKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     objc_setAssociatedObject(self, &bxs_otaDataKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
@@ -153,6 +157,10 @@ static const char *bxs_customNotifySuccessKey = "bxs_customNotifySuccessKey";
 
 - (CBCharacteristic *)bxs_recordVoltage {
     return objc_getAssociatedObject(self, &bxs_recordVoltageKey);
+}
+
+- (CBCharacteristic *)bxs_abnormalPointInterval {
+    return objc_getAssociatedObject(self, &bxs_abnormalPointIntervalKey);
 }
 
 - (CBCharacteristic *)bxs_otaData {

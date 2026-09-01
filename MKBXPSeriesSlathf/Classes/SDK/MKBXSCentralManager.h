@@ -34,6 +34,8 @@ extern NSString *const mk_bxs_receiveHTDataNotification;
 
 extern NSString *const mk_bxs_receiveRecordHTDataNotification;
 
+extern NSString *const mk_bxs_receiveAbnormalCheckpointIntervalNotification;
+
 @class CBCentralManager,CBPeripheral;
 
 @interface MKBXSCentralManager : NSObject<MKBLEBaseCentralManagerProtocol>
@@ -155,6 +157,14 @@ extern NSString *const mk_bxs_receiveRecordHTDataNotification;
  @return result
  */
 - (BOOL)notifyRecordTHData:(BOOL)notify;
+
+/**
+ Whether to monitor the abnormal check point interval.
+
+ @param notify BOOL
+ @return result
+ */
+- (BOOL)notifyAbnormalPointInterval:(BOOL)notify;
 
 @end
 
