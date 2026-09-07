@@ -6,7 +6,7 @@
 	<dict>
 		<key>Headers/blelib-Swift.h</key>
 		<data>
-		5bRIThBB+eVIsqIv4WomXTfXpqg=
+		vT2pVXHD7NACTn9Zr50Ubae0/f0=
 		</data>
 		<key>Headers/blelib.h</key>
 		<data>
@@ -14,27 +14,27 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		kntm/QlZI90l+yeBLPi4yNyddds=
+		mK4sZc9KTcNbGR2R/mzOeJPrQVY=
 		</data>
 		<key>Modules/blelib.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
-		WTxIQBO4+ZY5VmMpKDOWKHKenOo=
+		nnh66GrTt4P0YXZ+EXdClEGGbyY=
 		</data>
 		<key>Modules/blelib.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<data>
-		K3p12LIVfRpAC+6jIyQH4/iHEpw=
+		N0eKmHFA0C4dmSJGEa3WkBK1ewc=
 		</data>
 		<key>Modules/blelib.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
-		Wp5qw921LSw0Reg2P6gRqVuP1E0=
+		LPqv64KIiMlFsUG2pWj815HYTG8=
 		</data>
 		<key>Modules/blelib.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		K3p12LIVfRpAC+6jIyQH4/iHEpw=
+		N0eKmHFA0C4dmSJGEa3WkBK1ewc=
 		</data>
 		<key>Modules/blelib.swiftmodule/arm64-apple-ios.swiftmodule</key>
 		<data>
-		SGkWcsn7Px+FqCj9bfuCYFj8FuE=
+		W1czA7eOTi8HF86O5RLvU+j8OJE=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -47,7 +47,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			kz+RcN7yKHuJ/CSDyJiLXWws1/h1GN5JDo1D3dyrdZk=
+			/fC9xT68w9l+8zUQMxgXMNVUlm0qfPLRshedwJNyQHg=
 			</data>
 		</dict>
 		<key>Headers/blelib.h</key>
@@ -61,35 +61,35 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			DOGe9RN/kkP8DNmYD37THUh7JlD4B9bkPLlcRXHhs9I=
+			i3PcaH8xBhaeYKfbkvwAUTIT6HqUzHL9DwCSzSRpKT0=
 			</data>
 		</dict>
 		<key>Modules/blelib.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			TViWNnDxRns3H9ArifHDniN7Ceit7hPmeRDmOJTqi/o=
+			yfGQMxWquA0fouPlJoQgYkYF2KI0HLf1V7br54OOSL4=
 			</data>
 		</dict>
 		<key>Modules/blelib.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			qkoVio/267W8eno9hnXK4yljuX+9I21yIe227nOaDaQ=
+			3Vbhrmo7TwcRDxRTC8klK4sfQFWgde/sFRx3l3zAPu0=
 			</data>
 		</dict>
 		<key>Modules/blelib.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			TViWNnDxRns3H9ArifHDniN7Ceit7hPmeRDmOJTqi/o=
+			yfGQMxWquA0fouPlJoQgYkYF2KI0HLf1V7br54OOSL4=
 			</data>
 		</dict>
 		<key>Modules/blelib.swiftmodule/arm64-apple-ios.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			DH47yMiq0Lu3JqG6WXpH3+tqZ4qbRACSM35ZVutA1Tc=
+			8/mQ/A4Icz99tOF5P6BfhNvtIGqvnu+F7pjI+WmJOxQ=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

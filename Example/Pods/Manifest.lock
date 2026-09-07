@@ -15,7 +15,7 @@ PODS:
   - libxlsxwriter (1.1.9)
   - Masonry (1.1.0)
   - MJRefresh (3.7.9)
-  - MKAtmosicDFUWapper (0.1.13):
+  - MKAtmosicDFUWapper (0.2.0):
     - SwiftCBOR (~> 0.6.0)
     - SwiftProtobuf (~> 1.25.0)
   - MKBaseBleModule (1.1.4)
@@ -276,7 +276,7 @@ PODS:
     - MKCustomUIModule
   - MKBXPSeriesSlathf/Functions (0.0.2):
     - HHTransition
-    - MKAtmosicDFUWapper (= 0.1.13)
+    - MKAtmosicDFUWapper (= 0.2.0)
     - MKBaseModuleLibrary
     - MKBeaconXCustomUI
     - MKBXPSeriesSlathf/ConnectManager
@@ -693,11 +693,11 @@ SPEC CHECKSUMS:
   libxlsxwriter: b013eaa467bbf24336b71b6cac15a6fbaf4e613b
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   MJRefresh: ff9e531227924c84ce459338414550a05d2aea78
-  MKAtmosicDFUWapper: 284de7f9ac52862bfb0ec46837cb3b21af40c819
+  MKAtmosicDFUWapper: 3cf02cb5122e8ded96673f3017f4febe7f4d1870
   MKBaseBleModule: 15aa067c4e408a473e025b1a768ebce00a7e5949
   MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKBeaconXCustomUI: 23e048b00d8caa8b3599bbb70bbe933804c4d361
-  MKBXPSeriesSlathf: 9f21fb0307848ef373ba12c40b624b309c1c2674
+  MKBXPSeriesSlathf: 7f3d86d83a4abc43d5598a11785636527e813853
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
   NordicDFU: 116a4ec458945889f8e0e71759e03b23c39c3482
