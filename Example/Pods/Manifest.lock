@@ -18,7 +18,7 @@ PODS:
   - MKAtmosicDFUWapper (0.2.0):
     - SwiftCBOR (~> 0.6.0)
     - SwiftProtobuf (~> 1.25.0)
-  - MKBaseBleModule (1.1.4)
+  - MKBaseBleModule (1.1.5)
   - MKBaseModuleLibrary (2.2.8):
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Base (= 2.2.8)
@@ -694,7 +694,7 @@ SPEC CHECKSUMS:
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   MJRefresh: ff9e531227924c84ce459338414550a05d2aea78
   MKAtmosicDFUWapper: 3cf02cb5122e8ded96673f3017f4febe7f4d1870
-  MKBaseBleModule: 15aa067c4e408a473e025b1a768ebce00a7e5949
+  MKBaseBleModule: 68d556f6256df48d3764bc67f8c68193d9f88cca
   MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKBeaconXCustomUI: 23e048b00d8caa8b3599bbb70bbe933804c4d361
   MKBXPSeriesSlathf: 7f3d86d83a4abc43d5598a11785636527e813853

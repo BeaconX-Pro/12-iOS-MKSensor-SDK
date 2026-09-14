@@ -19,6 +19,7 @@
 #import "MKCustomUIAdopter.h"
 
 #import "MKBXSConnectManager.h"
+#import "MKBXSSDKDataAdopter.h"
 
 @implementation MKBXSTriggerSlotParamCellModel
 @end
@@ -80,10 +81,11 @@
 }
 
 - (void)txPowerSliderValueChanged {
-    NSString *value = [NSString stringWithFormat:@"%.f",self.txPowerSlider.value];
-    self.txPowerValueLabel.text = [self txPowerValueText:[value integerValue]];
+    NSInteger sliderIndex = (NSInteger)self.txPowerSlider.value;
+    mk_bxs_txPower enumValue = [self txPowerEnumValueFromSliderIndex:sliderIndex];
+    self.txPowerValueLabel.text = [self txPowerValueText:enumValue];
     if ([self.delegate respondsToSelector:@selector(bxs_triggerSlotParam_txPowerChanged:)]) {
-        [self.delegate bxs_triggerSlotParam_txPowerChanged:[value integerValue]];
+        [self.delegate bxs_triggerSlotParam_txPowerChanged:enumValue];
     }
 }
 
@@ -132,7 +134,7 @@
         [self addTLMSubViews];
         self.intervalField.text = SafeStr(_dataModel.interval);
         self.advDurationField.text = SafeStr(_dataModel.advDuration);
-        self.txPowerSlider.value = _dataModel.txPower;
+        self.txPowerSlider.value = [self txPowerSliderIndexFromEnumValue:_dataModel.txPower];
         self.txPowerValueLabel.text = [self txPowerValueText:_dataModel.txPower];
         [self setupTopViews];
         [self setupTLMSliderUI];
@@ -146,50 +148,83 @@
     self.rssiSlider.value = _dataModel.rssi;
     NSString *value = [NSString stringWithFormat:@"%.f",self.rssiSlider.value];
     self.rssiValueLabel.text = [value stringByAppendingString:@"dBm"];
-    self.txPowerSlider.value = _dataModel.txPower;
+    self.txPowerSlider.value = [self txPowerSliderIndexFromEnumValue:_dataModel.txPower];
     self.txPowerValueLabel.text = [self txPowerValueText:_dataModel.txPower];
     [self updateRssiMsg];
 }
 
 #pragma mark - private method
+- (NSArray<NSNumber *> *)txPowerEnumList {
+    MKBXSDeviceType deviceType = [MKBXSConnectManager shared].deviceType;
+    if (deviceType == MKBXSDeviceType_Atmosic) {
+        return @[@(mk_bxs_txPowerNeg20dBm), @(mk_bxs_txPowerNeg10dBm), @(mk_bxs_txPowerNeg6dBm),
+                 @(mk_bxs_txPowerNeg4dBm), @(mk_bxs_txPowerNeg2dBm), @(mk_bxs_txPower0dBm),
+                 @(mk_bxs_txPower2dBm), @(mk_bxs_txPower4dBm)];
+    }
+    if (deviceType == MKBXSDeviceType_Nordic) {
+        return @[@(mk_bxs_txPowerNeg20dBm), @(mk_bxs_txPowerNeg16dBm), @(mk_bxs_txPowerNeg12dBm),
+                 @(mk_bxs_txPowerNeg8dBm), @(mk_bxs_txPowerNeg4dBm), @(mk_bxs_txPower0dBm),
+                 @(mk_bxs_txPower3dBm), @(mk_bxs_txPower4dBm), @(mk_bxs_txPower6dBm),
+                 @(mk_bxs_txPower8dBm)];
+    }
+    return @[@(mk_bxs_txPowerNeg20dBm), @(mk_bxs_txPowerNeg16dBm), @(mk_bxs_txPowerNeg12dBm),
+             @(mk_bxs_txPowerNeg8dBm), @(mk_bxs_txPowerNeg4dBm), @(mk_bxs_txPower0dBm),
+             @(mk_bxs_txPower3dBm), @(mk_bxs_txPower4dBm), @(mk_bxs_txPower6dBm)];
+}
+
+- (mk_bxs_txPower)txPowerEnumValueFromSliderIndex:(NSInteger)index {
+    NSArray<NSNumber *> *list = [self txPowerEnumList];
+    if (index >= 0 && index < list.count) {
+        return (mk_bxs_txPower)list[index].integerValue;
+    }
+    return mk_bxs_txPowerNeg20dBm;
+}
+
+- (NSInteger)txPowerSliderIndexFromEnumValue:(mk_bxs_txPower)value {
+    NSArray<NSNumber *> *list = [self txPowerEnumList];
+    for (NSInteger i = 0; i < list.count; i++) {
+        if (list[i].integerValue == value) {
+            return i;
+        }
+    }
+    return 0;
+}
+
 - (void)setupTxPowerParams {
-    BOOL isNordic = [MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Nordic;
-    NSInteger max = isNordic ? 9 : 8;
-    NSString *rangeText = isNordic ? @"   (-20,-16,-12,-8,-4,0,+3,+4,+6,+8)" : @"   (-20,-16,-12,-8,-4,0,+3,+4,+6)";
+    NSArray<NSNumber *> *list = [self txPowerEnumList];
+    NSInteger max = list.count - 1;
+    MKBXSDeviceType deviceType = [MKBXSConnectManager shared].deviceType;
+    NSString *rangeText;
+    if (deviceType == MKBXSDeviceType_Atmosic) {
+        rangeText = @"   (-20,-10,-6,-4,-2,0,+2,+4)";
+    } else if (deviceType == MKBXSDeviceType_Nordic) {
+        rangeText = @"   (-20,-16,-12,-8,-4,0,+3,+4,+6,+8)";
+    } else {
+        rangeText = @"   (-20,-16,-12,-8,-4,0,+3,+4,+6)";
+    }
     self.txPowerLabel.attributedText = [MKCustomUIAdopter attributedString:@[@"Tx power",rangeText] fonts:@[MKFont(13.f),MKFont(12.f)] colors:@[DEFAULT_TEXT_COLOR,RGBCOLOR(223, 223, 223)]];
     self.txPowerSlider.maximumValue = max;
     self.txPowerSlider.minimumValue = 0.f;
 }
 
-- (NSString *)txPowerValueText:(NSInteger)value{
-    if (value == 0){
-        return @"-20dBm";
+- (NSString *)txPowerValueText:(mk_bxs_txPower)value {
+    switch (value) {
+        case mk_bxs_txPowerNeg20dBm: return @"-20dBm";
+        case mk_bxs_txPowerNeg16dBm: return @"-16dBm";
+        case mk_bxs_txPowerNeg12dBm: return @"-12dBm";
+        case mk_bxs_txPowerNeg10dBm: return @"-10dBm";
+        case mk_bxs_txPowerNeg8dBm:  return @"-8dBm";
+        case mk_bxs_txPowerNeg6dBm:  return @"-6dBm";
+        case mk_bxs_txPowerNeg4dBm:  return @"-4dBm";
+        case mk_bxs_txPowerNeg2dBm:  return @"-2dBm";
+        case mk_bxs_txPower0dBm:     return @"0dBm";
+        case mk_bxs_txPower2dBm:     return @"2dBm";
+        case mk_bxs_txPower3dBm:     return @"3dBm";
+        case mk_bxs_txPower4dBm:     return @"4dBm";
+        case mk_bxs_txPower6dBm:     return @"6dBm";
+        case mk_bxs_txPower8dBm:     return @"8dBm";
+        default: return @"0dBm";
     }
-    if (value == 1){
-        return @"-16dBm";
-    }
-    if (value == 2){
-        return @"-12dBm";
-    }
-    if (value == 3){
-        return @"-8dBm";
-    }
-    if (value == 4){
-        return @"-4dBm";
-    }
-    if (value == 5){
-        return @"0dBm";
-    }
-    if (value == 6) {
-        return @"3dBm";
-    }
-    if (value == 7) {
-        return @"4dBm";
-    }
-    if (value == 9) {
-        return @"8dBm";
-    }
-    return @"6dBm";
 }
 
 - (void)updateRssiMsg {
@@ -484,8 +519,15 @@
     if (!_txPowerLabel) {
         _txPowerLabel = [[UILabel alloc] init];
         _txPowerLabel.textAlignment = NSTextAlignmentLeft;
-        BOOL isNordic = [MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Nordic;
-        NSString *rangeText = isNordic ? @"   (-20,-16,-12,-8,-4,0,+3,+4,+6,+8)" : @"   (-20,-16,-12,-8,-4,0,+3,+4,+6)";
+        MKBXSDeviceType deviceType = [MKBXSConnectManager shared].deviceType;
+        NSString *rangeText;
+        if (deviceType == MKBXSDeviceType_Atmosic) {
+            rangeText = @"   (-20,-10,-6,-4,-2,0,+2,+4)";
+        } else if (deviceType == MKBXSDeviceType_Nordic) {
+            rangeText = @"   (-20,-16,-12,-8,-4,0,+3,+4,+6,+8)";
+        } else {
+            rangeText = @"   (-20,-16,-12,-8,-4,0,+3,+4,+6)";
+        }
         _txPowerLabel.attributedText = [MKCustomUIAdopter attributedString:@[@"Tx power",rangeText] fonts:@[MKFont(13.f),MKFont(12.f)] colors:@[DEFAULT_TEXT_COLOR,RGBCOLOR(223, 223, 223)]];
     }
     return _txPowerLabel;
@@ -494,8 +536,8 @@
 - (MKSlider *)txPowerSlider {
     if (!_txPowerSlider) {
         _txPowerSlider = [[MKSlider alloc] init];
-        BOOL isNordic = [MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Nordic;
-        _txPowerSlider.maximumValue = isNordic ? 9.f : 8.f;
+        NSArray<NSNumber *> *list = [self txPowerEnumList];
+        _txPowerSlider.maximumValue = list.count - 1;
         _txPowerSlider.minimumValue = 0.f;
         _txPowerSlider.value = 0.f;
         [_txPowerSlider addTarget:self

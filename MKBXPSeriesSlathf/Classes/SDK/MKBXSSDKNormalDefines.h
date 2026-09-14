@@ -37,14 +37,18 @@ typedef NS_ENUM(NSInteger, mk_bxs_threeAxisDataAG) {
 
 typedef NS_ENUM(NSInteger, mk_bxs_txPower) {
     mk_bxs_txPowerNeg20dBm,   //RadioTxPower:-20dBm
-    mk_bxs_txPowerNeg16dBm,   //-16dBm
-    mk_bxs_txPowerNeg12dBm,   //-12dBm
-    mk_bxs_txPowerNeg8dBm,    //-8dBm
-    mk_bxs_txPowerNeg4dBm,    //-4dBm
+    mk_bxs_txPowerNeg16dBm,   //-16dBm(BXP-S-A doesn't support).
+    mk_bxs_txPowerNeg12dBm,   //-12dBm(BXP-S-A doesn't support).
+    mk_bxs_txPowerNeg10dBm,   //-10dBm(Only for BXP-S-A).
+    mk_bxs_txPowerNeg8dBm,    //-8dBm(BXP-S-A doesn't support).
+    mk_bxs_txPowerNeg6dBm,    //-6dBm(Only for BXP-S-A).
+    mk_bxs_txPowerNeg4dBm,    //-4dBm(BXP-S-A doesn't support).
+    mk_bxs_txPowerNeg2dBm,    //-2dBm(Only for BXP-S-A).
     mk_bxs_txPower0dBm,       //0dBm
-    mk_bxs_txPower3dBm,       //3dBm
+    mk_bxs_txPower2dBm,       //2dBm(Only for BXP-S-A).
+    mk_bxs_txPower3dBm,       //3dBm(BXP-S-A doesn't support).
     mk_bxs_txPower4dBm,       //4dBm
-    mk_bxs_txPower6dBm,       //6dBm
+    mk_bxs_txPower6dBm,       //6dBm(BXP-S-A doesn't support).
     mk_bxs_txPower8dBm,       //8dBm (Only for DL001).
 };
 
@@ -111,19 +115,7 @@ typedef NS_ENUM(NSInteger, mk_bxs_buzzerRingingFrequencyType) {
 /// -100dBm~0dBm
 @property (nonatomic, assign)NSInteger rssi;
 
-/*
- 0:-20dBm
- 1:-16dBm
- 2:-12dBm
- 3:-8dBm
- 4:-4dBm
- 5:0dBm
- 6:3dBm
- 7:4dBm
- 8:6dBm
- 9:8dBm (Only for DL001)
- */
-@property (nonatomic, assign)NSInteger txPower;
+@property (nonatomic, assign)mk_bxs_txPower txPower;
 
 @end
 
@@ -138,19 +130,7 @@ typedef NS_ENUM(NSInteger, mk_bxs_buzzerRingingFrequencyType) {
 /// -100dBm~0dBm
 @property (nonatomic, assign)NSInteger rssi;
 
-/*
- 0:-20dBm
- 1:-16dBm
- 2:-12dBm
- 3:-8dBm
- 4:-4dBm
- 5:0dBm
- 6:3dBm
- 7:4dBm
- 8:6dBm
- 9:8dBm (Only for DL001)
- */
-@property (nonatomic, assign)NSInteger txPower;
+@property (nonatomic, assign)mk_bxs_txPower txPower;
 
 @end
 

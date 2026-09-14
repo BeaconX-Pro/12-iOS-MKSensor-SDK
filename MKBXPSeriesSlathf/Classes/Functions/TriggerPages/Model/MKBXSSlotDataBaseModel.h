@@ -28,19 +28,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// -100dBm~0dBm
 @property (nonatomic, assign)NSInteger rssi;
 
-/*
- 0:-20dBm
- 1:-16dBm
- 2:-12dBm
- 3:-8dBm
- 4:-4dBm
- 5:0dBm
- 6:3dBm
- 7:4dBm
- 8:6dBm
- 9:8dBm (Only for DL001)
- */
-@property (nonatomic, assign)NSInteger txPower;
+@property (nonatomic, assign)mk_bxs_txPower txPower;
 
 @end
 
@@ -55,19 +43,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// -100dBm~0dBm
 @property (nonatomic, assign)NSInteger rssi;
 
-/*
- 0:-20dBm
- 1:-16dBm
- 2:-12dBm
- 3:-8dBm
- 4:-4dBm
- 5:0dBm
- 6:3dBm
- 7:4dBm
- 8:6dBm
- 9:8dBm (Only for DL001)
- */
-@property (nonatomic, assign)NSInteger txPower;
+@property (nonatomic, assign)mk_bxs_txPower txPower;
 
 @end
 
@@ -89,20 +65,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, assign)NSInteger rssi;
 
-/*
- 对于deviceType=23的C112设备，最高支持到0dBm，其余可以支持到+6dBm
- 0:-20dBm
- 1:-16dBm
- 2:-12dBm
- 3:-8dBm
- 4:-4dBm
- 5:0dBm
- 6:3dBm
- 7:4dBm
- 8:6dBm
- 9:8dBm (Only for DL001)
- */
-@property (nonatomic, assign)NSInteger txPower;
+@property (nonatomic, assign)mk_bxs_txPower txPower;
 
 #pragma mark - UID
 @property (nonatomic, copy)NSString *namespaceID;
@@ -138,7 +101,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 读取回来的txPower转换
 /// - Parameter power: @"-20dBm" -->0
-- (NSInteger)getTxPowerValue:(NSString *)power;
+- (mk_bxs_txPower)getTxPowerValue:(NSString *)power;
 
 - (MKBXSSlotParamsDataModel *)currentContentParam;
 

@@ -8,6 +8,8 @@
 
 #import <MKBaseModuleLibrary/MKBaseCell.h>
 
+#import "MKBXSSDKNormalDefines.h"
+
 #import "MKBXSSlotConfigDefines.h"
 
 NS_ASSUME_NONNULL_BEGIN
@@ -29,19 +31,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, assign)NSInteger rssi;
 
-/*
- 0:-20dBm
- 1:-16dBm
- 2:-12dBm
- 3:-8dBm
- 4:-4dBm
- 5:0dBm
- 6:3dBm
- 7:4dBm
- 8:6dBm
- 9:8dBm (Only for DL001)
- */
-@property (nonatomic, assign)NSInteger txPower;
+@property (nonatomic, assign)mk_bxs_txPower txPower;
 
 @end
 
@@ -55,7 +45,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)bxs_slotParam_rssiChanged:(NSInteger)rssi;
 
-- (void)bxs_slotParam_txPowerChanged:(NSInteger)txPower;
+- (void)bxs_slotParam_txPowerChanged:(mk_bxs_txPower)txPower;
 
 - (void)bxs_slotParam_lowerPowerDetailPressed;
 

@@ -88,19 +88,6 @@
     return success;
 }
 
-#pragma mark - override
-- (NSInteger)getTxPowerValue:(NSString *)power {
-    if ([power isEqualToString:@"-20dBm"]) return 0;
-    if ([power isEqualToString:@"-10dBm"]) return 1;
-    if ([power isEqualToString:@"-6dBm"])  return 2;
-    if ([power isEqualToString:@"-4dBm"])  return 3;
-    if ([power isEqualToString:@"-2dBm"])  return 4;
-    if ([power isEqualToString:@"0dBm"])   return 5;
-    if ([power isEqualToString:@"2dBm"])   return 6;
-    if ([power isEqualToString:@"4dBm"])   return 7;
-    return 0;
-}
-
 #pragma mark - getter
 - (dispatch_semaphore_t)semaphore {
     if (!_semaphore) {

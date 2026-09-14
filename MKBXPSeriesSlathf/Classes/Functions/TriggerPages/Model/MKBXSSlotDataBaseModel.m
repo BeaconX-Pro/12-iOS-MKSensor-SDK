@@ -101,38 +101,50 @@
     }
 }
 
-- (NSInteger)getTxPowerValue:(NSString *)power {
+- (mk_bxs_txPower)getTxPowerValue:(NSString *)power {
     if ([power isEqualToString:@"-20dBm"]) {
-        return 0;
+        return mk_bxs_txPowerNeg20dBm;
     }
     if ([power isEqualToString:@"-16dBm"]) {
-        return 1;
+        return mk_bxs_txPowerNeg16dBm;
     }
     if ([power isEqualToString:@"-12dBm"]) {
-        return 2;
+        return mk_bxs_txPowerNeg12dBm;
+    }
+    if ([power isEqualToString:@"-10dBm"]) {
+        return mk_bxs_txPowerNeg10dBm;
     }
     if ([power isEqualToString:@"-8dBm"]) {
-        return 3;
+        return mk_bxs_txPowerNeg8dBm;
+    }
+    if ([power isEqualToString:@"-6dBm"]) {
+        return mk_bxs_txPowerNeg6dBm;
     }
     if ([power isEqualToString:@"-4dBm"]) {
-        return 4;
+        return mk_bxs_txPowerNeg4dBm;
+    }
+    if ([power isEqualToString:@"-2dBm"]) {
+        return mk_bxs_txPowerNeg2dBm;
     }
     if ([power isEqualToString:@"0dBm"]) {
-        return 5;
+        return mk_bxs_txPower0dBm;
+    }
+    if ([power isEqualToString:@"2dBm"]) {
+        return mk_bxs_txPower2dBm;
     }
     if ([power isEqualToString:@"3dBm"]) {
-        return 6;
+        return mk_bxs_txPower3dBm;
     }
     if ([power isEqualToString:@"4dBm"]) {
-        return 7;
+        return mk_bxs_txPower4dBm;
     }
     if ([power isEqualToString:@"6dBm"]) {
-        return 8;
+        return mk_bxs_txPower6dBm;
     }
     if ([power isEqualToString:@"8dBm"]) {
-        return 9;
+        return mk_bxs_txPower8dBm;
     }
-    return 0;
+    return mk_bxs_txPowerNeg20dBm;
 }
 
 - (BOOL)validParams {

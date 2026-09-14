@@ -244,7 +244,7 @@ MKBXSSlotParamCellDelegate>
     [MKBXSTriggerParamManager shared].stepThreeModel.rssi = rssi;
 }
 
-- (void)bxs_slotParam_txPowerChanged:(NSInteger)txPower {
+- (void)bxs_slotParam_txPowerChanged:(mk_bxs_txPower)txPower {
     [MKBXSTriggerParamManager shared].stepThreeModel.txPower = txPower;
 }
 

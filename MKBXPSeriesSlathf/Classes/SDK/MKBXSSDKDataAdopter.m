@@ -11,8 +11,6 @@
 #import "MKBLEBaseSDKAdopter.h"
 #import "MKBLEBaseSDKDefines.h"
 
-#import "MKBXSConnectManager.h"
-
 @implementation MKBXSSDKDataAdopter
 
 + (NSString *)getUrlscheme:(char)hexChar{
@@ -94,19 +92,6 @@
 }
 
 + (NSString *)fetchTxPower:(mk_bxs_txPower)txPower {
-    if ([MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Atmosic) {
-        switch (txPower) {
-            case 0: return @"ec"; // -20dBm
-            case 1: return @"f6"; // -10dBm
-            case 2: return @"fa"; // -6dBm
-            case 3: return @"fc"; // -4dBm
-            case 4: return @"fe"; // -2dBm
-            case 5: return @"00"; // 0dBm
-            case 6: return @"02"; // +2dBm
-            case 7: return @"04"; // +4dBm
-            default: return @"ec";
-        }
-    }
     switch (txPower) {
         case mk_bxs_txPower8dBm:
             return @"08";
@@ -120,14 +105,26 @@
         case mk_bxs_txPower3dBm:
             return @"03";
             
+        case mk_bxs_txPower2dBm:
+            return @"02";
+            
         case mk_bxs_txPower0dBm:
             return @"00";
+            
+        case mk_bxs_txPowerNeg2dBm:
+            return @"fe";
             
         case mk_bxs_txPowerNeg4dBm:
             return @"fc";
             
+        case mk_bxs_txPowerNeg6dBm:
+            return @"fa";
+            
         case mk_bxs_txPowerNeg8dBm:
             return @"f8";
+            
+        case mk_bxs_txPowerNeg10dBm:
+            return @"f6";
             
         case mk_bxs_txPowerNeg12dBm:
             return @"f4";
@@ -471,8 +468,7 @@
     if (param.advInterval < 20 || param.advInterval > 65535
         || param.advDuration < 1 || param.advDuration > 65535
         || param.standbyDuration < 0 || param.standbyDuration > 65535
-        || param.rssi < -100 || param.rssi > 0
-        || param.txPower < 0 || param.txPower > 9) {
+        || param.rssi < -100 || param.rssi > 0) {
         return @"";
     }
     NSString *advInterval = [MKBLEBaseSDKAdopter fetchHexValue:param.advInterval byteLen:2];
@@ -486,8 +482,7 @@
 + (NSString *)fetchSlotTriggerdAdvParamsCmd:(id <mk_bxs_slotTriggeredAdvContentParam>)param {
     if (param.advInterval < 20 || param.advInterval > 65535
         || param.advDuration < 0 || param.advDuration > 65535
-        || param.rssi < -100 || param.rssi > 0
-        || param.txPower < 0 || param.txPower > 9) {
+        || param.rssi < -100 || param.rssi > 0) {
         return @"";
     }
     NSString *advInterval = [MKBLEBaseSDKAdopter fetchHexValue:param.advInterval byteLen:2];

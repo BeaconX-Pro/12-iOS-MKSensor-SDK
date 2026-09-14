@@ -244,7 +244,7 @@ MKBXSSlotParamCellDelegate>
     self.dataModel.rssi = rssi;
 }
 
-- (void)bxs_slotParam_txPowerChanged:(NSInteger)txPower {
+- (void)bxs_slotParam_txPowerChanged:(mk_bxs_txPower)txPower {
     self.dataModel.txPower = txPower;
 }
 
