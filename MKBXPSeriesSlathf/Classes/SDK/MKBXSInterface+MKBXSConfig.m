@@ -785,6 +785,7 @@
 
 + (void)bxs_configRemoteReminderLEDNotiParams:(NSInteger)blinkingTime
                              blinkingInterval:(NSInteger)blinkingInterval
+                                        color:(NSString *)color
                                      sucBlock:(void (^)(void))sucBlock
                                   failedBlock:(void (^)(NSError *error))failedBlock {
     if (blinkingTime < 1 || blinkingTime > 600 || blinkingInterval < 1 || blinkingInterval > 100) {
@@ -793,7 +794,7 @@
     }
     NSString *time = [MKBLEBaseSDKAdopter fetchHexValue:(blinkingTime * 10) byteLen:2];
     NSString *interval = [MKBLEBaseSDKAdopter fetchHexValue:(blinkingInterval * 100) byteLen:2];
-    NSString *commandString = [NSString stringWithFormat:@"%@%@%@",@"ea01610503",interval,time];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@%@",@"ea016105",color,interval,time];
     [self configDataWithTaskID:mk_bxs_taskConfigRemoteReminderLEDNotiParamsOperation
                           data:commandString
                       sucBlock:sucBlock
@@ -804,6 +805,7 @@
 
 + (void)bxs_configRemoteReminderBuzzerNotiParams:(NSInteger)ringTime
                                 blinkingInterval:(NSInteger)ringInterval
+                                              io:(NSString *)io
                                         sucBlock:(void (^)(void))sucBlock
                                      failedBlock:(void (^)(NSError *error))failedBlock {
     if (ringTime < 1 || ringTime > 600 || ringInterval < 1 || ringInterval > 100) {
@@ -812,7 +814,7 @@
     }
     NSString *time = [MKBLEBaseSDKAdopter fetchHexValue:(ringTime * 10) byteLen:2];
     NSString *interval = [MKBLEBaseSDKAdopter fetchHexValue:(ringInterval * 100) byteLen:2];
-    NSString *commandString = [NSString stringWithFormat:@"%@%@%@",@"ea0162050e",interval,time];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@%@",@"ea016205",io,interval,time];
     [self configDataWithTaskID:mk_bxs_taskConfigRemoteReminderBuzzerNotiParamsOperation
                           data:commandString
                       sucBlock:sucBlock

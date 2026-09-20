@@ -20,6 +20,9 @@
 #import "MKTableSectionLineHeader.h"
 #import "MKTextFieldCell.h"
 #import "MKTextButtonCell.h"
+#import "MKAlertView.h"
+
+#import "MKBXSConnectManager.h"
 
 #import "MKBXSInterface+MKBXSConfig.h"
 
@@ -238,8 +241,15 @@ MKBXSRemoteReminderCellDelegate>
         return ;
     }
     [[MKHudManager share] showHUDWithTitle:@"Config..." inView:self.view isPenetration:NO];
+    NSString *color = @"03";
+    if ([MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Atmosic) {
+        color = @"0d";
+    } else if ([MKBXSConnectManager shared].deviceType == MKBXSDeviceType_Nordic) {
+        color = @"28";
+    }
     [MKBXSInterface bxs_configRemoteReminderLEDNotiParams:[self.dataModel.ledBlinkingTime integerValue]
                                          blinkingInterval:[self.dataModel.ledBlinkingInterval integerValue]
+                                                    color:color
                                                  sucBlock:^{
         [[MKHudManager share] hide];
         [self.view showCentralToast:@"Success"];
@@ -251,6 +261,23 @@ MKBXSRemoteReminderCellDelegate>
 }
 
 - (void)reminderBuzzer {
+    @weakify(self);
+    MKAlertViewAction *cancelAction = [[MKAlertViewAction alloc] initWithTitle:@"Cancel" handler:^{
+        @strongify(self);
+    }];
+    
+    MKAlertViewAction *confirmAction = [[MKAlertViewAction alloc] initWithTitle:@"OK" handler:^{
+        @strongify(self);
+        [self buzzerCmdToDevice];
+    }];
+    NSString *msg = @"*Please make sure to confirm whether your device is equipped with a buzzer. If it does not have a buzzer, do NOT execute this command, as it may cause Flash memory issues with the product !!!";
+    MKAlertView *alertView = [[MKAlertView alloc] init];
+    [alertView addAction:cancelAction];
+    [alertView addAction:confirmAction];
+    [alertView showAlertWithTitle:@"Warning!" message:msg notificationName:@"mk_bxs_needDismissAlert"];
+}
+
+- (void)buzzerCmdToDevice {
     if (!ValidStr(self.dataModel.buzzerRingingTime) || [self.dataModel.buzzerRingingTime integerValue] < 1 || [self.dataModel.buzzerRingingTime integerValue] > 600) {
         [self.view showCentralToast:@"Ringing Time Error"];
         return ;

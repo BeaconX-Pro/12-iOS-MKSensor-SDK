@@ -408,22 +408,25 @@ NS_ASSUME_NONNULL_BEGIN
 /// Remote LED reminder parameters. (0x61)
 /// @param blinkingTime Blinking time.1 ~ 600(Unit:100ms)
 /// @param blinkingInterval Blinking interval.1 ~ 100(Unit:100ms)
+/// @param color LED color. BXP-S-A:0D, DL001:28, others:03
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
 + (void)bxs_configRemoteReminderLEDNotiParams:(NSInteger)blinkingTime
                              blinkingInterval:(NSInteger)blinkingInterval
+                                        color:(NSString *)color
                                      sucBlock:(void (^)(void))sucBlock
                                   failedBlock:(void (^)(NSError *error))failedBlock;
-
 #pragma mark - ==================== 0x62 远程蜂鸣器提醒配置 ====================
 
 /// Remote Buzzer reminder parameters. (0x62)
 /// @param ringTime Ringing time.1 ~ 600(Unit:100ms)
 /// @param ringInterval Ringing interval.1 ~ 100(Unit:100ms)
+/// @param io IO value. S06(DL002):06, Board 02(L03)/03(M1P):03
 /// @param sucBlock Success callback
 /// @param failedBlock Failure callback
 + (void)bxs_configRemoteReminderBuzzerNotiParams:(NSInteger)ringTime
                                 blinkingInterval:(NSInteger)ringInterval
+                                              io:(NSString *)io
                                         sucBlock:(void (^)(void))sucBlock
                                      failedBlock:(void (^)(NSError *error))failedBlock;
 

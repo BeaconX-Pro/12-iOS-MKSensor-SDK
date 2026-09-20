@@ -10,6 +10,8 @@
 
 #import "MKMacroDefines.h"
 
+#import "MKBXSConnectManager.h"
+
 #import "MKBXSInterface+MKBXSConfig.h"
 
 @interface MKBXSRemoteReminderModel ()
@@ -89,8 +91,14 @@
 - (BOOL)configRemoteReminderBuzzer {
     __block BOOL success = NO;
     
+    NSString *io = @"0e";
+    if ([MKBXSConnectManager shared].deviceType == MKBXSDeviceType_SLATHF_DL002) {
+        io = @"06";
+    }
+    
     [MKBXSInterface bxs_configRemoteReminderBuzzerNotiParams:[self.buzzerRingingTime integerValue]
                                             blinkingInterval:[self.buzzerRingingInterval integerValue]
+                                                          io:io
                                                     sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
