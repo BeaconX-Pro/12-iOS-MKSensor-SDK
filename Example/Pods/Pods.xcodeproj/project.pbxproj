@@ -8682,6 +8682,25 @@
 			};
 			name = Debug;
 		};
+		0E635DB1819B7E52CB2CFDC3AAEE1312 /* adhoc */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 87A944D1A06741ED19CAE528D940C5E5 /* MKBXPSeriesSlathf.release.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGNING_ALLOWED = NO;
+				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/MKBXPSeriesSlathf";
+				IBSC_MODULE = MKBXPSeriesSlathf;
+				INFOPLIST_FILE = "Target Support Files/MKBXPSeriesSlathf/ResourceBundle-MKBXPSeriesSlathf-MKBXPSeriesSlathf-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_NAME = MKBXPSeriesSlathf;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				WRAPPER_EXTENSION = bundle;
+			};
+			name = adhoc;
+		};
 		109CD981C93DF002AC16DB6C005CEDB4 /* adhoc */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = F8B04A5D32951BC36948DA5B2E07832B /* Masonry.release.xcconfig */;
@@ -8970,6 +8989,43 @@
 			};
 			name = adhoc;
 		};
+		2E2056441BE8716DA9607E3664A0BBAE /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 87A944D1A06741ED19CAE528D940C5E5 /* MKBXPSeriesSlathf.release.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREFIX_HEADER = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf.modulemap";
+				PRODUCT_MODULE_NAME = MKBXPSeriesSlathf;
+				PRODUCT_NAME = MKBXPSeriesSlathf;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 4.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
 		304FE6DEDB61E20650F421DC0D9A6303 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 0268936058CCF5D98ECE7EAF435B0293 /* MJRefresh.release.xcconfig */;
@@ -8995,43 +9051,6 @@
 				MODULEMAP_FILE = "Target Support Files/MJRefresh/MJRefresh.modulemap";
 				PRODUCT_MODULE_NAME = MJRefresh;
 				PRODUCT_NAME = MJRefresh;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 4.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Release;
-		};
-		306A251E475E1BCF848401D5DD96F3AB /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 87A944D1A06741ED19CAE528D940C5E5 /* MKBXPSeriesSlathf.release.xcconfig */;
-			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GCC_PREFIX_HEADER = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MODULEMAP_FILE = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf.modulemap";
-				PRODUCT_MODULE_NAME = MKBXPSeriesSlathf;
-				PRODUCT_NAME = MKBXPSeriesSlathf;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
@@ -9446,6 +9465,42 @@
 			};
 			name = adhoc;
 		};
+		4F9784F77FC1AE90B7DDCC729C109904 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 09C5B31BCD8110E24DACE5074B260C14 /* MKBXPSeriesSlathf.debug.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREFIX_HEADER = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf.modulemap";
+				PRODUCT_MODULE_NAME = MKBXPSeriesSlathf;
+				PRODUCT_NAME = MKBXPSeriesSlathf;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 4.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
 		52F468DFD6034AA3D8C5A1802735D5FD /* adhoc */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = C5438084D2490BC974C38B727C334F61 /* libxlsxwriter.release.xcconfig */;
@@ -9643,25 +9698,6 @@
 				WRAPPER_EXTENSION = bundle;
 			};
 			name = Debug;
-		};
-		64462336C847D553887F368D6F7228CC /* adhoc */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 87A944D1A06741ED19CAE528D940C5E5 /* MKBXPSeriesSlathf.release.xcconfig */;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGNING_ALLOWED = NO;
-				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/MKBXPSeriesSlathf";
-				IBSC_MODULE = MKBXPSeriesSlathf;
-				INFOPLIST_FILE = "Target Support Files/MKBXPSeriesSlathf/ResourceBundle-MKBXPSeriesSlathf-MKBXPSeriesSlathf-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				PRODUCT_NAME = MKBXPSeriesSlathf;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-				WRAPPER_EXTENSION = bundle;
-			};
-			name = adhoc;
 		};
 		69F21D1DA95109E65FC0EFE93C5E8F38 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -9914,6 +9950,43 @@
 			};
 			name = adhoc;
 		};
+		7B7DA705FB6CAC8F6338F05B90784362 /* adhoc */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 87A944D1A06741ED19CAE528D940C5E5 /* MKBXPSeriesSlathf.release.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREFIX_HEADER = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf.modulemap";
+				PRODUCT_MODULE_NAME = MKBXPSeriesSlathf;
+				PRODUCT_NAME = MKBXPSeriesSlathf;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 4.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = adhoc;
+		};
 		7D62D5B27B3AE4C3F6770A24D6EF5D33 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 0268936058CCF5D98ECE7EAF435B0293 /* MJRefresh.release.xcconfig */;
@@ -9924,23 +9997,6 @@
 				INFOPLIST_FILE = "Target Support Files/MJRefresh/ResourceBundle-MJRefresh.Privacy-MJRefresh-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				PRODUCT_NAME = MJRefresh.Privacy;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				WRAPPER_EXTENSION = bundle;
-			};
-			name = Release;
-		};
-		80B70163C24D4DF1C06A1446F1F93A7B /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 87A944D1A06741ED19CAE528D940C5E5 /* MKBXPSeriesSlathf.release.xcconfig */;
-			buildSettings = {
-				CODE_SIGNING_ALLOWED = NO;
-				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/MKBXPSeriesSlathf";
-				IBSC_MODULE = MKBXPSeriesSlathf;
-				INFOPLIST_FILE = "Target Support Files/MKBXPSeriesSlathf/ResourceBundle-MKBXPSeriesSlathf-MKBXPSeriesSlathf-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				PRODUCT_NAME = MKBXPSeriesSlathf;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -10093,43 +10149,6 @@
 				WRAPPER_EXTENSION = bundle;
 			};
 			name = Release;
-		};
-		8A642C4F11E3AD39390D79E9522538A6 /* adhoc */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 87A944D1A06741ED19CAE528D940C5E5 /* MKBXPSeriesSlathf.release.xcconfig */;
-			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GCC_PREFIX_HEADER = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MODULEMAP_FILE = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf.modulemap";
-				PRODUCT_MODULE_NAME = MKBXPSeriesSlathf;
-				PRODUCT_NAME = MKBXPSeriesSlathf;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 4.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = adhoc;
 		};
 		90BFDA12276F4ACD16233A138F0CA80E /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -10457,6 +10476,23 @@
 				VERSION_INFO_PREFIX = "";
 			};
 			name = adhoc;
+		};
+		AD08AE297E378D776589F48E5834C7A3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 87A944D1A06741ED19CAE528D940C5E5 /* MKBXPSeriesSlathf.release.xcconfig */;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/MKBXPSeriesSlathf";
+				IBSC_MODULE = MKBXPSeriesSlathf;
+				INFOPLIST_FILE = "Target Support Files/MKBXPSeriesSlathf/ResourceBundle-MKBXPSeriesSlathf-MKBXPSeriesSlathf-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_NAME = MKBXPSeriesSlathf;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				WRAPPER_EXTENSION = bundle;
+			};
+			name = Release;
 		};
 		AE046589496C586B10B0C491DF6D1210 /* adhoc */ = {
 			isa = XCBuildConfiguration;
@@ -10844,6 +10880,23 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				SYMROOT = "${SRCROOT}/../build";
+			};
+			name = Debug;
+		};
+		BEA597AC060C7C25F8FC25418A16211A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 09C5B31BCD8110E24DACE5074B260C14 /* MKBXPSeriesSlathf.debug.xcconfig */;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/MKBXPSeriesSlathf";
+				IBSC_MODULE = MKBXPSeriesSlathf;
+				INFOPLIST_FILE = "Target Support Files/MKBXPSeriesSlathf/ResourceBundle-MKBXPSeriesSlathf-MKBXPSeriesSlathf-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_NAME = MKBXPSeriesSlathf;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				WRAPPER_EXTENSION = bundle;
 			};
 			name = Debug;
 		};
@@ -11264,23 +11317,6 @@
 			};
 			name = Debug;
 		};
-		E4DA2243FA45230F770D89BDE648B453 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 09C5B31BCD8110E24DACE5074B260C14 /* MKBXPSeriesSlathf.debug.xcconfig */;
-			buildSettings = {
-				CODE_SIGNING_ALLOWED = NO;
-				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/MKBXPSeriesSlathf";
-				IBSC_MODULE = MKBXPSeriesSlathf;
-				INFOPLIST_FILE = "Target Support Files/MKBXPSeriesSlathf/ResourceBundle-MKBXPSeriesSlathf-MKBXPSeriesSlathf-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				PRODUCT_NAME = MKBXPSeriesSlathf;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				WRAPPER_EXTENSION = bundle;
-			};
-			name = Debug;
-		};
 		E5A2D334F8C876B0F106C8BEF6EAF9A3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BBE2F0A514C72B19D142B141413116EF /* CircleProgressBar.debug.xcconfig */;
@@ -11424,42 +11460,6 @@
 				VERSION_INFO_PREFIX = "";
 			};
 			name = Release;
-		};
-		ED9975C30C78A8FC80CF528219BB927D /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 09C5B31BCD8110E24DACE5074B260C14 /* MKBXPSeriesSlathf.debug.xcconfig */;
-			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GCC_PREFIX_HEADER = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MODULEMAP_FILE = "Target Support Files/MKBXPSeriesSlathf/MKBXPSeriesSlathf.modulemap";
-				PRODUCT_MODULE_NAME = MKBXPSeriesSlathf;
-				PRODUCT_NAME = MKBXPSeriesSlathf;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 4.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
 		};
 		EE70D182D2B85677DCCE947FF5495DE3 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -11667,9 +11667,9 @@
 		406220E173536DB6F9E072EADD6E9224 /* Build configuration list for PBXNativeTarget "MKBXPSeriesSlathf-MKBXPSeriesSlathf" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				64462336C847D553887F368D6F7228CC /* adhoc */,
-				E4DA2243FA45230F770D89BDE648B453 /* Debug */,
-				80B70163C24D4DF1C06A1446F1F93A7B /* Release */,
+				0E635DB1819B7E52CB2CFDC3AAEE1312 /* adhoc */,
+				BEA597AC060C7C25F8FC25418A16211A /* Debug */,
+				AD08AE297E378D776589F48E5834C7A3 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -11777,9 +11777,9 @@
 		8A685A7B56495908E65A26A5DA2C79AF /* Build configuration list for PBXNativeTarget "MKBXPSeriesSlathf" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				8A642C4F11E3AD39390D79E9522538A6 /* adhoc */,
-				ED9975C30C78A8FC80CF528219BB927D /* Debug */,
-				306A251E475E1BCF848401D5DD96F3AB /* Release */,
+				7B7DA705FB6CAC8F6338F05B90784362 /* adhoc */,
+				4F9784F77FC1AE90B7DDCC729C109904 /* Debug */,
+				2E2056441BE8716DA9607E3664A0BBAE /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

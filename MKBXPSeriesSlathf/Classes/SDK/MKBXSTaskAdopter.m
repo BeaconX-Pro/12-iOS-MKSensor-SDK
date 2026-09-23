@@ -547,7 +547,6 @@ NSString *const mk_bxs_contentKey = @"mk_bxs_contentKey";
     }else if ([cmd isEqualToString:@"28"]) {
         //恢复出厂设置
         operationID = mk_bxs_taskFactoryResetOperation;
-    // ==================== 0x30 - 0x3F ====================
     }else if ([cmd isEqualToString:@"31"]) {
         //配置触发参数
         operationID = mk_bxs_taskConfigSlotTriggerParamsOperation;
