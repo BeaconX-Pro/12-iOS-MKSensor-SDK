@@ -10,7 +10,7 @@
 
 #import <CoreBluetooth/CoreBluetooth.h>
 
-#import <MKBaseBleModule/MKBLEBaseSDKDefines.h>
+#import "MKBLEBaseSDKDefines.h"
 
 #import "MKBXSTaskAdopter.h"
 

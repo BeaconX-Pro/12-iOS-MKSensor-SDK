@@ -6,7 +6,7 @@
 //  Copyright © 2024 lovexiaoxia. All rights reserved.
 //
 
-#import <MKBaseModuleLibrary/MKBaseCell.h>
+#import "MKBaseCell.h"
 
 #import "MKBXSSDKNormalDefines.h"
 

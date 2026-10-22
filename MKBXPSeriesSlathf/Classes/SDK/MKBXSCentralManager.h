@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 
-#import <MKBaseBleModule/MKBLEBaseDataProtocol.h>
+#import "MKBLEBaseDataProtocol.h"
 
 #import "MKBXSOperationID.h"
 #import "MKBXSSDKNormalDefines.h"
