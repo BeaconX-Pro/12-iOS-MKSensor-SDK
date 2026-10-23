@@ -33,10 +33,7 @@ let package = Package(
             ],
             path: "MKBXPSeriesSlathf",
             exclude: [
-                // Temporarily excluded: libxlsxwriter C source not vendored for SPM
-                "Classes/Expand/ExcelManager/MKBXSExcelManager.h",
-                "Classes/Expand/ExcelManager/MKBXSExcelManager.m",
-                // Temporarily excluded: binaryTarget platform conflict with SwiftCBOR
+                // Atmosic DFU depends on binary framework MKAtmosicDFUWapper, not available in SPM
                 "Classes/Functions/UpdatePage/Model/MKBXSAtmosicDFUModule.h",
                 "Classes/Functions/UpdatePage/Model/MKBXSAtmosicDFUModule.m",
             ],
