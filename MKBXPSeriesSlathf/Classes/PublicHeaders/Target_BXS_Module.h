@@ -1,1 +1,1 @@
-#import "../Target/Target_BXS_Module.h"
+../Target/Target_BXS_Module.h

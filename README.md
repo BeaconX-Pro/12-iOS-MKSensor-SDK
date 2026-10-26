@@ -1,28 +1,25 @@
 # MKBXPSeriesSlathf
 
-[![CI Status](https://img.shields.io/travis/lovexiaoxia/MKBXPSeriesSlathf.svg?style=flat)](https://travis-ci.org/lovexiaoxia/MKBXPSeriesSlathf)
-[![Version](https://img.shields.io/cocoapods/v/MKBXPSeriesSlathf.svg?style=flat)](https://cocoapods.org/pods/MKBXPSeriesSlathf)
-[![License](https://img.shields.io/cocoapods/l/MKBXPSeriesSlathf.svg?style=flat)](https://cocoapods.org/pods/MKBXPSeriesSlathf)
-[![Platform](https://img.shields.io/cocoapods/p/MKBXPSeriesSlathf.svg?style=flat)](https://cocoapods.org/pods/MKBXPSeriesSlathf)
-
 ## Example
 
-To run the example project, clone the repo, and run `pod install` from the Example directory first.
+To run the example project, clone the repo, and open the Xcode project in the `Example` directory. The example app uses the local Swift package via `relativePath ../`.
 
 ## Requirements
 
 ## Installation
 
-MKBXPSeriesSlathf is available through [CocoaPods](https://cocoapods.org). To install
-it, simply add the following line to your Podfile:
+MKBXPSeriesSlathf is available through Swift Package Manager. To install
+it, simply add the following line to your Package.swift dependencies:
 
-```ruby
-pod 'MKBXPSeriesSlathf'
+```swift
+.package(url: "https://github.com/lovexiaoxia/MKBXPSeriesSlathf.git", from: "0.1.0")
 ```
+
+Or add it via Xcode: File → Add Packages... and enter the repository URL.
 
 ## Author
 
-lovexiaoxia, aadyx2007@163.com
+aadyx2007@163.com, aadyx2007@163.com
 
 ## License
 

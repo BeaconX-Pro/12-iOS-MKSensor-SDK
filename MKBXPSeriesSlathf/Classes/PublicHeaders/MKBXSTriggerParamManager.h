@@ -1,0 +1,1 @@
+../Functions/TriggerPages/Manager/MKBXSTriggerParamManager.h

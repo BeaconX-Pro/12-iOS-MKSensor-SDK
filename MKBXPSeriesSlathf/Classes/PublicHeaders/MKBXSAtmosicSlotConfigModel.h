@@ -1,0 +1,1 @@
+../Functions/TriggerPages/Model/MKBXSAtmosicSlotConfigModel.h

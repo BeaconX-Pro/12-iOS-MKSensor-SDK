@@ -1,0 +1,1 @@
+../Functions/HallSensorPage/Model/MKBXSHallSensorConfigModel.h

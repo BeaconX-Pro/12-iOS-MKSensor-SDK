@@ -1,6 +1,0 @@
-framework module MKBXPSeriesSlathf {
-  umbrella header "MKBXPSeriesSlathf-umbrella.h"
-
-  export *
-  module * { export * }
-}

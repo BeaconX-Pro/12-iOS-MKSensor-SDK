@@ -1,0 +1,1 @@
+../Functions/QuickSwitchPage/Model/MKBXSQuickSwitchModel.h
