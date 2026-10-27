@@ -1,1 +1,0 @@
-../Functions/SensorConfigPage/Model/MKBXSSensorConfigModel.h

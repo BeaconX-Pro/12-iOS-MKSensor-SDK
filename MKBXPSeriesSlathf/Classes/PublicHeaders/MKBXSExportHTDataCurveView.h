@@ -1,1 +1,0 @@
-../Functions/ExportData/View/MKBXSExportHTDataCurveView.h

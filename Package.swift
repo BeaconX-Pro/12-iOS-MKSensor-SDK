@@ -42,7 +42,6 @@ let package = Package(
             ],
             sources: ["Classes"],
             resources: [.process("Assets")],
-            publicHeadersPath: "Classes/PublicHeaders",
             cSettings: [
                 // Vendored libs
                 .headerSearchPath("Classes/Vendor/CTMediator"),
