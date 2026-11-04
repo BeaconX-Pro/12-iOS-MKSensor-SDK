@@ -25,7 +25,7 @@
 
 #import "MKBXSDFUModule.h"
 #import "MKBXSNordicDFUModule.h"
-// MKBXSAtmosicDFUModule.h 依赖 MKAtmosicDFUWapper（SPM 不可用），已排除；用 NSClassFromString 桥接
+#import "MKBXSAtmosicDFUModule.h"
 
 @interface MKBXSUpdateController ()<UITableViewDelegate,UITableViewDataSource,UIDocumentPickerDelegate>
 
@@ -307,7 +307,7 @@
 
 - (id)atmosicDFUModule {
     if (!_atmosicDFUModule) {
-        _atmosicDFUModule = [[NSClassFromString(@"MKBXSAtmosicDFUModule") alloc] init];
+        _atmosicDFUModule = [[MKBXSAtmosicDFUModule alloc] init];
     }
     return _atmosicDFUModule;
 }

@@ -19,6 +19,7 @@ let package = Package(
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKBeaconXCustomUI.git", from: "1.0.16"),
         .package(url: "https://github.com/nordicsemi/IOS-DFU-Library.git", from: "4.16.0"),
         .package(url: "https://github.com/agiapp/BRPickerView.git", from: "3.0.0"),
+        .package(url: "https://github.com/MOKO-iOS-Base-Library/MKAtmosicDFUWapper.git", from: "0.3.3"),
     ],
     targets: [
         .target(
@@ -30,13 +31,9 @@ let package = Package(
                 "MKBeaconXCustomUI",
                 .product(name: "NordicDFU", package: "ios-dfu-library"),
                 "BRPickerView",
+                "MKAtmosicDFUWapper",
             ],
             path: "MKBXPSeriesSlathf",
-            exclude: [
-                // Atmosic DFU depends on binary framework MKAtmosicDFUWapper, not available in SPM
-                "Classes/Functions/UpdatePage/Model/MKBXSAtmosicDFUModule.h",
-                "Classes/Functions/UpdatePage/Model/MKBXSAtmosicDFUModule.m",
-            ],
             sources: ["Classes"],
             resources: [.process("Assets")],
             cSettings: [

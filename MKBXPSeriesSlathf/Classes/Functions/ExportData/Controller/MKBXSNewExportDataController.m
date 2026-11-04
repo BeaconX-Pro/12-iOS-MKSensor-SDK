@@ -44,6 +44,9 @@ static CGFloat htTextViewOffset_Y = 160.f;
 
 #define textViewSpace (kViewWidth - 30.f - timeTextViewWidth - 2 * htTextViewWidth) / 4
 
+/// 每次 parseTimer 触发时批量处理的包数上限，防止单次占用主线程过久
+static const NSInteger kBatchProcessLimit = 50;
+
 @interface MKBXSNewExportDataController ()<
 MFMailComposeViewControllerDelegate,
 MKBXSExportDataHeaderViewDelegate,
@@ -63,8 +66,6 @@ MKBXSFilterHistoryDataViewDelegate
 /// 接收数据定时器
 @property (nonatomic, strong)dispatch_source_t parseTimer;
 
-@property (nonatomic, strong)dispatch_source_t displayTimer;
-
 @property (nonatomic, assign)BOOL receiveComplete;
 
 @property (nonatomic, strong)NSMutableArray *temperatureList;
@@ -81,7 +82,8 @@ MKBXSFilterHistoryDataViewDelegate
 
 @property (nonatomic, strong)NSDate *runDate;
 
-@property (nonatomic, copy)NSString *textMsg;
+/// 用 NSMutableString 避免 stringByAppendingString 的 O(n²) 内存复制
+@property (nonatomic, strong)NSMutableString *textMsg;
 
 @property (nonatomic, strong)MKBXSHistoryDataMaskView *maskView;
 
@@ -110,9 +112,6 @@ MKBXSFilterHistoryDataViewDelegate
     [[MKBXSCentralManager shared] notifyRecordTHData:NO];
     if (self.parseTimer) {
         dispatch_cancel(self.parseTimer);
-    }
-    if (self.displayTimer) {
-        dispatch_cancel(self.displayTimer);
     }
 }
 
@@ -163,7 +162,7 @@ MKBXSFilterHistoryDataViewDelegate
     if (selected) {
         //开始旋转
         self.textView.text = @"";
-        self.textMsg = @"";
+        [self.textMsg setString:@""];
         [self.contentList removeAllObjects];
         [self.dataList removeAllObjects];
         [self.temperatureList removeAllObjects];
@@ -317,7 +316,7 @@ MKBXSFilterHistoryDataViewDelegate
     self.breakpointIndex = 0;
     self.lastCalculatedDate = nil;
     [self.textView setText:@""];
-    self.textMsg = @"";
+    [self.textMsg setString:@""];
     [self.topView resetAllStatus];
     //显示textView
     [UIView animateWithDuration:.3f animations:^{
@@ -372,7 +371,7 @@ MKBXSFilterHistoryDataViewDelegate
         if ([returnData[@"result"][@"count"] integerValue] == 0) {
             [self.topView resetAllStatus];
             self.textView.text = @"";
-            self.textMsg = @"";
+            [self.textMsg setString:@""];
             [self.maskView updateCurrentNumber:@"0"];
             [self performSelector:@selector(dismissMaskView) withObject:nil afterDelay:2.f];
             return;
@@ -396,19 +395,19 @@ MKBXSFilterHistoryDataViewDelegate
 - (void)startTHDataReceive {
     [[MKBXSCentralManager shared] notifyRecordTHData:YES];
     [self startParseTimer];
-    [self startDisplayTimer];
 }
 
 #pragma mark - private method
 - (void)startParseTimer {
     self.parseTimer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0,dispatch_get_global_queue(0, 0));
-    dispatch_source_set_timer(self.parseTimer, dispatch_time(DISPATCH_TIME_NOW, 0.3 * NSEC_PER_SEC),  0.3 * NSEC_PER_SEC, 0);
+    // 0.1s 间隔 + 批量处理，让解析速度跟上 BLE 接收速度（约 20 包/s）
+    dispatch_source_set_timer(self.parseTimer, dispatch_time(DISPATCH_TIME_NOW, 0.1 * NSEC_PER_SEC),  0.1 * NSEC_PER_SEC, 0);
     @weakify(self);
     dispatch_source_set_event_handler(self.parseTimer, ^{
         @strongify(self);
         if (self.receiveComplete) {
             //数据接收完毕并且已经解析完毕
-            moko_dispatch_main_safe(^{
+            dispatch_async(dispatch_get_main_queue(), ^{
                 dispatch_cancel(self.parseTimer);
                 [self.topView resetAllStatus];
                 self.textView.text = self.textMsg;
@@ -416,32 +415,33 @@ MKBXSFilterHistoryDataViewDelegate
                 [self performSelector:@selector(dismissMaskView) withObject:nil afterDelay:2.f];
             });
         }
-        moko_dispatch_main_safe(^{
-            [self processNotifyDatas];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            // 批量处理：每次最多 kBatchProcessLimit 包，比原来每 0.3s 只处理 1 包快几十倍
+            NSInteger limit = kBatchProcessLimit;
+            while (limit-- > 0) {
+                if (self.parseIndex >= self.contentList.count) {
+                    break;
+                }
+                id content = self.contentList[self.parseIndex];
+                if ([content isKindOfClass:[NSNull class]]) {
+                    // 还没到这个包，停下来等下一轮
+                    break;
+                }
+                NSString *text = [self parseTemperatureHumidityData:[content substringFromIndex:16]];
+                // NSMutableString appendString 是摊还 O(1)，比原来 immutable stringByAppendingString 的 O(n²) 快很多
+                [self.textMsg appendString:text];
+                [self.maskView updateCurrentNumber:[NSString stringWithFormat:@"%ld",(long)self.dataList.count]];
+
+                self.parseIndex ++;
+                if (self.parseIndex == self.totalCount) {
+                    self.receiveComplete = YES;
+                    break;
+                }
+            }
         });
 
     });
     dispatch_resume(self.parseTimer);
-}
-
-- (void)startDisplayTimer {
-    self.displayTimer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0,dispatch_get_global_queue(0, 0));
-    dispatch_source_set_timer(self.displayTimer, dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC),  2 * NSEC_PER_SEC, 0);
-    @weakify(self);
-    dispatch_source_set_event_handler(self.displayTimer, ^{
-        @strongify(self);
-        if (self.receiveComplete) {
-            //数据接收完毕并且已经解析完毕
-            dispatch_cancel(self.displayTimer);
-        }
-        moko_dispatch_main_safe(^{
-            self.textView.text = self.textMsg;
-            // 始终滚动到顶部，显示最新数据
-            [self.textView scrollRangeToVisible:NSMakeRange(0, 0)];
-        });
-
-    });
-    dispatch_resume(self.displayTimer);
 }
 
 - (void)drawCurveView {
@@ -472,27 +472,6 @@ MKBXSFilterHistoryDataViewDelegate
                 [[MKHudManager share] hide];
             }];
         }
-    }
-}
-
-- (void)processNotifyDatas {
-    if (self.parseIndex >= self.contentList.count) {
-        return;
-    }
-    // 等待未到达的数据包
-    id content = self.contentList[self.parseIndex];
-    if ([content isKindOfClass:[NSNull class]]) {
-        return;
-    }
-    NSString *text = [self parseTemperatureHumidityData:[content substringFromIndex:16]];
-
-    // 时间计算逻辑已从新到旧，正序追加即可保证最新数据在最上面
-    self.textMsg = [self.textMsg stringByAppendingString:text];
-    [self.maskView updateCurrentNumber:[NSString stringWithFormat:@"%ld",(long)self.dataList.count]];
-
-    self.parseIndex ++;
-    if (self.parseIndex == self.totalCount) {
-        self.receiveComplete = YES;
     }
 }
 
@@ -792,6 +771,13 @@ MKBXSFilterHistoryDataViewDelegate
         _intervalList = [NSMutableArray array];
     }
     return _intervalList;
+}
+
+- (NSMutableString *)textMsg {
+    if (!_textMsg) {
+        _textMsg = [NSMutableString string];
+    }
+    return _textMsg;
 }
 
 - (NSDateFormatter *)dateFormatter {

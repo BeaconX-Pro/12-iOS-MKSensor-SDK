@@ -3,10 +3,11 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0029F5F4309977890021F465 /* MKBXPSeriesSlathf in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000002 /* MKBXPSeriesSlathf */; };
 		0098F0E33064C5F4007B6D5B /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 0098F0E23064C5F4007B6D5B /* SceneDelegate.m */; };
 		6003F58E195388D20070C39A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F58D195388D20070C39A /* Foundation.framework */; };
 		6003F590195388D20070C39A /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F58F195388D20070C39A /* CoreGraphics.framework */; };
@@ -35,7 +36,6 @@
 /* Begin PBXFileReference section */
 		0098F0E13064C5F4007B6D5B /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
 		0098F0E23064C5F4007B6D5B /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
-		4B9D26015B304F05A20AC334 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
 		6003F58A195388D20070C39A /* MKBXPSeriesSlathf_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MKBXPSeriesSlathf_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6003F58D195388D20070C39A /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		6003F58F195388D20070C39A /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -52,22 +52,14 @@
 		6003F5BB195388D20070C39A /* Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests.m; sourceTree = "<group>"; };
 		606FC2411953D9B200FFA9A0 /* Tests-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Tests-Prefix.pch"; sourceTree = "<group>"; };
 		71719F9E1E33DC2100824A3D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		C918381A00E6643EBBA1E2C2 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-		AA0000000000000000000001 /* XCLocalSwiftPackageReference "../" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../;
-		};
-		AA0000000000000000000002 /* XCSwiftPackageProductDependency "MKBXPSeriesSlathf" */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = "MKBXPSeriesSlathf";
-		};
 /* Begin PBXFrameworksBuildPhase section */
 		6003F587195388D20070C39A /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0029F5F4309977890021F465 /* MKBXPSeriesSlathf in Frameworks */,
 				6003F590195388D20070C39A /* CoreGraphics.framework in Frameworks */,
 				6003F592195388D20070C39A /* UIKit.framework in Frameworks */,
 				6003F58E195388D20070C39A /* Foundation.framework in Frameworks */,
@@ -184,12 +176,12 @@
 			dependencies = (
 			);
 			name = MKBXPSeriesSlathf_Example;
+			packageProductDependencies = (
+				AA0000000000000000000002 /* MKBXPSeriesSlathf */,
+			);
 			productName = MKBXPSeriesSlathf;
 			productReference = 6003F58A195388D20070C39A /* MKBXPSeriesSlathf_Example.app */;
 			productType = "com.apple.product-type.application";
-			packageProductDependencies = (
-				AA0000000000000000000002 /* XCSwiftPackageProductDependency "MKBXPSeriesSlathf" */,
-			);
 		};
 		6003F5AD195388D20070C39A /* MKBXPSeriesSlathf_Tests */ = {
 			isa = PBXNativeTarget;
@@ -221,10 +213,10 @@
 				TargetAttributes = {
 					6003F589195388D20070C39A = {
 						DevelopmentTeam = R558LEUW2T;
-							packageReferences = (
-			AA0000000000000000000001 /* XCLocalSwiftPackageReference "../" */,
-		);
-	};
+						packageReferences = (
+							AA0000000000000000000001,
+						);
+					};
 					6003F5AD195388D20070C39A = {
 						TestTargetID = 6003F589195388D20070C39A;
 					};
@@ -240,15 +232,15 @@
 				Base,
 			);
 			mainGroup = 6003F581195388D10070C39A;
+			packageReferences = (
+				AA0000000000000000000001 /* XCLocalSwiftPackageReference "../" */,
+			);
 			productRefGroup = 6003F58B195388D20070C39A /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				6003F589195388D20070C39A /* MKBXPSeriesSlathf_Example */,
 				6003F5AD195388D20070C39A /* MKBXPSeriesSlathf_Tests */,
-			);
-			packageReferences = (
-				AA0000000000000000000001 /* XCLocalSwiftPackageReference "../" */,
 			);
 		};
 /* End PBXProject section */
@@ -273,11 +265,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-
-
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		6003F586195388D20070C39A /* Sources */ = {
@@ -385,6 +372,11 @@
 				GCC_PREFIX_HEADER = "MKBXPSeriesSlathf/MKBXPSeriesSlathf-Prefix.pch";
 				INFOPLIST_FILE = "MKBXPSeriesSlathf/MKBXPSeriesSlathf-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
 				MODULE_NAME = ExampleApp;
 				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.--PRODUCT-NAME-rfc1034identifier-aaaaaa";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -409,7 +401,7 @@
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = "Tests/Tests-Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.mokowuhan.mkbxpseriesslathf";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mokowuhan.mkbxpseriesslathf;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MKBXPSeriesSlathf_Example.app/MKBXPSeriesSlathf_Example";
@@ -500,6 +492,11 @@
 				GCC_PREFIX_HEADER = "MKBXPSeriesSlathf/MKBXPSeriesSlathf-Prefix.pch";
 				INFOPLIST_FILE = "MKBXPSeriesSlathf/MKBXPSeriesSlathf-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
 				MODULE_NAME = ExampleApp;
 				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.--PRODUCT-NAME-rfc1034identifier-aaaaaa";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -518,6 +515,11 @@
 				GCC_PREFIX_HEADER = "MKBXPSeriesSlathf/MKBXPSeriesSlathf-Prefix.pch";
 				INFOPLIST_FILE = "MKBXPSeriesSlathf/MKBXPSeriesSlathf-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
 				MODULE_NAME = ExampleApp;
 				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.--PRODUCT-NAME-rfc1034identifier-aaaaaa";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -542,7 +544,7 @@
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = "Tests/Tests-Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.mokowuhan.mkbxpseriesslathf";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mokowuhan.mkbxpseriesslathf;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MKBXPSeriesSlathf_Example.app/MKBXPSeriesSlathf_Example";
@@ -562,7 +564,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Tests/Tests-Prefix.pch";
 				INFOPLIST_FILE = "Tests/Tests-Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.mokowuhan.mkbxpseriesslathf";
+				PRODUCT_BUNDLE_IDENTIFIER = com.mokowuhan.mkbxpseriesslathf;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MKBXPSeriesSlathf_Example.app/MKBXPSeriesSlathf_Example";
@@ -604,6 +606,20 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AA0000000000000000000001 /* XCLocalSwiftPackageReference "../" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AA0000000000000000000002 /* MKBXPSeriesSlathf */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MKBXPSeriesSlathf;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 6003F582195388D10070C39A /* Project object */;
 }
