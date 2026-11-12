@@ -61,6 +61,7 @@ let package = Package(
                 .headerSearchPath("Classes/Functions/DeviceInfoPage/Model"),
                 // Functions - ExportData
                 .headerSearchPath("Classes/Functions/ExportData/Controller"),
+                .headerSearchPath("Classes/Functions/ExportData/Model"),
                 .headerSearchPath("Classes/Functions/ExportData/View"),
                 // Functions - ExportMarkDataPage
                 .headerSearchPath("Classes/Functions/ExportMarkDataPage/Controller"),
@@ -68,6 +69,8 @@ let package = Package(
                 // Functions - FilterHistoryDataPage
                 .headerSearchPath("Classes/Functions/FilterHistoryDataPage /Controller"),
                 .headerSearchPath("Classes/Functions/FilterHistoryDataPage /View"),
+                // FilterHistoryDataPage 也引用 ExportSummaryModel
+                .headerSearchPath("Classes/Functions/ExportData/Model"),
                 // Functions - HallSensorPage
                 .headerSearchPath("Classes/Functions/HallSensorPage/Controller"),
                 .headerSearchPath("Classes/Functions/HallSensorPage/Model"),

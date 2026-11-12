@@ -20,6 +20,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, weak)id <MKBXSFilterHistoryDataViewDelegate>delegate;
 
+/// 底部两个统计 Label 更新
+/// @param sumRecords 总记录数
+/// @param filterRecords 当前已接收/已解析的记录数
+- (void)updateSumRecords:(NSInteger)sumRecords
+           filterRecords:(NSInteger)filterRecords;
+
 @end
 
 NS_ASSUME_NONNULL_END

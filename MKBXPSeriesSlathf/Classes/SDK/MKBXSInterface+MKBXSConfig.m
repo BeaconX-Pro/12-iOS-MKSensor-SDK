@@ -709,6 +709,18 @@
                    failedBlock:failedBlock];
 }
 
+#pragma mark - ==================== 0x38 Scan Response Packet配置 ====================
+
++ (void)bxs_configScanResponsePacket:(BOOL)isOn
+                            sucBlock:(void (^)(void))sucBlock
+                         failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ea01380101" : @"ea01380100");
+    [self configDataWithTaskID:mk_bxs_taskConfigScanResponsePacketOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
 #pragma mark - ==================== 0x3c Tag ID自动填充配置 ====================
 
 + (void)bxs_configTagIDAutofillStatus:(BOOL)isOn

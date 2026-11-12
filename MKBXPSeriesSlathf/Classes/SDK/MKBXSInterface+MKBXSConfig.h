@@ -351,6 +351,16 @@ NS_ASSUME_NONNULL_BEGIN
                      sucBlock:(void (^)(void))sucBlock
                   failedBlock:(void (^)(NSError *error))failedBlock;
 
+#pragma mark - ==================== 0x38 Scan Response Packet配置 ====================
+
+/// Configure the scan response packet state of the device. (0x38)
+/// @param isOn isOn
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_configScanResponsePacket:(BOOL)isOn
+                            sucBlock:(void (^)(void))sucBlock
+                         failedBlock:(void (^)(NSError *error))failedBlock;
+
 #pragma mark - ==================== 0x3c Tag ID自动填充配置 ====================
 
 /// Tag ID Autofill status. (0x3c)

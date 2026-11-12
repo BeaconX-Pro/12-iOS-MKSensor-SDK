@@ -114,6 +114,10 @@ typedef NS_ENUM(NSInteger, mk_bxs_taskOperationID) {
     mk_bxs_connectPasswordOperation,                        // 0x51 验证连接密码
     mk_bxs_taskConfigConnectPasswordOperation,              // 0x52 修改密码
     mk_bxs_taskConfigPasswordVerificationOperation,         // 0x53 配置是否需要连接密码
+    
+    // ==================== Scan Response Packet (0x38) ====================
+    mk_bxs_taskReadScanResponsePacketOperation,             // 0x38 读取Scan Response Packet状态
+    mk_bxs_taskConfigScanResponsePacketOperation,           // 0x38 配置Scan Response Packet
 };
 
 #endif /* MKBXSOperationID_h */

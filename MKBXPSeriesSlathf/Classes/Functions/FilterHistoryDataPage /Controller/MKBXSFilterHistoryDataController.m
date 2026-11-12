@@ -21,6 +21,7 @@
 #import "MKHudManager.h"
 
 #import "MKBXSExcelManager.h"
+#import "MKBXSExportSummaryModel.h"
 
 #import "MKBXSConnectManager.h"
 
@@ -120,11 +121,21 @@ MKBXSFilterHistoryHeaderViewDelegate
 }
 
 - (void)bxs_filterHistoryHeaderView_exportButtonPressed {
-    [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
-    [MKBXSExcelManager exportExcelWithTHDataList:self.dataList sucBlock:^{
+    [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
+    MKBXSExportSummaryModel *model = [[MKBXSExportSummaryModel alloc] init];
+    [model readWithSucBlock:^{
         [[MKHudManager share] hide];
-        [self sharedExcel];
-    } failedBlock:^(NSError * _Nonnull error) {
+        [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
+        [MKBXSExcelManager exportExcelWithTHDataList:self.dataList
+                                       summaryInfo:model.summaryInfo
+                                          sucBlock:^{
+            [[MKHudManager share] hide];
+            [self sharedExcel];
+        } failedBlock:^(NSError * _Nonnull error) {
+            [[MKHudManager share] hide];
+            [self.view showCentralToast:error.userInfo[@"errorInfo"]];
+        }];
+    } failedBlock:^(NSError *error) {
         [[MKHudManager share] hide];
         [self.view showCentralToast:error.userInfo[@"errorInfo"]];
     }];

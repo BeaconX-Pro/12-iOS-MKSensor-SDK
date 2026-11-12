@@ -24,7 +24,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, assign)BOOL turnOffByButton;
 
-@property (nonatomic, assign)BOOL direction;
+@property (nonatomic, assign)BOOL scanPacket;
 
 
 - (void)readWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;

@@ -247,6 +247,14 @@
                  failedBlock:failedBlock];
 }
 
++ (void)bxs_readScanResponsePacketWithSucBlock:(void (^)(id returnData))sucBlock
+                                   failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxs_taskReadScanResponsePacketOperation
+                     cmdFlag:@"38"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
 + (void)bxs_readTagIDAutofillStatusWithSucBlock:(void (^)(id returnData))sucBlock
                                     failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_bxs_taskTagIDAutofillStatusOperation

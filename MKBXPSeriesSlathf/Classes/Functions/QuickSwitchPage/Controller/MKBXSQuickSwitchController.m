@@ -105,8 +105,8 @@ MKBXQuickSwitchCellDelegate>
         return;
     }
     if (index == 6) {
-        //Direction finding (CTE)
-        [self configDirectionFinding:isOn];
+        //Scan response packet
+        [self configScanPacket:isOn];
         return;
     }
 }
@@ -311,14 +311,14 @@ MKBXQuickSwitchCellDelegate>
     }];
 }
 
-#pragma mark - Direction finding (CTE)
-- (void)configDirectionFinding:(BOOL)isOn{
+#pragma mark - Scan response packet
+- (void)configScanPacket:(BOOL)isOn{
     [[MKHudManager share] showHUDWithTitle:@"Setting..."
                                      inView:self.view
                               isPenetration:NO];
-    [MKBXSInterface bxs_configDirectionFindingStatus:isOn sucBlock:^{
+    [MKBXSInterface bxs_configScanResponsePacket:isOn sucBlock:^{
         [[MKHudManager share] hide];
-        self.dataModel.direction = isOn;
+        self.dataModel.scanPacket = isOn;
         MKBXQuickSwitchCellModel *cellModel = self.dataList[6];
         cellModel.isOn = isOn;
         [self.view showCentralToast:@"Success!"];
@@ -382,11 +382,11 @@ MKBXQuickSwitchCellDelegate>
     cellModel6.isOn = self.dataModel.turnOffByButton;
     [self.dataList addObject:cellModel6];
     
-//    MKBXQuickSwitchCellModel *cellModel7 = [[MKBXQuickSwitchCellModel alloc] init];
-//    cellModel7.index = 6;
-//    cellModel7.titleMsg = @"Direction finding (CTE)";
-//    cellModel7.isOn = self.dataModel.direction;
-//    [self.dataList addObject:cellModel7];
+    MKBXQuickSwitchCellModel *cellModel7 = [[MKBXQuickSwitchCellModel alloc] init];
+    cellModel7.index = 6;
+    cellModel7.titleMsg = @"Scan response packet";
+    cellModel7.isOn = self.dataModel.scanPacket;
+    [self.dataList addObject:cellModel7];
         
     [self.collectionView reloadData];
 }

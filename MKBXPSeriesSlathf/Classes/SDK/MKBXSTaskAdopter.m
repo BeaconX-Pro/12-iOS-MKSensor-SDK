@@ -359,6 +359,13 @@ NSString *const mk_bxs_contentKey = @"mk_bxs_contentKey";
         resultDic = @{
             @"connectable":@(connectable)
         };
+    }else if ([cmd isEqualToString:@"38"]) {
+        //读取Scan Response Packet状态
+        operationID = mk_bxs_taskReadScanResponsePacketOperation;
+        BOOL isOn = [content isEqualToString:@"01"];
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
     }else if ([cmd isEqualToString:@"3c"]) {
         //读取Tag ID自动填充状态
         operationID = mk_bxs_taskTagIDAutofillStatusOperation;
@@ -568,6 +575,9 @@ NSString *const mk_bxs_contentKey = @"mk_bxs_contentKey";
     }else if ([cmd isEqualToString:@"37"]) {
         //配置可连接状态
         operationID = mk_bxs_taskConfigConnectableOperation;
+    }else if ([cmd isEqualToString:@"38"]) {
+        //配置Scan Response Packet
+        operationID = mk_bxs_taskConfigScanResponsePacketOperation;
     }else if ([cmd isEqualToString:@"3c"]) {
         //配置Tag ID自动填充状态
         operationID = mk_bxs_taskConfigTagIDAutofillStatusOperation;

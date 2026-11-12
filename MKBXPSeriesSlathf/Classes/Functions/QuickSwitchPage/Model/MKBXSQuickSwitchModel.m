@@ -50,10 +50,10 @@
             [self operationFailedBlockWithMsg:@"Read Turn off Beacon by button Error" block:failedBlock];
             return;
         }
-//        if (![self readDirectionFinding]) {
-//            [self operationFailedBlockWithMsg:@"Read Direction finding Error" block:failedBlock];
-//            return;
-//        }
+        if (![self readScanPacket]) {
+            [self operationFailedBlockWithMsg:@"Read Scan Packet Error" block:failedBlock];
+            return;
+        }
         
         moko_dispatch_main_safe(^{
             if (sucBlock) {
@@ -142,11 +142,11 @@
     return success;
 }
 
-- (BOOL)readDirectionFinding {
+- (BOOL)readScanPacket {
     __block BOOL success = NO;
-    [MKBXSInterface bxs_readDirectionFindingStatusWithSucBlock:^(id  _Nonnull returnData) {
+    [MKBXSInterface bxs_readScanResponsePacketWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
-        self.direction = [returnData[@"result"][@"isOn"] boolValue];
+        self.scanPacket = [returnData[@"result"][@"isOn"] boolValue];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);

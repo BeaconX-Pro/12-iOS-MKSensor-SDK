@@ -251,6 +251,17 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)bxs_readConnectableWithSucBlock:(void (^)(id returnData))sucBlock
                             failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Scan response packet status. (0x38)
+/*
+ @{
+    @"isOn":@(YES)
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxs_readScanResponsePacketWithSucBlock:(void (^)(id returnData))sucBlock
+                                   failedBlock:(void (^)(NSError *error))failedBlock;
+
 /// Tag ID Autofill status. (0x3c)
 /*
  @{

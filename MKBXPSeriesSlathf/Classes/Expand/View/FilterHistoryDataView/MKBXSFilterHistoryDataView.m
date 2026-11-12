@@ -34,6 +34,10 @@
 
 @property (nonatomic, strong)UIButton *startButton;
 
+@property (nonatomic, strong)UILabel *sumRecordsLabel;
+
+@property (nonatomic, strong)UILabel *filterRecordsLabel;
+
 @property (nonatomic, strong)NSDateFormatter *dateFormatter;
 
 @end
@@ -50,6 +54,8 @@
         [self addSubview:self.endDateLabel];
         [self addSubview:self.endDateButton];
         [self addSubview:self.startButton];
+        [self addSubview:self.sumRecordsLabel];
+        [self addSubview:self.filterRecordsLabel];
         NSString *date = [self.dateFormatter stringFromDate:[NSDate date]];
         self.startDateLabel.text = date;
         self.endDateLabel.text = date;
@@ -65,11 +71,12 @@
         make.top.mas_equalTo(0);
         make.height.mas_equalTo(CUTTING_LINE_HEIGHT);
     }];
+    // Start Button: 与 End 日期行垂直居中对齐
     [self.startButton mas_remakeConstraints:^(MASConstraintMaker *make) {
         make.right.mas_equalTo(-15.f);
         make.width.mas_equalTo(80.f);
-        make.centerY.mas_equalTo(self.mas_centerY);
         make.height.mas_equalTo(35.f);
+        make.centerY.mas_equalTo(self.endDateButton.mas_centerY);
     }];
     [self.startDateButton mas_remakeConstraints:^(MASConstraintMaker *make) {
         make.right.mas_equalTo(self.startButton.mas_left).mas_offset(-10.f);
@@ -107,9 +114,29 @@
         make.centerY.mas_equalTo(self.endDateButton.mas_centerY);
         make.height.mas_equalTo(MKFont(12.f).lineHeight);
     }];
+    // 底部统计 Label，贴底显示
+    CGFloat recordsLabelH = MKFont(14.f).lineHeight;
+    [self.sumRecordsLabel mas_remakeConstraints:^(MASConstraintMaker *make) {
+        make.left.mas_equalTo(0.f);
+        make.bottom.mas_equalTo(-5.f);
+        make.height.mas_equalTo(recordsLabelH);
+    }];
+    [self.filterRecordsLabel mas_remakeConstraints:^(MASConstraintMaker *make) {
+        make.right.mas_equalTo(0.f);
+        make.bottom.mas_equalTo(-5.f);
+        make.height.mas_equalTo(recordsLabelH);
+    }];
 }
 
 
+
+#pragma mark - public
+
+- (void)updateSumRecords:(NSInteger)sumRecords
+           filterRecords:(NSInteger)filterRecords {
+    self.sumRecordsLabel.text = [NSString stringWithFormat:@"Sum records: %ld", (long)sumRecords];
+    self.filterRecordsLabel.text = [NSString stringWithFormat:@"Update records: %ld", (long)filterRecords];
+}
 
 #pragma mark - event method
 - (void)startDateButtonPressed {
@@ -259,6 +286,28 @@
         [_dateFormatter setDateFormat:@"dd/MM/yyyy HH:mm:ss"];
     }
     return _dateFormatter;
+}
+
+- (UILabel *)sumRecordsLabel {
+    if (!_sumRecordsLabel) {
+        _sumRecordsLabel = [[UILabel alloc] init];
+        _sumRecordsLabel.textAlignment = NSTextAlignmentLeft;
+        _sumRecordsLabel.textColor = DEFAULT_TEXT_COLOR;
+        _sumRecordsLabel.font = MKFont(14.f);
+        _sumRecordsLabel.text = @"Sum records: N/A";
+    }
+    return _sumRecordsLabel;
+}
+
+- (UILabel *)filterRecordsLabel {
+    if (!_filterRecordsLabel) {
+        _filterRecordsLabel = [[UILabel alloc] init];
+        _filterRecordsLabel.textAlignment = NSTextAlignmentRight;
+        _filterRecordsLabel.textColor = DEFAULT_TEXT_COLOR;
+        _filterRecordsLabel.font = MKFont(14.f);
+        _filterRecordsLabel.text = @"Update records: N/A";
+    }
+    return _filterRecordsLabel;
 }
 
 @end

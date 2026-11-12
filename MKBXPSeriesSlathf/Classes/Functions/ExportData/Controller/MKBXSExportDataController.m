@@ -22,6 +22,7 @@
 
 #import "MKBXSConnectManager.h"
 #import "MKBXSExcelManager.h"
+#import "MKBXSExportSummaryModel.h"
 
 #import "MKBLEBaseSDKAdopter.h"
 #import "MKBXSCentralManager.h"
@@ -40,7 +41,7 @@
 
 static CGFloat timeTextViewWidth = 130.f;
 static CGFloat htTextViewWidth = 80.f;
-static CGFloat htTextViewOffset_Y = 160.f;
+static CGFloat htTextViewOffset_Y = 190.f;
 
 #define textViewSpace (kViewWidth - 30.f - timeTextViewWidth - 2 * htTextViewWidth) / 4
 
@@ -87,6 +88,9 @@ MKBXSFilterHistoryDataViewDelegate
 @property (nonatomic, strong)MKBXSHistoryDataMaskView *maskView;
 
 @property (nonatomic, assign)NSInteger totalCount;
+
+/// 设备接口返回的真实总记录数（固定值，用于 Sum records 显示）
+@property (nonatomic, assign)NSInteger recordTotalCount;
 
 @property (nonatomic, assign)NSInteger parseIndex;
 
@@ -167,6 +171,7 @@ MKBXSFilterHistoryDataViewDelegate
     self.receiveComplete = NO;
     self.totalCount = 0;
     self.parseIndex = 0;
+    [self.filterView updateSumRecords:0 filterRecords:0];
     if (self.parseTimer) {
         dispatch_cancel(self.parseTimer);
     }
@@ -209,11 +214,21 @@ MKBXSFilterHistoryDataViewDelegate
 }
 
 - (void)bxs_exportButtonPressed {
-    [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
-    [MKBXSExcelManager exportExcelWithTHDataList:self.dataList sucBlock:^{
+    [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
+    MKBXSExportSummaryModel *model = [[MKBXSExportSummaryModel alloc] init];
+    [model readWithSucBlock:^{
         [[MKHudManager share] hide];
-        [self sharedExcel];
-    } failedBlock:^(NSError * _Nonnull error) {
+        [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
+        [MKBXSExcelManager exportExcelWithTHDataList:self.dataList
+                                       summaryInfo:model.summaryInfo
+                                          sucBlock:^{
+            [[MKHudManager share] hide];
+            [self sharedExcel];
+        } failedBlock:^(NSError * _Nonnull error) {
+            [[MKHudManager share] hide];
+            [self.view showCentralToast:error.userInfo[@"errorInfo"]];
+        }];
+    } failedBlock:^(NSError *error) {
         [[MKHudManager share] hide];
         [self.view showCentralToast:error.userInfo[@"errorInfo"]];
     }];
@@ -222,28 +237,27 @@ MKBXSFilterHistoryDataViewDelegate
 #pragma mark - MKBXSFilterHistoryDataViewDelegate
 - (void)bxs_dateSelectedView_startPressed:(NSString *)startDate endDate:(NSString *)endDate {
     NSLog(@"%@   %@",startDate,endDate);
-    // 创建日期范围的谓词
     [[MKHudManager share] showHUDWithTitle:@"Loading..." inView:self.view isPenetration:NO];
     NSDate *start = [self.dateFormatter dateFromString:startDate];
     NSDate *end = [self.dateFormatter dateFromString:endDate];
-    NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(NSDictionary *data, NSDictionary *bindings) {
-        NSDate *date = [self.dateFormatter dateFromString:data[@"date"]];
-        return ([date compare:start] != NSOrderedAscending) && ([date compare:end] != NSOrderedDescending);
-    }];
-
-    // 筛选满足条件的数据
-    NSArray *filteredDataList = [self.dataList filteredArrayUsingPredicate:predicate];
-    
-    [[MKHudManager share] hide];
-    
-    if (!ValidArray(filteredDataList)) {
-        [self.view showCentralToast:@"No matching data!"];
-        return;
-    }
-    
-    MKBXSFilterHistoryDataController *vc = [[MKBXSFilterHistoryDataController alloc] init];
-    vc.dataList = [NSArray arrayWithArray:filteredDataList];
-    [self.navigationController pushViewController:vc animated:YES];
+    NSArray *allDataList = [self.dataList copy];
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+        NSPredicate *predicate = [NSPredicate predicateWithBlock:^BOOL(NSDictionary *data, NSDictionary *bindings) {
+            NSDate *date = [self.dateFormatter dateFromString:data[@"date"]];
+            return ([date compare:start] != NSOrderedAscending) && ([date compare:end] != NSOrderedDescending);
+        }];
+        NSArray *filteredDataList = [allDataList filteredArrayUsingPredicate:predicate];
+        moko_dispatch_main_safe(^{
+            [[MKHudManager share] hide];
+            if (!ValidArray(filteredDataList)) {
+                [self.view showCentralToast:@"No matching data!"];
+                return;
+            }
+            MKBXSFilterHistoryDataController *vc = [[MKBXSFilterHistoryDataController alloc] init];
+            vc.dataList = [NSArray arrayWithArray:filteredDataList];
+            [self.navigationController pushViewController:vc animated:YES];
+        });
+    });
 }
 
 #pragma mark - note
@@ -268,6 +282,7 @@ MKBXSFilterHistoryDataViewDelegate
     [self.textView setText:@""];
     [self.textMsg setString:@""];
     [self.topView resetAllStatus];
+    [self.filterView updateSumRecords:0 filterRecords:0];
     //显示textView
     [UIView animateWithDuration:.3f animations:^{
         self.textBackView.frame = CGRectMake(10.f, htTextViewOffset_Y, kViewWidth - 30.f, textBackViewHeight);
@@ -307,16 +322,21 @@ MKBXSFilterHistoryDataViewDelegate
     [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
     self.receiveComplete = NO;
     self.totalCount = 0;
+    self.recordTotalCount = 0;
     self.parseIndex = 0;
     [MKBXSInterface bxs_readHTRecordTotalNumbersWithSucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
+        NSInteger count = [returnData[@"result"][@"count"] integerValue];
+        self.recordTotalCount = count;
         [self.maskView showWithView:self.view];
         [self.maskView updateTotalNumber:returnData[@"result"][@"count"]];
-        if ([returnData[@"result"][@"count"] integerValue] == 0) {
+        [self.filterView updateSumRecords:count filterRecords:0];
+        if (count == 0) {
             [self.topView resetAllStatus];
             self.textView.text = @"";
             [self.textMsg setString:@""];
             [self.maskView updateCurrentNumber:@"0"];
+            [self.filterView updateSumRecords:0 filterRecords:0];
             [self performSelector:@selector(dismissMaskView) withObject:nil afterDelay:2.f];
             return;
         }
@@ -375,6 +395,7 @@ MKBXSFilterHistoryDataViewDelegate
                 // 保持 prepend 语义：batchString 整体插到 textMsg 头部
                 [self.textMsg insertString:batchString atIndex:0];
                 [self.maskView updateCurrentNumber:[NSString stringWithFormat:@"%ld",(long)self.dataList.count]];
+                [self.filterView updateSumRecords:self.recordTotalCount filterRecords:self.dataList.count];
             }
         });
         
@@ -529,7 +550,7 @@ MKBXSFilterHistoryDataViewDelegate
         make.left.mas_equalTo(10.f);
         make.right.mas_equalTo(-10.f);
         make.top.mas_equalTo(self.topView.mas_bottom).mas_offset(20.f);
-        make.height.mas_equalTo(80.f);
+        make.height.mas_equalTo(115.f);
     }];
     
     [self.backView addSubview:self.textBackView];

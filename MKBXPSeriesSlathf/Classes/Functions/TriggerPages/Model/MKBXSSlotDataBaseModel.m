@@ -53,6 +53,11 @@
     self.powerModeIsOn = ([dic[@"standbyDuration"] integerValue] > 0);
     self.rssi = [dic[@"rssi"] integerValue];
     self.txPower = [self getTxPowerValue:dic[@"txPower"]];
+    if ([MKBXSConnectManager shared].tagIdAutoFill) {
+        //新需求，如果Tag ID Autofill打开，则tagID填充mac地址并且不可配置
+        NSString *macAddress = [MKBXSConnectManager shared].macAddress;
+        self.tagID = [macAddress stringByReplacingOccurrencesOfString:@":" withString:@""];
+    }
     NSString *slotType = dic[@"slotType"];
     if ([slotType isEqualToString:@"ff"]) {
         //No Data
@@ -90,11 +95,7 @@
         //Tag Info
         self.slotType = bxs_slotType_sensorInfo;
         self.deviceName = dic[@"advContent"][@"deviceName"];
-        if ([MKBXSConnectManager shared].tagIdAutoFill) {
-            //新需求，如果Tag ID Autofill打开，则tagID填充mac地址并且不可配置
-            NSString *macAddress = [MKBXSConnectManager shared].macAddress;
-            self.tagID = [macAddress stringByReplacingOccurrencesOfString:@":" withString:@""];
-        } else {
+        if (![MKBXSConnectManager shared].tagIdAutoFill) {
             self.tagID = dic[@"advContent"][@"tagID"];
         }
         return;
